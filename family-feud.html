@@ -202,14 +202,41 @@
   .pasko-toast.show{opacity:1;transform:translate(-50%, 0)}
   .menubtn{background:rgba(229,184,50,.18);border-color:var(--gold);color:var(--gold);white-space:nowrap}
   @media (max-width:600px){ .tools .tool{padding:6px 8px;font-size:13px} .brand{white-space:normal} }
+
+  /* Set picker */
+  #picker{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:8px 0}
+  #picker h1{margin:0;color:var(--gold);font-size:clamp(28px,4.5vw,60px)}
+  #picker .picksub{margin:0;font-size:clamp(16px,2vw,26px);color:#fbf3dc}
+  #pickGrid{width:min(1180px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .pick{grid-column:span 2;display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:3px solid var(--gold);border-radius:20px;background:rgba(255,255,255,.05)}
+  .pick:nth-child(4){grid-column:2 / span 2}.pick:nth-child(5){grid-column:4 / span 2}
+  @media (max-width:1000px){ #pickGrid{grid-template-columns:repeat(2,minmax(0,1fr))} .pick,.pick:nth-child(4),.pick:nth-child(5){grid-column:auto} .pick:nth-child(5){grid-column:1 / -1} }
+  @media (max-width:600px){ #pickGrid{grid-template-columns:1fr} .pick,.pick:nth-child(4),.pick:nth-child(5){grid-column:auto} }
+  .pickmain{background:transparent;color:#fff;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;padding:10px 6px;min-height:150px;border-radius:14px;width:100%}
+  .pickmain:hover,.pickmain:focus-visible,.pickmain:active{background:rgba(229,184,50,.14);outline:none}
+  .pickmain .pn{font-size:clamp(30px,3.6vw,52px);font-weight:900;color:var(--gold);line-height:1}
+  .pickmain .ptitle{font-size:clamp(19px,2vw,28px);font-weight:800}
+  .pickmain .pdesc{font-size:clamp(14px,1.4vw,19px);color:#fbf3dc}
+  .pstatus{font-size:clamp(13px,1.3vw,17px);font-weight:800;margin-top:4px;padding:4px 12px;border-radius:999px;background:#1d4f8a;color:#fff}
+  .pick.played{border-color:#8b90b8}
+  .pick.played .pstatus{background:var(--gold);color:#1a1404}
+  .pickagain{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:7px;font-weight:700;font-size:15px}
+  body.picking .tabs, body.picking #setsBtn{display:none}
+  body.picking #rounds, body.picking #fast{display:none !important}
+  body.picking #picker{display:flex}
+  .pickerhelp{font-size:15px;color:#c3c8e6}
+  a.tool{text-decoration:none;display:inline-block}
+  @media (max-width:600px){.pickmain{min-height:0;padding:6px}}
 </style>
+<script src="./feud-data.js"></script>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">🎆 Pinoy New Year Family Feud</div>
+    <div class="brand" id="brand">🎆 Pinoy New Year Family Feud</div>
     <div class="tabs" id="tabs"></div>
     <div class="tools">
       <button class="tool menubtn" id="menuBtn" title="Back to main menu">🏠 Menu</button>
+      <button class="tool menubtn" id="setsBtn" title="Pumili ng ibang set">🗂️ Sets</button>
       <button class="tool" id="muteBtn">🔊 Sound On</button>
       <button class="tool" id="testSndBtn" title="Test sound">🔔 Test</button>
       <button class="tool" id="fsBtn">⛶ Fullscreen</button>
@@ -217,6 +244,14 @@
   </div>
 
   <main>
+    <!-- SET PICKER -->
+    <section id="picker">
+      <h1>🎆 Pumili ng Set</h1>
+      <p class="picksub">Bawat set: 5 Rounds + Fast Money</p>
+      <div id="pickGrid"></div>
+      <div class="pickerhelp">Keyboard: pindutin ang 1–5 para pumili ng set. Naka-save dito sa device na ito kung alin ang nalaro na.</div>
+    </section>
+
     <!-- REGULAR ROUNDS -->
     <section id="rounds" style="display:flex;flex-direction:column;gap:10px;flex:1">
       <div class="qbox">
@@ -266,7 +301,7 @@
     <!-- FAST MONEY -->
     <section id="fast">
       <div class="qbox">
-        <div class="roundinfo">⚡ Fast Money Bonus Round · Target: 200 points combined</div>
+        <div class="roundinfo"><span id="fmSet">Set 1</span> · ⚡ Fast Money Bonus Round · Target: 200 points combined</div>
         <div class="question">Player 1: 20 seconds · Player 2: 25 seconds</div>
       </div>
       <div class="fmhead">
@@ -309,35 +344,22 @@
 (function(){
   "use strict";
 
-  /* ===== DATA (matches Host Cheat Sheet exactly) ===== */
-  var ROUNDS = [
-    { mult: 1, multLabel: "1× Single Points",
-      q: "Magbigay ng pagkaing laging nasa Media Noche table ng Pinoy.",
-      a: [["Pancit / Bihon / Canton",30],["Hamon",22],["Queso de Bola",16],["Fruit Salad / Buko Salad",12],["Lechon / Crispy Pata",11],["Spaghetti",9]] },
-    { mult: 1, multLabel: "1× Single Points",
-      q: "Ano ang ginagawa ng mga Pinoy para pumasok ang suwerte sa Bagong Taon?",
-      a: [["Tumalon pag-12 midnight",28],["Kumain / maglagay ng 12 bilog na prutas",24],["Magsuot ng polka dots",18],["Maglagay ng barya sa bulsa",13],["Magbukas ng pinto at bintana",10],["Magpaingay / magpaputok",7]] },
-    { mult: 2, multLabel: "2× Double Points",
-      q: "Ano ang pinakakaraniwang New Year resolution ng Pinoy?",
-      a: [["Mag-diet / pumayat",31],["Mag-ipon / magtipid",23],["Mag-exercise / mag-gym",17],["Tumigil sa bisyo",12],["Mag-aral / mag-upskill",10],["Maghanap ng jowa / mag-asawa",7]] },
-    { mult: 2, multLabel: "2× Double Points",
-      q: "Ano ang maririnig o makikita sa labas pagdating ng 12 midnight ng Bagong Taon?",
-      a: [["Paputok / Fireworks",35],["Busina ng sasakyan",21],["Sigawan ng \"Happy New Year!\"",16],["Pagpalo ng kaldero / kawali",12],["Tugtog / Videoke",9],["Kampana ng simbahan",7]] },
-    { mult: 3, multLabel: "3× Triple Points",
-      q: "Ano ang ginagawa ng pamilyang Pinoy sa January 1?",
-      a: [["Kumain ng tirang Media Noche",29],["Matulog nang late / magpahinga",23],["Bumisita sa kamag-anak",17],["Magbilang ng natanggap na pera",13],["Manood ng fireworks / mag-picture",10],["Magplano ng resolution",8]] }
-  ];
-  /* Fast Money: question titles only — answers stay on the host sheet (host.html) */
-  var FM_Q = [
-    "Q1. Isang bilog na prutas na pampaswerte sa Bagong Taon",
-    "Q2. Isang kulay na sinusuot para sa suwerte sa New Year",
-    "Q3. Isang uri ng paputok",
-    "Q4. Isang inumin sa Media Noche",
-    "Q5. Ano ang isinisigaw pagdating ng 12 midnight?"
-  ];
+  /* ===== DATA: feud-data.js (also used by host.html) ===== */
+  var SET = 0;
+  var ROUNDS = FEUD_SETS[0].rounds;
+  var FM_Q = [];
+  function useSet(i){
+    SET = i;
+    ROUNDS = FEUD_SETS[i].rounds;
+    FM_Q = FEUD_SETS[i].fm.map(function(f, k){ return "Q" + (k + 1) + ". " + f.q; });
+  }
+  useSet(0);
 
   /* ===== STATE ===== */
-  var STORE = "nyFeud2027";
+  var PLAYED = "nyFeud2027_played";
+  var TEAMPREF = "nyFeud2027_teams";
+  var picking = true;
+  function storeKey(i){ return i === 0 ? "nyFeud2027" : "nyFeud2027_set" + (i + 1); }
   function freshState(){
     return {
       tab: 0,
@@ -347,12 +369,35 @@
       fm: [], p1Hidden: false, timerLen: 20
     };
   }
-  var S = freshState();
-  try {
-    var saved = localStorage.getItem(STORE);
-    if (saved) { var p = JSON.parse(saved); if (p && p.rounds && p.rounds.length === 5) { S = p; } }
-  } catch(e){}
-  function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} }
+  function loadState(i){
+    try { var p = JSON.parse(localStorage.getItem(storeKey(i)) || "null"); if (p && p.rounds && p.rounds.length === 5) return p; } catch(e){}
+    return null;
+  }
+  function hasProgress(st){
+    try {
+      if (!st) return false;
+      if (st.scoreA > 0 || st.scoreB > 0) return true;
+      if (st.rounds && st.rounds.some(function(r){ return r.strikes > 0 || r.tiles.some(function(t){ return t > 0; }); })) return true;
+      if (st.fm && st.fm.some(function(x){ return x && (x.a1 || x.p1 !== "" && x.p1 != null || x.a2 || x.p2 !== "" && x.p2 != null); })) return true;
+    } catch(e){}
+    return false;
+  }
+  function readPlayed(){
+    try { var p = JSON.parse(localStorage.getItem(PLAYED) || "{}"); if (p && typeof p === "object") return p; } catch(e){}
+    return {};
+  }
+  function markPlayed(i){
+    var p = readPlayed();
+    if (!p[i]) { p[i] = true; try { localStorage.setItem(PLAYED, JSON.stringify(p)); } catch(e){} }
+  }
+  /* keep track of a Set 1 game saved before sets were added */
+  if (hasProgress(loadState(0))) markPlayed(0);
+
+  var S = loadState(0) || freshState();
+  function save(){
+    if (hasProgress(S)) markPlayed(SET);
+    try { localStorage.setItem(storeKey(SET), JSON.stringify(S)); } catch(e){}
+  }
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -541,7 +586,7 @@
     if (fast) { renderFM(); return; }
 
     var r = ROUNDS[S.tab], st = curRound();
-    $("roundinfo").textContent = "Round " + (S.tab + 1) + " of 5 · " + r.multLabel;
+    $("roundinfo").textContent = "Set " + (SET + 1) + " · Round " + (S.tab + 1) + " of 5 · " + r.multLabel;
     $("question").textContent = r.q;
     $("pot").textContent = potOf(S.tab);
     var base = 0; st.tiles.forEach(function(v,k){ if (v === 1) base += r.a[k][1]; });
@@ -584,7 +629,7 @@
   });
   function bindName(id, key){
     var el = $(id);
-    el.addEventListener("blur", function(){ var t = el.textContent.trim(); S[key] = t || (key === "nameA" ? "Team Media Noche" : "Team Bagong Taon"); el.textContent = S[key]; save(); render(); });
+    el.addEventListener("blur", function(){ var t = el.textContent.trim(); S[key] = t || (key === "nameA" ? "Team Media Noche" : "Team Bagong Taon"); el.textContent = S[key]; rememberPrefs(); save(); render(); });
     el.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
   }
   bindName("nameA", "nameA"); bindName("nameB", "nameB");
@@ -609,15 +654,79 @@
     }, 250);
   };
   $("fsBtn").onclick = paskoToggleFullscreen;
+  function rememberPrefs(){
+    try { localStorage.setItem(TEAMPREF, JSON.stringify({ nameA: S.nameA, nameB: S.nameB, muted: S.muted })); } catch(e){}
+  }
+  function renderPicker(){
+    var grid = $("pickGrid"); grid.innerHTML = "";
+    var played = readPlayed();
+    FEUD_SETS.forEach(function(set, i){
+      var st = loadState(i);
+      if (hasProgress(st) && !played[i]) { markPlayed(i); played[i] = true; }
+      var wrap = document.createElement("div");
+      wrap.className = "pick" + (played[i] ? " played" : "");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pickmain"; b.id = "pick" + (i + 1);
+      b.innerHTML = '<span class="pn"></span><span class="ptitle"></span><span class="pdesc"></span><span class="pstatus"></span>';
+      b.querySelector(".pn").textContent = "Set " + (i + 1);
+      b.querySelector(".ptitle").textContent = set.name;
+      b.querySelector(".pdesc").textContent = set.desc;
+      var resumable = hasProgress(st);
+      b.querySelector(".pstatus").textContent = played[i] ? (resumable ? "✅ Nalaro na · ▶ Ituloy" : "✅ Nalaro na · ▶ Ulitin") : "▶ Hindi pa nalaro";
+      b.onclick = function(){ openSet(i, false); };
+      wrap.appendChild(b);
+      if (resumable) {
+        var again = document.createElement("button");
+        again.type = "button"; again.className = "pickagain"; again.textContent = "↺ Simulan ulit ang Set " + (i + 1);
+        again.onclick = function(){
+          if (confirm("Simulan ulit ang Set " + (i + 1) + "? Mabubura ang scores ng set na ito.")) openSet(i, true);
+        };
+        wrap.appendChild(again);
+      }
+      grid.appendChild(wrap);
+    });
+  }
+  function showPicker(){
+    pauseTimer();
+    picking = true;
+    document.body.classList.add("picking");
+    $("brand").textContent = "🎆 Pinoy New Year Family Feud";
+    $("overlay").classList.remove("show");
+    renderPicker();
+    window.scrollTo(0, 0);
+  }
+  function openSet(i, restart){
+    rememberPrefs();
+    var prev = { nameA: S.nameA, nameB: S.nameB, muted: S.muted };
+    try { var pref = JSON.parse(localStorage.getItem(TEAMPREF) || "null"); if (pref) prev = pref; } catch(e){}
+    useSet(i);
+    S = (!restart && loadState(i)) || null;
+    if (!S) { S = freshState(); }
+    S.nameA = prev.nameA || S.nameA; S.nameB = prev.nameB || S.nameB;
+    S.muted = !!prev.muted;
+    if (!S.timerLen) S.timerLen = 20;
+    timerRunning = false; stopTimerLoop(); timerLeft = S.timerLen;
+    jackpotShown = fmTotal() >= 200;
+    picking = false;
+    document.body.classList.remove("picking");
+    $("brand").textContent = "🎆 Family Feud · Set " + (i + 1);
+    $("fmSet").textContent = "Set " + (i + 1);
+    $("nameA").textContent = S.nameA; $("nameB").textContent = S.nameB;
+    save(); buildFM(); render();
+    window.scrollTo(0, 0);
+  }
+  $("setsBtn").onclick = function(){
+    if (picking) return;
+    if ((hasProgress(S) || timerRunning) && !confirm("Babalik sa pagpili ng set? Naka-save ang laro ninyo at pwede itong ituloy.")) return;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    showPicker();
+  };
   $("menuBtn").onclick = function(){
-    var hasScores = false;
-    try {
-      hasScores = (S.scoreA > 0 || S.scoreB > 0);
-      if (!hasScores && S.rounds) hasScores = S.rounds.some(function(r){ return r.strikes > 0 || r.tiles.some(function(t){ return t > 0; }); });
-      if (!hasScores && S.fm && S.fm.length) hasScores = S.fm.some(function(x){ return x && (x.a1 || x.p1 !== "" && x.p1 != null || x.a2 || x.p2 !== "" && x.p2 != null); });
-    } catch(e){}
-    if (hasScores && !confirm("Babalik sa main menu? Mare-reset ang current scores.")) return;
-    if (hasScores) { try { var m = S.muted; S = freshState(); S.muted = m; save(); } catch(e){} }
+    if (!picking) {
+      var hasScores = hasProgress(S);
+      if (hasScores && !confirm("Babalik sa main menu? Mare-reset ang current scores.")) return;
+      if (hasScores) { try { rememberPrefs(); var m = S.muted; S = freshState(); S.muted = m; save(); } catch(e){} }
+    }
     location.href = "./index.html";
   };
 
@@ -626,6 +735,10 @@
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var k = e.key;
+    if (picking) {
+      if (/^[1-5]$/.test(k)) { openSet(parseInt(k, 10) - 1, false); e.preventDefault(); }
+      return;
+    }
     if (S.tab <= 4){
       if (/^[1-6]$/.test(k)) { toggleTile(parseInt(k,10) - 1); e.preventDefault(); }
       else if (k === "x" || k === "X") { strike(); e.preventDefault(); }
@@ -738,6 +851,7 @@
   jackpotShown = fmTotal() >= 200;
   buildFM();
   render();
+  showPicker();
 })();
 </script>
 <script>

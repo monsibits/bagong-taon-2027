@@ -32,6 +32,14 @@
     h2{break-after:avoid}
     table{break-inside:avoid}
   }
+
+  .setnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .setnav a{border:2px solid #f2c744;border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:800}
+  .hostset{scroll-margin-top:12px}
+  @media print{
+    .setnav{display:none}
+    .hostset + .hostset{break-before:page}
+  }
 </style>
 </head>
 <body>
@@ -53,66 +61,98 @@
   <h2>🎊 Pinoy New Year Family Feud</h2>
   <p><b>Paano:</b> 2 teams (i-tap ang pangalan para palitan). Face-off: unang team na makasagot ang maglalaro. I-tap ang tile (o pindutin ang 1–6) para i-reveal. Mali = <b>Strike (X)</b>. Pag 3 strikes, pwedeng mang-agaw ang kabilang team ng isang sagot. <b>Award Pot</b> sa nanalong team. Round 1–2 = 1×, Round 3–4 = 2×, Round 5 = 3×.</p>
 
-  <h3>Round 1 <span class="mult">1×</span></h3>
-  <p>Magbigay ng pagkaing laging nasa Media Noche table ng Pinoy.</p>
-  <table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr>
-    <tr><td class="n">1</td><td>Pancit / Bihon / Canton</td><td class="p">30</td></tr>
-    <tr><td class="n">2</td><td>Hamon</td><td class="p">22</td></tr>
-    <tr><td class="n">3</td><td>Queso de Bola</td><td class="p">16</td></tr>
-    <tr><td class="n">4</td><td>Fruit Salad / Buko Salad</td><td class="p">12</td></tr>
-    <tr><td class="n">5</td><td>Lechon / Crispy Pata</td><td class="p">11</td></tr>
-    <tr><td class="n">6</td><td>Spaghetti</td><td class="p">9</td></tr></table>
+  <p><b>5 sets:</b> Pumili sa simula ng Family Feud. Pindutin ang <b>🗂️ Sets</b> para bumalik at pumili ng ibang set; naka-save ang laro para maituloy.</p>
+  <nav class="setnav" aria-label="Mga set"><a href="#set1">Set 1</a> <a href="#set2">Set 2</a> <a href="#set3">Set 3</a> <a href="#set4">Set 4</a> <a href="#set5">Set 5</a> </nav>
+<section class="hostset" id="set1">
+<h2>Set 1 · Media Noche Classics</h2>
+<div class="hostrounds">
+<div class="hostround"><h3>Set 1 · Round 1 <span class="mult">1×</span></h3><p>Magbigay ng pagkaing laging nasa Media Noche table ng Pinoy.</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Pancit / Bihon / Canton</td><td class="p">30</td></tr><tr><td class="n">2</td><td>Hamon</td><td class="p">22</td></tr><tr><td class="n">3</td><td>Queso de Bola</td><td class="p">16</td></tr><tr><td class="n">4</td><td>Fruit Salad / Buko Salad</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Lechon / Crispy Pata</td><td class="p">11</td></tr><tr><td class="n">6</td><td>Spaghetti</td><td class="p">9</td></tr></table></div>
+<div class="hostround"><h3>Set 1 · Round 2 <span class="mult">1×</span></h3><p>Ano ang ginagawa ng mga Pinoy para pumasok ang suwerte sa Bagong Taon?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Tumalon pag-12 midnight</td><td class="p">28</td></tr><tr><td class="n">2</td><td>Kumain / maglagay ng 12 bilog na prutas</td><td class="p">24</td></tr><tr><td class="n">3</td><td>Magsuot ng polka dots</td><td class="p">18</td></tr><tr><td class="n">4</td><td>Maglagay ng barya sa bulsa</td><td class="p">13</td></tr><tr><td class="n">5</td><td>Magbukas ng pinto at bintana</td><td class="p">10</td></tr><tr><td class="n">6</td><td>Magpaingay / magpaputok</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 1 · Round 3 <span class="mult">2×</span></h3><p>Ano ang pinakakaraniwang New Year resolution ng Pinoy?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Mag-diet / pumayat</td><td class="p">31</td></tr><tr><td class="n">2</td><td>Mag-ipon / magtipid</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Mag-exercise / mag-gym</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Tumigil sa bisyo</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Mag-aral / mag-upskill</td><td class="p">10</td></tr><tr><td class="n">6</td><td>Maghanap ng jowa / mag-asawa</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 1 · Round 4 <span class="mult">2×</span></h3><p>Ano ang maririnig o makikita sa labas pagdating ng 12 midnight ng Bagong Taon?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Paputok / Fireworks</td><td class="p">35</td></tr><tr><td class="n">2</td><td>Busina ng sasakyan</td><td class="p">21</td></tr><tr><td class="n">3</td><td>Sigawan ng &quot;Happy New Year!&quot;</td><td class="p">16</td></tr><tr><td class="n">4</td><td>Pagpalo ng kaldero / kawali</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Tugtog / Videoke</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Kampana ng simbahan</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 1 · Round 5 <span class="mult">3×</span></h3><p>Ano ang ginagawa ng pamilyang Pinoy sa January 1?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Kumain ng tirang Media Noche</td><td class="p">29</td></tr><tr><td class="n">2</td><td>Matulog nang late / magpahinga</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Bumisita sa kamag-anak</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Magbilang ng natanggap na pera</td><td class="p">13</td></tr><tr><td class="n">5</td><td>Manood ng fireworks / mag-picture</td><td class="p">10</td></tr><tr><td class="n">6</td><td>Magplano ng resolution</td><td class="p">8</td></tr></table></div>
+</div>
+<h3>⚡ Set 1 · Fast Money</h3>
+<p>Pareho ang rules sa lahat ng set. Player 1: 20 segundo. Player 2: 25 segundo. Target: <b>200 points</b> combined. Kung inulit ni Player 2 ang sagot ni Player 1, <b>Duplicate!</b> (0 pts, bigyan ng panibagong sagot). I-type ang points sa board. Ang points sa baba ay gabay lang; kung malapit ang sagot, bigyan ng points ng pinakamalapit.</p>
+<table><tr><th>Tanong</th><th>Sagot (pts)</th></tr><tr><td>Q1. Isang bilog na prutas na pampaswerte sa Bagong Taon</td><td>Grapes (35) · Dalandan / Orange (25) · Mansanas (18) · Pakwan (12) · Melon (10)</td></tr><tr><td>Q2. Isang kulay na sinusuot para sa suwerte sa New Year</td><td>Puti (34) · Pula (26) · Dilaw / Gold (18) · Pink (12) · Berde (10)</td></tr><tr><td>Q3. Isang uri ng paputok</td><td>Kwitis (32) · Luces (20) · Five Star (16) · Pla-pla (14) · Judas Belt (10) · Fountain (8)</td></tr><tr><td>Q4. Isang inumin sa Media Noche</td><td>Softdrinks / Coke (30) · Juice (22) · Beer (18) · Wine / Champagne (14) · Fruit Punch (10) · Tubig (6)</td></tr><tr><td>Q5. Ano ang isinisigaw pagdating ng 12 midnight?</td><td>Happy New Year! (55) · Manigong Bagong Taon! (25) · Yehey / Woohoo! (10) · Congratulations! (5) · Ingat! (5)</td></tr></table>
+</section>
 
-  <h3>Round 2 <span class="mult">1×</span></h3>
-  <p>Ano ang ginagawa ng mga Pinoy para pumasok ang suwerte sa Bagong Taon?</p>
-  <table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr>
-    <tr><td class="n">1</td><td>Tumalon pag-12 midnight</td><td class="p">28</td></tr>
-    <tr><td class="n">2</td><td>Kumain / maglagay ng 12 bilog na prutas</td><td class="p">24</td></tr>
-    <tr><td class="n">3</td><td>Magsuot ng polka dots</td><td class="p">18</td></tr>
-    <tr><td class="n">4</td><td>Maglagay ng barya sa bulsa</td><td class="p">13</td></tr>
-    <tr><td class="n">5</td><td>Magbukas ng pinto at bintana</td><td class="p">10</td></tr>
-    <tr><td class="n">6</td><td>Magpaingay / magpaputok</td><td class="p">7</td></tr></table>
+<section class="hostset" id="set2">
+<h2>Set 2 · Handa na ang Pamilya</h2>
+<div class="hostrounds">
+<div class="hostround"><h3>Set 2 · Round 1 <span class="mult">1×</span></h3><p>Ano ang ginagawa ng mga Pinoy para maghanda sa bisperas ng Bagong Taon?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Mamili sa palengke / supermarket</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Maglinis ng bahay</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Magluto ng maraming ulam</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Mamili ng bagong damit</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Mag-decorate ng bahay</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Mag-imbita ng kamag-anak</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 2 · Round 2 <span class="mult">1×</span></h3><p>Ano ang kadalasang hinihiling o ipinapanalangin ng Pinoy sa Bagong Taon?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Kalusugan ng pamilya</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Pera at kasaganaan</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Kaligtasan</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Trabaho o promotion</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Mahabang buhay</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Kapayapaan sa pamilya</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 2 · Round 3 <span class="mult">2×</span></h3><p>Ano ang gagawin mo kapag naubos ang yelo o softdrinks sa gitna ng handaan?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Bibili sa sari-sari store</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Hihingi sa kapitbahay</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Magpapasugo sa kapatid o anak</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Tubig na lang ang iinumin</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Maghahanap sa ibang ref</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Magpapa-deliver</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 2 · Round 4 <span class="mult">2×</span></h3><p>Ano ang dinadala o hawak ng mga bata habang naghihintay ng fireworks?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Chichirya</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Laruan</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Party hat o torotot</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Glow stick o kumikinang na laruan</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Kumot o unan</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Juice o tubig</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 2 · Round 5 <span class="mult">3×</span></h3><p>Ano ang kadalasang dahilan kung bakit may natutulog bago mag-12 midnight?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Sobrang busog</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Pagod sa pagluluto</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Kulang sa tulog</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Ang sarap humiga sa sofa</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Inaantok na ang mga bata</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Napakalakas ng aircon</td><td class="p">7</td></tr></table></div>
+</div>
+<h3>⚡ Set 2 · Fast Money</h3>
+<table><tr><th>Tanong</th><th>Sagot (pts)</th></tr><tr><td>Q1. Isang bagay na ginagamit sa paglilinis ng bahay bago mag-New Year</td><td>Walis (35) · Basahan o mop (25) · Dustpan (18) · Vacuum (13) · Trash bag (9)</td></tr><tr><td>Q2. Isang damit na bagong suot tuwing Bagong Taon</td><td>T-shirt (35) · Dress (25) · Pajama (18) · Sapatos o tsinelas (13) · Pantalon o shorts (9)</td></tr><tr><td>Q3. Isang bagay na ipinopost mo sa social media tuwing New Year</td><td>Family photo (35) · Picture ng fireworks (25) · Greeting (18) · Picture ng pagkain (13) · Highlights ng nakaraang taon (9)</td></tr><tr><td>Q4. Isang bagay na binabago o itinatapon ng mga tao bago mag-Bagong Taon</td><td>Lumang damit (35) · Basura (25) · Sirang gamit (18) · Lumang kalendaryo (13) · Lumang papel at notes (9)</td></tr><tr><td>Q5. Saan pupuntahan ng pamilya para manood ng New Year fireworks?</td><td>Sa labas ng bahay (35) · Manila Bay o MOA (25) · Bubong o terrace (18) · Park o plaza (13) · Beach (9)</td></tr></table>
+</section>
 
-  <h3>Round 3 <span class="mult">2×</span></h3>
-  <p>Ano ang pinakakaraniwang New Year resolution ng Pinoy?</p>
-  <table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr>
-    <tr><td class="n">1</td><td>Mag-diet / pumayat</td><td class="p">31</td></tr>
-    <tr><td class="n">2</td><td>Mag-ipon / magtipid</td><td class="p">23</td></tr>
-    <tr><td class="n">3</td><td>Mag-exercise / mag-gym</td><td class="p">17</td></tr>
-    <tr><td class="n">4</td><td>Tumigil sa bisyo</td><td class="p">12</td></tr>
-    <tr><td class="n">5</td><td>Mag-aral / mag-upskill</td><td class="p">10</td></tr>
-    <tr><td class="n">6</td><td>Maghanap ng jowa / mag-asawa</td><td class="p">7</td></tr></table>
+<section class="hostset" id="set3">
+<h2>Set 3 · Pagkain at Kusina</h2>
+<div class="hostrounds">
+<div class="hostround"><h3>Set 3 · Round 1 <span class="mult">1×</span></h3><p>Magbigay ng street food na laging kinakain ng Pinoy.</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Fishball</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Kwek-kwek</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Isaw</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Banana cue</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Taho</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Sorbetes</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 3 · Round 2 <span class="mult">1×</span></h3><p>Ano ang laging hinahanap ng Pinoy pagbukas ng ref?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Tubig o softdrink</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Itlog</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Tirang ulam</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Gatas</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Ice cream</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Prutas</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 3 · Round 3 <span class="mult">2×</span></h3><p>Magbigay ng sawsawan na gamit sa Pinoy food.</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Toyo at calamansi</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Suka at bawang</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Banana ketchup</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Patis</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Bagoong</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Sili</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 3 · Round 4 <span class="mult">2×</span></h3><p>Ano ang gagawin mo kapag napaso ka sa mainit na sabaw?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Uminom ng malamig na tubig</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Hipan ang sabaw</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Bumuka ng bibig at magpapaypay</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Kumain ng kanin</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Ilabas ang dila</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Hihintayin munang lumamig</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 3 · Round 5 <span class="mult">3×</span></h3><p>Magbigay ng dessert o kakanin na abot-kaya sa handaan.</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Halo-halo</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Biko</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Leche flan</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Turon</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Suman</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Puto o kutsinta</td><td class="p">7</td></tr></table></div>
+</div>
+<h3>⚡ Set 3 · Fast Money</h3>
+<table><tr><th>Tanong</th><th>Sagot (pts)</th></tr><tr><td>Q1. Isang paboritong prutas tuwing summer</td><td>Mangga (35) · Saging (25) · Pinya (18) · Lansones (13) · Papaya (9)</td></tr><tr><td>Q2. Isang gamit sa kusina</td><td>Kaldero (35) · Kutsara o sandok (25) · Kutsilyo (18) · Kawali (13) · Rice cooker (9)</td></tr><tr><td>Q3. Isang ulam na masarap isabay sa kanin</td><td>Adobo (35) · Sinigang (25) · Tortang talong (18) · Menudo (13) · Caldereta (9)</td></tr><tr><td>Q4. Isang fast food chain sa Pilipinas</td><td>Jollibee (35) · McDonald&#x27;s (25) · Mang Inasal (18) · Chowking (13) · KFC (9)</td></tr><tr><td>Q5. Isang meryendang Pinoy</td><td>Pandesal (35) · Turon (25) · Lugaw (18) · Banana cue (13) · Ensaymada (9)</td></tr></table>
+</section>
 
-  <h3>Round 4 <span class="mult">2×</span></h3>
-  <p>Ano ang maririnig o makikita sa labas pagdating ng 12 midnight ng Bagong Taon?</p>
-  <table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr>
-    <tr><td class="n">1</td><td>Paputok / Fireworks</td><td class="p">35</td></tr>
-    <tr><td class="n">2</td><td>Busina ng sasakyan</td><td class="p">21</td></tr>
-    <tr><td class="n">3</td><td>Sigawan ng "Happy New Year!"</td><td class="p">16</td></tr>
-    <tr><td class="n">4</td><td>Pagpalo ng kaldero / kawali</td><td class="p">12</td></tr>
-    <tr><td class="n">5</td><td>Tugtog / Videoke</td><td class="p">9</td></tr>
-    <tr><td class="n">6</td><td>Kampana ng simbahan</td><td class="p">7</td></tr></table>
+<section class="hostset" id="set4">
+<h2>Set 4 · Pamilya at Uso</h2>
+<div class="hostrounds">
+<div class="hostround"><h3>Set 4 · Round 1 <span class="mult">1×</span></h3><p>Ano ang madalas na sinasabi ng Nanay kapag aalis ka ng bahay?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Ingat ka!</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Huwag kang magpalalim ng gabi</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Kumain ka na ba?</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Magdala ka ng payong</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Mag-text ka pagdating mo</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Isara mo ang pinto</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 4 · Round 2 <span class="mult">1×</span></h3><p>Ano ang pinag-aagawan o pinag-aawayan ng magkakapatid sa bahay?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Remote ng TV</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Huling piraso ng pagkain</td><td class="p">23</td></tr><tr><td class="n">3</td><td>CR</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Charger</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Kama o unan</td><td class="p">9</td></tr><tr><td class="n">6</td><td>WiFi</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 4 · Round 3 <span class="mult">2×</span></h3><p>Ano ang gagawin ng pamilya kapag biglang nawalan ng kuryente?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Hanapin ang flashlight o kandila</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Gamitin ang ilaw ng cellphone</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Sumigaw ng &quot;Brownout!&quot;</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Magpaypay</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Uupo sa labas</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Gamitin ang generator / power bank</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 4 · Round 4 <span class="mult">2×</span></h3><p>Ano ang ginagawa ng mga kamag-anak kapag nagpa-picture ang buong pamilya?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Tumayo sa likod at mag-peace sign</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Umupo sa harap</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Sigaw: &quot;Tingin dito!&quot;</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Mag-ayos ng buhok</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Umulit ng ilang beses</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Maghanap ng kukuha ng picture</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 4 · Round 5 <span class="mult">3×</span></h3><p>Ano ang laging dala ng mga Tita sa kanilang bag o maleta?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Wallet o pera</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Tissue</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Payong</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Gamot</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Salamin at makeup</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Kendi o snacks</td><td class="p">7</td></tr></table></div>
+</div>
+<h3>⚡ Set 4 · Fast Money</h3>
+<table><tr><th>Tanong</th><th>Sagot (pts)</th></tr><tr><td>Q1. Isang tawag sa nakatatandang kamag-anak</td><td>Lola o Lolo (35) · Tita o Tito (25) · Ate o Kuya (18) · Ninang o Ninong (13) · Nanay o Tatay (9)</td></tr><tr><td>Q2. Isang laro na nilalaro ng buong pamilya sa bahay</td><td>Baraha (35) · Tong-its (25) · Monopoly / board games (18) · Pusoy Dos o sakla (13) · Charades (9)</td></tr><tr><td>Q3. Isang bagay na sinasabi ng Tatay kapag nagda-drive</td><td>Sandali lang, nandito na tayo (35) · Huwag kayong maingay (25) · Nasaan ang daan? (18) · I-check ang directions (13) · Kailangan kong magpa-gas (9)</td></tr><tr><td>Q4. Isang lugar sa bahay kung saan nagtitipon ang pamilya</td><td>Sala (35) · Kainan (25) · Kusina (18) · Veranda o terrace (13) · Kwarto (9)</td></tr><tr><td>Q5. Isang dahilan para mag-family gathering</td><td>Birthday (35) · New Year (25) · Christmas (18) · Christening o binyag (13) · Anniversary (9)</td></tr></table>
+</section>
 
-  <h3>Round 5 <span class="mult">3×</span></h3>
-  <p>Ano ang ginagawa ng pamilyang Pinoy sa January 1?</p>
-  <table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr>
-    <tr><td class="n">1</td><td>Kumain ng tirang Media Noche</td><td class="p">29</td></tr>
-    <tr><td class="n">2</td><td>Matulog nang late / magpahinga</td><td class="p">23</td></tr>
-    <tr><td class="n">3</td><td>Bumisita sa kamag-anak</td><td class="p">17</td></tr>
-    <tr><td class="n">4</td><td>Magbilang ng natanggap na pera</td><td class="p">13</td></tr>
-    <tr><td class="n">5</td><td>Manood ng fireworks / mag-picture</td><td class="p">10</td></tr>
-    <tr><td class="n">6</td><td>Magplano ng resolution</td><td class="p">8</td></tr></table>
-
-  <h3>⚡ Fast Money</h3>
-  <p>Player 1: 20 segundo. Player 2: 25 segundo. Target: <b>200 points</b> combined. Kung inulit ni Player 2 ang sagot ni Player 1, <b>Duplicate!</b> (0 pts, bigyan ng panibagong sagot). I-type ang points sa board. Ang points sa baba ay gabay lang; kung malapit ang sagot, bigyan ng points ng pinakamalapit.</p>
-  <table>
-    <tr><th>Tanong</th><th>Sagot (pts)</th></tr>
-    <tr><td>Q1. Isang bilog na prutas na pampaswerte sa Bagong Taon</td><td>Grapes (35) · Dalandan / Orange (25) · Mansanas (18) · Pakwan (12) · Melon (10)</td></tr>
-    <tr><td>Q2. Isang kulay na sinusuot para sa suwerte sa New Year</td><td>Puti (34) · Pula (26) · Dilaw / Gold (18) · Pink (12) · Berde (10)</td></tr>
-    <tr><td>Q3. Isang uri ng paputok</td><td>Kwitis (32) · Luces (20) · Five Star (16) · Pla-pla (14) · Judas Belt (10) · Fountain (8)</td></tr>
-    <tr><td>Q4. Isang inumin sa Media Noche</td><td>Softdrinks / Coke (30) · Juice (22) · Beer (18) · Wine / Champagne (14) · Fruit Punch (10) · Tubig (6)</td></tr>
-    <tr><td>Q5. Ano ang isinisigaw pagdating ng 12 midnight?</td><td>Happy New Year! (55) · Manigong Bagong Taon! (25) · Yehey / Woohoo! (10) · Congratulations! (5) · Ingat! (5)</td></tr>
-  </table>
+<section class="hostset" id="set5">
+<h2>Set 5 · Gala at Halakhak</h2>
+<div class="hostrounds">
+<div class="hostround"><h3>Set 5 · Round 1 <span class="mult">1×</span></h3><p>Ano ang laging dala ng Pinoy tuwing pupunta sa beach?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Swimsuit</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Sunscreen</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Tuwalya</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Tsinelas</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Baon o pagkain</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Payong o tent</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 5 · Round 2 <span class="mult">1×</span></h3><p>Ano ang ginagawa ng Pinoy habang stuck sa traffic?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Mag-scroll sa cellphone</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Tumugtog ng kanta</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Magreklamo</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Matulog</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Kumain</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Makipag-chat</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 5 · Round 3 <span class="mult">2×</span></h3><p>Ano ang ginagawa ng isang taong napipilitang kumanta sa videoke?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Tumanggi muna</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Kakanta ng isa lang</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Pumili ng kantang alam ng lahat</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Kumanta nang hindi nakatono</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Ipasa ang mic sa iba</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Kumanta pero mahina lang</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 5 · Round 4 <span class="mult">2×</span></h3><p>Ano ang unang tinitingnan ng Pinoy sa cellphone pagkagising?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Oras</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Messages sa Messenger</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Facebook</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Alarm</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Email</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Weather</td><td class="p">7</td></tr></table></div>
+<div class="hostround"><h3>Set 5 · Round 5 <span class="mult">3×</span></h3><p>Saan mo gustong pumunta o magbakasyon sa 2027?</p>
+<table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Boracay</td><td class="p">32</td></tr><tr><td class="n">2</td><td>Baguio</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Palawan</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Japan</td><td class="p">12</td></tr><tr><td class="n">5</td><td>Cebu</td><td class="p">9</td></tr><tr><td class="n">6</td><td>Korea</td><td class="p">7</td></tr></table></div>
+</div>
+<h3>⚡ Set 5 · Fast Money</h3>
+<table><tr><th>Tanong</th><th>Sagot (pts)</th></tr><tr><td>Q1. Isang sasakyan na sinasakyan sa Pilipinas</td><td>Jeepney (35) · Bus (25) · Tricycle (18) · Kotse (13) · Grab o taxi (9)</td></tr><tr><td>Q2. Isang app na laging gamit sa cellphone</td><td>Facebook (35) · Messenger (25) · TikTok (18) · GCash (13) · YouTube (9)</td></tr><tr><td>Q3. Isang bagay na madalas makalimutan sa bahay</td><td>Susi (35) · Wallet (25) · Charger (18) · Payong (13) · Salamin (9)</td></tr><tr><td>Q4. Isang hayop na makikita sa bahay o bakuran</td><td>Aso (35) · Pusa (25) · Manok (18) · Butiki (13) · Isda (9)</td></tr><tr><td>Q5. Isang bagay na gusto mong bilhin gamit ang bonus</td><td>Bagong cellphone (35) · Sapatos (25) · Gamit sa bahay (18) · Gamit o accessories sa kotse (13) · Ticket sa biyahe (9)</td></tr></table>
+</section>
 
   <h2>⏱️ Minute-to-Win-It</h2>
   <p><b>Paano:</b> 60 segundo bawat challenge. Pindutin ang <b>Start</b> (o Space). Pag may natapos bago mag-time, pindutin ang <b>Done!</b> para makita ang natirang oras. Buzzer pag ubos ang oras. 1 point bawat panalo; gamitin ang +/− sa team scores. I-tap ang pangalan ng team para palitan.</p>

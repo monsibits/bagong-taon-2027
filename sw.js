@@ -1,5 +1,5 @@
 /* Media Noche 2027 Party Games — offline cache (network-first for pages, cache-first for icons) */
-var CACHE = "bagong-taon-2027-v3";
+var CACHE = "bagong-taon-2027-v4";
 var ASSETS = [
   "./",
   "./index.html",

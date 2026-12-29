@@ -81,7 +81,7 @@
  .rules{font-size:clamp(25px,2.1vw,36px);line-height:1.3}
  .need{font-size:clamp(21px,1.8vw,30px)}
 }
-@media (min-width:901px) and (max-height:900px){
+@media (min-width:901px) and (min-height:500px){
  body{height:100vh;height:100dvh;overflow:hidden}
  .topbar{padding:5px 14px}
  main{flex:1;min-height:0;padding:8px 12px;gap:12px}
@@ -116,6 +116,27 @@
 
 .safety{font-size:clamp(14px,1.3vw,20px);font-weight:800;color:#ffcc4d;margin-top:5px;line-height:1.2}
 .safety[hidden]{display:none}
+
+#winBtn:disabled{opacity:.4;cursor:default;box-shadow:none;transform:none}
+@media (min-width:1401px) and (min-height:901px){
+ main{padding:14px 24px;gap:20px}
+ .left{gap:10px}
+ .cinfo{font-size:20px}
+ .ctitle{font-size:62px}
+ .time{font-size:150px}
+ .status{font-size:32px}
+ .left .btn{font-size:24px;padding:12px 18px}
+ .turnpick{font-size:23px}
+ .side{padding:18px;gap:10px}
+ .rules{font-size:34px}
+ .need{font-size:28px}
+ .tname{font-size:23px}
+ .tscore{font-size:36px}
+ .team .adj button{font-size:20px;padding:2px 16px}
+ ol.list{gap:6px}
+ ol.list li{padding:5px 10px;font-size:20px}
+}
+
 </style>
 <script src="./fullscreen.js" defer></script>
 </head>
@@ -146,7 +167,7 @@
         <button class="btn go" id="startBtn">▶ Start (Space)</button>
         <button class="btn stop" id="stopBtn">⏸ Stop</button>
         <button class="btn" id="resetBtn">↺ Reset</button>
-        <button class="btn win" id="winBtn">✅ Done! (+1)</button>
+        <button class="btn win" id="winBtn" disabled>✅ Done! (+1)</button>
       </div>
       <div class="controls">
         <button class="btn" id="prevBtn">◀ Prev</button>
@@ -184,8 +205,8 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     { t: "Chopstick Candy", need: "Mangkok ng kendi o mani, chopsticks, maliit na mangkok", r: "Ilipat ang kendi isa-isa gamit ang chopsticks papunta sa maliit na mangkok. Pinakamarami, panalo!" },
     { t: "Ping-Pong Bounce", need: "Ping-pong ball (o kendi), baso", r: "I-bounce ang bola sa mesa at hulihin ito sa loob ng baso. Ilang beses magagawa sa 1 minuto? Pinakamarami, panalo!" },
     { t: "Suck It Up", need: "Straw, 10 maliit na papel o cotton balls, 2 mangkok", r: "Gamit ang straw, sipsipin ang papel at ilipat sa kabilang mangkok. Unang makalipat ng lahat, panalo!" },
-    { t: "Nose Dive", need: "Petroleum jelly, bilog na kendi o cotton balls, plato", r: "Lagyan ng jelly ang ilong. Dumikit ng kendi gamit lang ang ilong at ilipat sa plato. Pinakamarami, panalo!" },
-    { t: "Defying Gravity", need: "3 tinidor, 1 kutsara", r: "Pagkabitin ang 3 tinidor sa gilid ng kutsara at ibalanse sa gilid ng baso o bote. Dapat hindi mahulog nang 3 segundo." },
+    { t: "Nose Dive", need: "Petroleum jelly, bilog na kendi o cotton balls, plato", r: "Lagyan ng jelly ang ilong. Magdikit ng kendi gamit lang ang ilong at ilipat sa plato. Pinakamarami, panalo!" },
+    { t: "Defying Gravity", need: "3 tinidor, 1 kutsara", r: "Ikabit ang 3 tinidor sa gilid ng kutsara at ibalanse sa gilid ng baso o bote. Dapat hindi mahulog nang 3 segundo." },
     { t: "This Blows", need: "Ping-pong ball, mesa", r: "Hipan ang bola mula isang dulo ng mesa papunta sa kabilang dulo nang hindi ito nahuhulog. Ilang beses sa 1 minuto?" },
     { t: "Junk in the Trunk", need: "Tissue box, 6–10 ping-pong balls, tali", r: "Itali ang tissue box sa bewang, nakaharap sa likod. Igalaw ang balakang para mailabas ang lahat ng bola. Unang maubos, panalo!" }
   ];
@@ -195,6 +216,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
   if (!S.done || S.done.length !== CH.length) S.done = CH.map(function(){ return false; });
   function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} }
 
+  var turnStarted = false;
   var LEN = 60, left = LEN, running = false, endAt = 0, raf = null, finished = false, lastTickSec = 60;
   var CIRC = 2 * Math.PI * 88;
   $("fg").style.strokeDasharray = CIRC;
@@ -235,7 +257,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
       b.classList.toggle("win", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     $("winBtn").textContent = "✅ Done! (+1 " + (S.active === "B" ? S.nameB : S.nameA) + ")";
-    $("winBtn").disabled = finished;
+    updateDone();
     $("turnSelect").options[0].textContent = S.nameA;
     $("turnSelect").options[1].textContent = S.nameB;
     $("turnSelect").value = S.active;
@@ -250,7 +272,12 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     });
     drawTime();
   }
+  function canFinish(){
+    return turnStarted && !finished && left > 0 && (!running || Date.now() < endAt);
+  }
+  function updateDone(){ $("winBtn").disabled = !canFinish(); }
   function drawTime(){
+    updateDone();
     var shown = Math.ceil(left - 0.0001); if (shown < 0) shown = 0;
     $("tnum").textContent = shown;
     $("fg").style.strokeDashoffset = CIRC * (1 - left / LEN);
@@ -262,13 +289,14 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     var s = Math.ceil(left - 0.0001);
     if (s !== lastTickSec) { lastTickSec = s; if (s <= 5 && s > 0) tone(1000, 0, 0.08, "square", 0.2); }
     drawTime();
-    if (left <= 0) { running = false; finished = true; buzzer(); $("status").textContent = "⏰ TIME'S UP!"; $("status").className = "status"; return; }
+    if (left <= 0) { running = false; finished = true; buzzer(); $("status").textContent = "⏰ TIME'S UP!"; $("status").className = "status"; updateDone(); return; }
     raf = requestAnimationFrame(loop);
   }
   function start(){
     ac();
     if (running) return;
     if (finished || left <= 0) { left = LEN; finished = false; }
+    turnStarted = true;
     running = true; endAt = Date.now() + left * 1000; lastTickSec = Math.ceil(left);
     tone(660, 0, 0.15, "square", 0.2); tone(990, 0.15, 0.25, "square", 0.2);
     $("status").textContent = "GO! 💪"; $("status").className = "status";
@@ -279,12 +307,16 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     running = false; left = Math.max(0, (endAt - Date.now()) / 1000); cancelAnimationFrame(raf);
     $("status").textContent = "⏸ Paused"; drawTime();
   }
-  function resetTimer(){ running = false; cancelAnimationFrame(raf); left = LEN; finished = false; lastTickSec = 60; $("status").textContent = "Ready? Pindutin ang Start!"; $("status").className = "status"; drawTime(); }
+  function resetTimer(){ turnStarted = false; running = false; cancelAnimationFrame(raf); left = LEN; finished = false; lastTickSec = 60; $("status").textContent = "Ready? Pindutin ang Start!"; $("status").className = "status"; drawTime(); }
   $("startBtn").onclick = start;
   $("stopBtn").onclick = stop;
   $("resetBtn").onclick = resetTimer;
   $("winBtn").onclick = function(){
-    if (finished) { toast("Tapos na ang turn na ito. Pindutin ang Reset para umulit."); return; }
+    if (!canFinish()) {
+      updateDone();
+      if (running && Date.now() >= endAt) loop();
+      return;
+    }
     if (running) left = Math.max(0, (endAt - Date.now()) / 1000);
     running = false; cancelAnimationFrame(raf); finished = true;
     if (S.active === "B") S.scoreB += 1; else S.scoreA += 1;

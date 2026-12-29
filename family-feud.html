@@ -146,7 +146,7 @@
   .hint{font-size:13px;color:#c3c8e6;text-align:center}
 
   /* Short landscape screens (laptops, iPad landscape): keep everything on one screen */
-  @media (min-width:901px) and (max-height:860px){
+  @media (min-width:901px) and (min-height:500px){
     .topbar{padding:5px 12px}
     main{padding:6px 12px 8px;gap:6px}
     #rounds{gap:6px !important}
@@ -235,7 +235,7 @@
  table.fm td.q{font-size:clamp(25px,2.2vw,38px);line-height:1.15}
  .boardwrap{grid-template-columns:minmax(0,1fr) minmax(300px,26vw)}
 }
-@media (min-width:901px) and (max-height:860px){
+@media (min-width:901px) and (min-height:500px){
  body:not(.picking){height:100vh;height:100dvh;overflow:hidden}
  body:not(.picking)>main{min-height:0;padding:5px 12px 8px}
  #rounds{min-height:0}
@@ -293,7 +293,7 @@
 }
 
 
-@media (min-width:901px) and (max-height:860px){
+@media (min-width:901px) and (min-height:500px){
  .back .ans{font-size:32px}
  .team .tname{font-size:28px}
  #fast{gap:4px}
@@ -336,6 +336,56 @@
  .tabs .tab{padding:4px 6px;font-size:13px;white-space:nowrap}
  .tools{flex-wrap:nowrap;gap:3px}
  .tools .tool{padding:4px 5px;font-size:12px;white-space:nowrap}
+}
+
+
+@media (min-width:901px) and (min-height:861px){
+ .topbar{padding:8px 18px}
+ body:not(.picking)>main{padding:12px 20px 16px;gap:10px}
+ #rounds{gap:10px!important}
+ .qbox{padding:10px 16px}
+ .board,.boardwrap{gap:14px}
+ .back .ans{font-size:clamp(34px,3vw,52px)}
+ .back .pts{font-size:44px}
+ .team .tname{font-size:clamp(28px,2.3vw,40px)}
+ .team .tscore{font-size:56px}
+ .pot{font-size:56px}
+ .potlabel{font-size:16px}
+ .mult{font-size:17px}
+ .strikebox{min-height:48px}
+ .side{gap:10px}
+ .adj button{padding:4px 9px}
+ .question{font-size:clamp(32px,4.3vh,48px)}
+ .btn{padding:10px 14px;font-size:clamp(15px,1.3vw,22px)}
+
+ #fast{gap:10px}
+ #fast>.qbox{padding:8px 16px}
+ #fast>.qbox .question{font-size:34px}
+ #fast>.qbox .roundinfo{font-size:20px}
+ #fast .fmcard{padding:8px 12px;gap:12px}
+ #fast .timer,#fast .fmtotal{font-size:56px}
+ #fast .btn{font-size:20px;padding:8px 14px}
+ #fast .seg button{font-size:19px;padding:6px 14px}
+ #fast .jackpot{font-size:40px;padding:6px}
+ #fast table.fm{border-spacing:6px 4px}
+ #fast table.fm th{font-size:21px}
+ #fast table.fm td{padding:6px 10px}
+ #fast table.fm td.q{font-size:32px;line-height:1.1;padding:6px 10px}
+ #fast table.fm input{font-size:25px;padding:6px 10px}
+ #fast .hint{font-size:17px}
+ #fast #fmAwardStatus{font-size:19px}
+ .hint{display:block}
+
+ #picker h1{font-size:56px}
+ .pick{padding:10px}
+ .pickmain{min-height:160px}
+ .pickmain .pn{font-size:52px}
+ .pickmain .ptitle{font-size:28px}
+ .pickmain .pdesc{font-size:20px}
+}
+@media (min-width:901px) and (max-width:1150px) and (min-height:861px){
+ .back .ans{font-size:28px}
+ .team .tname{font-size:24px}
 }
 
 </style>

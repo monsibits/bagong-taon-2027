@@ -68,6 +68,56 @@
     background:rgba(6,8,28,.96);color:#fbf3dc;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;
     font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+@media (min-width:801px) and (min-height:500px){
+ body{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+ .topbar{flex:none;padding:6px 14px}
+ main{flex:1;min-height:0;padding:8px 14px}
+ #setup{flex:1;min-height:0;display:flex;flex-direction:column}
+ #setup h2{font-size:28px;flex:none}
+ #setup>p.note{font-size:17px;margin:6px 0 8px;flex:none}
+ .setupgrid{flex:1;min-height:0}
+ .setupgrid>.card{min-height:0;gap:8px;padding:10px 12px}
+ #setup .note{font-size:17px;margin:0}
+ .presets{flex:1;min-height:0;overflow-y:auto;align-content:flex-start;gap:6px;padding:2px}
+ .presets button{font-size:15px;padding:5px 10px;text-align:left}
+ ul.entries{flex:1;min-height:0;max-height:none}
+ ul.entries li{padding:5px 8px;overflow-wrap:anywhere}
+ ul.entries li .txt{min-width:0}
+ #setup .btn{padding:7px 12px;font-size:17px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+ #setup .btn.big{font-size:21px;padding:8px 18px}
+ #setup input[type=text]{padding:7px 10px;font-size:17px}
+
+ #play{flex:1;min-height:0;gap:1.2vh;width:100%}
+ #play>*{flex:none}
+ .prog{font-size:20px;letter-spacing:1px}
+ #play .paper{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:2.5vh 3vw;overflow:auto;border-width:4px}
+ .paper .q{font-size:23px;margin-bottom:.7vh}
+ .paper .res{font-size:clamp(38px,7vh,76px);line-height:1.12;overflow-wrap:anywhere}
+ .paper .res.long{font-size:clamp(34px,5.6vh,60px)}
+ .paper .res.xlong{font-size:clamp(30px,4.8vh,52px)}
+ .reveal{font-size:clamp(34px,6vh,64px);line-height:1.05;min-height:0;overflow-wrap:anywhere;max-width:100%}
+ .reveal small{font-size:.4em}
+ #play .btn{padding:8px 18px;font-size:20px}
+ #play .btn.big{font-size:24px;padding:9px 24px}
+ #play .scores{max-height:15vh;overflow:auto;width:100%}
+ #play .sc{padding:3px 9px;font-size:17px;flex:none}
+ #play .hint{display:none}
+}
+
+
+@media (min-width:801px) and (max-height:900px){
+ .presets{gap:4px;padding:0}
+ .presets button{font-size:15px;line-height:1.15;padding:4px 10px}
+}
+
+
+@media (min-width:801px) and (max-width:1150px) and (max-height:900px){
+ .setupgrid{grid-template-columns:1.2fr 1fr}
+ .presets{gap:3px}
+ .presets button{line-height:1.1;padding:3px 9px}
+}
+
 </style>
 <script src="./fullscreen.js" defer></script>
 </head>
@@ -206,6 +256,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     var e = S.list[S.idx];
     $("prog").textContent = "Resolution " + (S.idx + 1) + " / " + S.list.length + " · Kaninong resolution 'to? 🤔";
     $("resText").textContent = "“" + e.text + "”";
+    $("resText").className = "res" + (e.text.length > 90 ? " xlong" : e.text.length > 50 ? " long" : "");
     $("reveal").innerHTML = S.revealed ? ('<small>SINULAT NI</small>' + esc(e.who || "???")) : "❓";
     $("revealBtn").textContent = S.revealed ? "🙈 Hide" : "👀 Reveal (Space)";
     var sc = $("scores"); sc.innerHTML = "";

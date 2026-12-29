@@ -40,7 +40,12 @@
     .setnav{display:none}
     .hostset + .hostset{break-before:page}
   }
+
+  h4{color:#f2c744;font-size:18px;margin:16px 0 6px}
+  table{overflow-wrap:anywhere}
+  @media print{h4{color:#000} table.answers{break-inside:auto} tr{break-inside:avoid}}
 </style>
+<script src="./fullscreen.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -59,7 +64,15 @@
   <p class="small">Tip: Buksan muna lahat ng pages habang may internet para ma-save offline. I-tap ang screen once para gumana ang sound. Fullscreen: ⛶ button o "F" key.</p>
 
   <h2>🎊 Pinoy New Year Family Feud</h2>
-  <p><b>Paano:</b> 2 teams (i-tap ang pangalan para palitan). Face-off: unang team na makasagot ang maglalaro. I-tap ang tile (o pindutin ang 1–6) para i-reveal. Mali = <b>Strike (X)</b>. Pag 3 strikes, pwedeng mang-agaw ang kabilang team ng isang sagot. <b>Award Pot</b> sa nanalong team. Round 1–2 = 1×, Round 3–4 = 2×, Round 5 = 3×.</p>
+  <ol>
+    <li><b>Pumili ng set.</b> May 5 sets, at bawat set ay may 5 rounds + Fast Money. I-tap ang pangalan ng team para palitan.</li>
+    <li><b>Read the question.</b> Basahin nang malakas ang tanong. Isang player mula sa bawat team ang magfa-face-off. Ang unang nakasagot ng nasa board ang magko-control, o hayaan ang team na nakasagot ng mas mataas na sagot na pumili kung sila ang maglalaro.</li>
+    <li><b>Reveal.</b> Kung tama ang sagot, i-tap ang tamang tile (o pindutin ang 1–6). Kung nakaligtaan, i-tap ulit para itago.</li>
+    <li><b>Strikes.</b> Kung mali o paulit, pindutin ang <b>Strike (X)</b>. Sa loob ng team, salitan ang pagsagot ng mga miyembro.</li>
+    <li><b>Steal.</b> Pagkatapos ng 3 strikes, isang player ng kabilang team ang puwedeng sumubok mang-agaw. Kung tama, sila ang makakakuha ng pot. Kung mali, sa unang team pa rin mapupunta ang pot.</li>
+    <li><b>Award Pot.</b> Ibigay ang pot sa nanalong team. Round 1–2 = 1×, Round 3–4 = 2×, Round 5 = 3×. Awtomatikong kino-compute ito ng board. Gamitin ang <b>Reveal Remaining</b> para ipakita ang ibang sagot nang walang dagdag na puntos.</li>
+    <li><b>Pause.</b> Kapag bumalik sa 🏠 Menu o 🗂️ Sets, naka-save ang laro. Pindutin ang <b>Ituloy</b> para magpatuloy. <b>Reset Game</b> lang ang nagbubura.</li>
+  </ol>
 
   <p><b>5 sets:</b> Pumili sa simula ng Family Feud. Pindutin ang <b>🗂️ Sets</b> para bumalik at pumili ng ibang set; naka-save ang laro para maituloy.</p>
   <nav class="setnav" aria-label="Mga set"><a href="#set1">Set 1</a> <a href="#set2">Set 2</a> <a href="#set3">Set 3</a> <a href="#set4">Set 4</a> <a href="#set5">Set 5</a> </nav>
@@ -78,7 +91,7 @@
 <table><tr><th>#</th><th>Sagot</th><th>Pts</th></tr><tr><td class="n">1</td><td>Kumain ng tirang Media Noche</td><td class="p">29</td></tr><tr><td class="n">2</td><td>Matulog nang late / magpahinga</td><td class="p">23</td></tr><tr><td class="n">3</td><td>Bumisita sa kamag-anak</td><td class="p">17</td></tr><tr><td class="n">4</td><td>Magbilang ng natanggap na pera</td><td class="p">13</td></tr><tr><td class="n">5</td><td>Manood ng fireworks / mag-picture</td><td class="p">10</td></tr><tr><td class="n">6</td><td>Magplano ng resolution</td><td class="p">8</td></tr></table></div>
 </div>
 <h3>⚡ Set 1 · Fast Money</h3>
-<p>Pareho ang rules sa lahat ng set. Player 1: 20 segundo. Player 2: 25 segundo. Target: <b>200 points</b> combined. Kung inulit ni Player 2 ang sagot ni Player 1, <b>Duplicate!</b> (0 pts, bigyan ng panibagong sagot). I-type ang points sa board. Ang points sa baba ay gabay lang; kung malapit ang sagot, bigyan ng points ng pinakamalapit.</p>
+<p>Pareho ang rules sa lahat ng set. Player 1: 20 segundo. Player 2: 25 segundo. Target: <b>200 points</b> combined. Kung inulit ni Player 2 ang sagot ni Player 1, <b>Duplicate!</b> (0 pts, bigyan ng panibagong sagot). Una, lumayo muna si Player 2 para hindi marinig si Player 1. I-tap ang <b>Hide Player 1</b>, saka ipakita ulit. I-type ang whole numbers na 0 pataas sa board. Isang beses lang puwedeng ibigay ang Fast Money points sa bawat set. Ang points sa baba ay gabay lang; kung malapit ang sagot, bigyan ng points ng pinakamalapit.</p>
 <table><tr><th>Tanong</th><th>Sagot (pts)</th></tr><tr><td>Q1. Isang bilog na prutas na pampaswerte sa Bagong Taon</td><td>Grapes (35) · Dalandan / Orange (25) · Mansanas (18) · Pakwan (12) · Melon (10)</td></tr><tr><td>Q2. Isang kulay na sinusuot para sa suwerte sa New Year</td><td>Puti (34) · Pula (26) · Dilaw / Gold (18) · Pink (12) · Berde (10)</td></tr><tr><td>Q3. Isang uri ng paputok</td><td>Kwitis (32) · Luces (20) · Five Star (16) · Pla-pla (14) · Judas Belt (10) · Fountain (8)</td></tr><tr><td>Q4. Isang inumin sa Media Noche</td><td>Softdrinks / Coke (30) · Juice (22) · Beer (18) · Wine / Champagne (14) · Fruit Punch (10) · Tubig (6)</td></tr><tr><td>Q5. Ano ang isinisigaw pagdating ng 12 midnight?</td><td>Happy New Year! (55) · Manigong Bagong Taon! (25) · Yehey / Woohoo! (10) · Congratulations! (5) · Ingat! (5)</td></tr></table>
 </section>
 
@@ -155,19 +168,25 @@
 </section>
 
   <h2>⏱️ Minute-to-Win-It</h2>
-  <p><b>Paano:</b> 60 segundo bawat challenge. Pindutin ang <b>Start</b> (o Space). Pag may natapos bago mag-time, pindutin ang <b>Done!</b> para makita ang natirang oras. Buzzer pag ubos ang oras. 1 point bawat panalo; gamitin ang +/− sa team scores. I-tap ang pangalan ng team para palitan.</p>
+  <ol>
+    <li>Basahin ang challenge at ihanda ang mga gamit. Piliin sa <b>Naglalaro</b> kung aling team ang tuturn.</li>
+    <li>Pindutin ang <b>Start</b> (o Space). 60 segundo bawat challenge. <b>Stop</b> = pause; <b>Reset</b> = balik sa 60.</li>
+    <li>Kung natapos bago maubos ang oras, pindutin ang <b>Done! (+1)</b>: makakakuha ng 1 point ang napiling team at makikita ang natirang oras.</li>
+    <li>Sa challenges na pinakamaraming nagawa, salitan ang dalawang team. Bilangin ang nagawa ng bawat isa, at gamitin ang +/− para bigyan ng point ang mas mataas. Tutunog ang buzzer kapag ubos na ang oras.</li>
+  </ol>
+  <p><b>⚠️ Ingat: pwedeng mabulunan. Huwag ipasok sa bibig; bantayan ng matanda kapag bata ang naglalaro.</b></p>
   <table><tr><th>#</th><th>Challenge</th><th>Kailangan</th><th>Paano</th></tr>
-    <tr><td class="n">1</td><td>Cookie Face</td><td>1 Oreo o biscuit bawat player</td><td>Biscuit sa noo; ibaba sa bibig nang walang kamay. Unang makakain, panalo.</td></tr>
-    <tr><td class="n">2</td><td>Stack Attack</td><td>12 plastic cups bawat player</td><td>Gumawa ng pyramid, tapos ibalik sa isang stack. Unang matapos, panalo.</td></tr>
-    <tr><td class="n">3</td><td>Penny Hose</td><td>Bote, 10 barya, medyas</td><td>Medyas sa ulo na may barya; igalaw ang ulo para mahulog ang barya sa bote. Pinakamarami, panalo.</td></tr>
-    <tr><td class="n">4</td><td>Chopstick Candy</td><td>Kendi o mani, chopsticks, maliit na mangkok</td><td>Ilipat isa-isa gamit ang chopsticks. Pinakamarami, panalo.</td></tr>
-    <tr><td class="n">5</td><td>Ping-Pong Bounce</td><td>Ping-pong ball (o kendi), baso</td><td>I-bounce sa mesa at hulihin sa baso. Pinakamaraming tama, panalo.</td></tr>
-    <tr><td class="n">6</td><td>Suck It Up</td><td>Straw, 10 papel o cotton balls, 2 mangkok</td><td>Sipsipin gamit ang straw at ilipat. Unang makalipat ng lahat, panalo.</td></tr>
-    <tr><td class="n">7</td><td>Nose Dive</td><td>Petroleum jelly, kendi o cotton balls, plato</td><td>Jelly sa ilong; idikit ang kendi gamit ang ilong at ilipat. Pinakamarami, panalo.</td></tr>
-    <tr><td class="n">8</td><td>Defying Gravity</td><td>3 tinidor, 1 kutsara</td><td>Ikabit ang 3 tinidor sa kutsara at ibalanse sa gilid ng baso nang 3 segundo.</td></tr>
-    <tr><td class="n">9</td><td>This Blows</td><td>Ping-pong ball, mesa</td><td>Hipan ang bola patawid ng mesa nang hindi nahuhulog. Ilang beses sa 1 minuto?</td></tr>
-    <tr><td class="n">10</td><td>Junk in the Trunk</td><td>Tissue box, 6–10 ping-pong balls, tali</td><td>Tissue box sa bewang, sa likod; igalaw ang balakang para mailabas ang bola. Unang maubos, panalo.</td></tr>
-  </table>
+<tr><td class="n">1</td><td>Cookie Face</td><td>1 Oreo o biscuit bawat player</td><td>Ilagay ang biscuit sa noo. Nang walang kamay, ibaba ito papunta sa bibig. Unang makakain, panalo!</td></tr>
+<tr><td class="n">2</td><td>Stack Attack</td><td>12 plastic cups bawat player</td><td>Gumawa ng 2 pyramid na tig-6 na tasa (3-2-1), tapos ibalik ang lahat sa isang stack. Unang matapos, panalo!</td></tr>
+<tr><td class="n">3</td><td>Penny Hose</td><td>Bote, 10 barya, medyas o stocking</td><td>Lagyan ng barya ang malinis na medyas at isuot ito nang maluwag sa ulo. Igalaw ang ulo para mahulog ang barya sa bote. Pinakamaraming barya sa loob ng 1 minuto, panalo! <b>⚠️ Pwedeng mabulunan. Ilayo sa maliliit na bata ang barya, kendi at maliliit na bagay. Kailangan ng bantay na matanda.</b></td></tr>
+<tr><td class="n">4</td><td>Chopstick Candy</td><td>Mangkok ng kendi o mani, chopsticks, maliit na mangkok</td><td>Ilipat ang kendi isa-isa gamit ang chopsticks papunta sa maliit na mangkok. Pinakamarami, panalo! <b>⚠️ Pwedeng mabulunan. Ilayo sa maliliit na bata ang barya, kendi at maliliit na bagay. Kailangan ng bantay na matanda.</b></td></tr>
+<tr><td class="n">5</td><td>Ping-Pong Bounce</td><td>Ping-pong ball (o kendi), baso</td><td>I-bounce ang bola sa mesa at hulihin ito sa loob ng baso. Ilang beses magagawa sa 1 minuto? Pinakamarami, panalo! <b>⚠️ Pwedeng mabulunan. Ilayo sa maliliit na bata ang barya, kendi at maliliit na bagay. Kailangan ng bantay na matanda.</b></td></tr>
+<tr><td class="n">6</td><td>Suck It Up</td><td>Straw, 10 maliit na papel o cotton balls, 2 mangkok</td><td>Gamit ang straw, sipsipin ang papel at ilipat sa kabilang mangkok. Unang makalipat ng lahat, panalo! <b>⚠️ Pwedeng mabulunan. Ilayo sa maliliit na bata ang barya, kendi at maliliit na bagay. Kailangan ng bantay na matanda.</b></td></tr>
+<tr><td class="n">7</td><td>Nose Dive</td><td>Petroleum jelly, bilog na kendi o cotton balls, plato</td><td>Lagyan ng jelly ang ilong. Dumikit ng kendi gamit lang ang ilong at ilipat sa plato. Pinakamarami, panalo! <b>⚠️ Pwedeng mabulunan. Ilayo sa maliliit na bata ang barya, kendi at maliliit na bagay. Kailangan ng bantay na matanda.</b></td></tr>
+<tr><td class="n">8</td><td>Defying Gravity</td><td>3 tinidor, 1 kutsara</td><td>Pagkabitin ang 3 tinidor sa gilid ng kutsara at ibalanse sa gilid ng baso o bote. Dapat hindi mahulog nang 3 segundo.</td></tr>
+<tr><td class="n">9</td><td>This Blows</td><td>Ping-pong ball, mesa</td><td>Hipan ang bola mula isang dulo ng mesa papunta sa kabilang dulo nang hindi ito nahuhulog. Ilang beses sa 1 minuto?</td></tr>
+<tr><td class="n">10</td><td>Junk in the Trunk</td><td>Tissue box, 6–10 ping-pong balls, tali</td><td>Itali ang tissue box sa bewang, nakaharap sa likod. Igalaw ang balakang para mailabas ang lahat ng bola. Unang maubos, panalo!</td></tr>
+</table>
 
   <h2>🤫 Hula Resolution</h2>
   <ol>
@@ -186,8 +205,144 @@
     <li><b>Rehearsal:</b> pindutin ang <b>🧪 Test 15s</b> (o idagdag ang <code>?test=15</code> sa link) para mag-countdown ng 15 segundo.</li>
   </ul>
 
-  <h2>🐡 Puffer Bagong Taon · 🎭 Charades / Pinoy Henyo</h2>
-  <p>Parehong rules ng Pasko version, New Year prompts na lang. Puffer: sagot nang malakas bago maubos ang oras, bawal ulitin; mali o late = bawas ❤️. Charades: ia-act; Henyo: oo/hindi na tanong lang.</p>
+  <h2>🐡 Puffer Bagong Taon</h2>
+  <ol>
+    <li>Maglagay ng 2–20 players. Piliin ang bilang ng hearts (❤️), oras bawat turn, at mga category.</li>
+    <li>Basahin ang prompt. Sasagot nang malakas ang player na may hawak ng puffer bago maubos ang oras. Pwede kayong magpasa ng totoong bagay bilang "puffer".</li>
+    <li><b>Valid</b> (Space): tama ang sagot, lilipat sa susunod. Tanggapin ang kahit anong makatwirang sagot, kahit wala sa sample answers sa baba. <b>Bawal ulitin</b> ang nasabi na.</li>
+    <li><b>X</b>: mali o paulit. Kapag mali, paulit, o naubos ang oras, mawawalan ng 1 ❤️. Kapag naubos ang hearts, eliminated na.</li>
+    <li><b>P</b> = pause, <b>N</b> = bagong prompt. Ang huling natitirang player ang panalo.</li>
+  </ol>
+  <h3>Puffer prompts at sample answers</h3>
+<h4>🎆 New Year / Bagong Taon</h4>
+<table class="answers"><tr><th>Prompt</th><th>Mga halimbawang sagot</th></tr>
+<tr><td>Magbanggit ng putahe sa Media Noche!</td><td>Pancit, hamon, queso de bola, lechon</td></tr>
+<tr><td>Magbanggit ng bilog na prutas na pampaswerte!</td><td>Dalandan, mansanas, grapes, pakwan</td></tr>
+<tr><td>Magbanggit ng ginagawa ng Pinoy pag-12 midnight!</td><td>Tumalon, magyakapan, magpaingay, kumain</td></tr>
+<tr><td>Magbanggit ng New Year resolution!</td><td>Mag-diet, mag-ipon, mag-exercise, magbasa</td></tr>
+<tr><td>Magbanggit ng uri ng paputok!</td><td>Kwitis, luces, five star, fountain</td></tr>
+<tr><td>Magbanggit ng kulay na pang-suwerte sa Bagong Taon!</td><td>Puti, pula, dilaw, pink</td></tr>
+<tr><td>Magbanggit ng inumin sa Media Noche!</td><td>Softdrinks, juice, coffee, tubig</td></tr>
+<tr><td>Magbanggit ng dessert o panghimagas sa handaan!</td><td>Leche flan, biko, fruit salad, halo-halo</td></tr>
+<tr><td>Magbanggit ng ingay na maririnig pag-Bagong Taon!</td><td>Paputok, busina, sigawan, kaldero</td></tr>
+<tr><td>Magbanggit ng ginagawa sa January 1!</td><td>Matulog, kumain ng tirang pagkain, bumisita sa kamag-anak</td></tr>
+<tr><td>Magbanggit ng pwedeng ilagay sa bulsa para sa suwerte!</td><td>Barya, perang papel, panyo, kendi</td></tr>
+<tr><td>Magbanggit ng isang prutas sa 12 bilog na prutas sa mesa!</td><td>Mansanas, dalandan, melon, grapes</td></tr>
+<tr><td>Magbanggit ng party game sa Media Noche!</td><td>Charades, Pinoy Henyo, videoke, baraha</td></tr>
+<tr><td>Magbanggit ng kantang pwedeng tugtugin sa countdown!</td><td>Auld Lang Syne, Happy New Year, Celebration</td></tr>
+<tr><td>Magbanggit ng damit o suot na may polka dots!</td><td>Dress, t-shirt, shorts, pajama</td></tr>
+<tr><td>Magbanggit ng dahilan kung bakit masaya ang Bagong Taon!</td><td>Masarap na pagkain, kasama ang pamilya, bagong simula</td></tr>
+<tr><td>Magbanggit ng tradisyon ng Pinoy tuwing New Year!</td><td>12 bilog na prutas, polka dots, pagtalon, pagbubukas ng pinto</td></tr>
+<tr><td>Magbanggit ng taong unang babatiin mo ng Manigong Bagong Taon!</td><td>Nanay, Tatay, Lola, kapatid</td></tr>
+<tr><td>Magbanggit ng pagkaing bilog (pampaswerte)!</td><td>Meatballs, itlog, pandesal, bola-bola</td></tr>
+<tr><td>Magbanggit ng regalo o pasalubong sa Bisperas ng Bagong Taon!</td><td>Aguinaldo, tsokolate, damit, pagkain</td></tr>
+<tr><td>Magbanggit ng lugar na magandang pag-celebrate ng New Year!</td><td>Bahay, Manila Bay, Baguio, beach</td></tr>
+<tr><td>Magbanggit ng bagay na ginagamit sa countdown!</td><td>Orasan, TV, cellphone, torotot</td></tr>
+<tr><td>Magbanggit ng salitang may &quot;Bagong Taon&quot; o pang-New Year!</td><td>Bagong Taon, paputok, suwerte, countdown</td></tr>
+<tr><td>Magbanggit ng plano ng pamilya para sa 2027!</td><td>Magbakasyon, mag-ipon, mag-camping, mag-renovate</td></tr>
+<tr><td>Magbanggit ng pampaswerte na pinaniniwalaan ng Pinoy!</td><td>Polka dots, barya, bilog na prutas, pagtalon</td></tr>
+<tr><td>Magbanggit ng meryenda habang naghihintay ng midnight!</td><td>Chichirya, popcorn, turon, lumpia</td></tr>
+</table>
+<h4>🇵🇭 Pinoy General Knowledge</h4>
+<table class="answers"><tr><th>Prompt</th><th>Mga halimbawang sagot</th></tr>
+<tr><td>Magbanggit ng probinsya sa Luzon!</td><td>Cavite, Laguna, Batangas, Pampanga</td></tr>
+<tr><td>Magbanggit ng probinsya sa Visayas!</td><td>Cebu, Bohol, Leyte, Iloilo</td></tr>
+<tr><td>Magbanggit ng probinsya sa Mindanao!</td><td>Bukidnon, Davao del Sur, Surigao del Norte, Misamis Oriental</td></tr>
+<tr><td>Magbanggit ng bayani ng Pilipinas!</td><td>Jose Rizal, Andres Bonifacio, Lapu-Lapu, Gabriela Silang</td></tr>
+<tr><td>Magbanggit ng lungsod sa Metro Manila!</td><td>Manila, Quezon City, Makati, Pasig</td></tr>
+<tr><td>Magbanggit ng bayan o lungsod sa Cavite!</td><td>Indang, Tagaytay, Bacoor, Imus</td></tr>
+<tr><td>Magbanggit ng tourist spot sa Pilipinas!</td><td>Boracay, Banaue, Chocolate Hills, Intramuros</td></tr>
+<tr><td>Magbanggit ng ulam na may sabaw!</td><td>Sinigang, nilaga, tinola, bulalo</td></tr>
+<tr><td>Magbanggit ng gulay sa kantang Bahay Kubo!</td><td>Sitaw, bataw, ampalaya, kalabasa</td></tr>
+<tr><td>Magbanggit ng OPM band!</td><td>Eraserheads, Parokya ni Edgar, Ben&amp;Ben, SB19</td></tr>
+<tr><td>Magbanggit ng OPM singer!</td><td>Sarah Geronimo, Moira Dela Torre, Regine Velasquez, Gary V</td></tr>
+<tr><td>Magbanggit ng Filipino street food!</td><td>Fishball, kwek-kwek, banana cue, taho</td></tr>
+<tr><td>Magbanggit ng pista o festival sa Pilipinas!</td><td>Sinulog, Ati-Atihan, Pahiyas, Panagbenga</td></tr>
+<tr><td>Magbanggit ng local fast food chain!</td><td>Jollibee, McDonald&#x27;s, Mang Inasal, Chowking</td></tr>
+<tr><td>Magbanggit ng kilalang Filipino athlete!</td><td>Manny Pacquiao, Hidilyn Diaz, Carlos Yulo, Eumir Marcial</td></tr>
+<tr><td>Magbanggit ng bagay na makikita sa loob ng jeepney!</td><td>Upuan, bintana, karatula ng pamasahe, driver</td></tr>
+<tr><td>Magbanggit ng isla sa Pilipinas!</td><td>Luzon, Mindanao, Palawan, Boracay</td></tr>
+<tr><td>Magbanggit ng bulkang nasa Pilipinas!</td><td>Mayon, Taal, Pinatubo, Kanlaon</td></tr>
+<tr><td>Magbanggit ng wika o dialect sa Pilipinas!</td><td>Tagalog, Cebuano, Ilocano, Hiligaynon</td></tr>
+<tr><td>Magbanggit ng palabas o TV show na Pinoy!</td><td>Eat Bulaga, It&#x27;s Showtime, Family Feud, Tawag ng Tanghalan</td></tr>
+<tr><td>Magbanggit ng hayop na makikita sa Pilipinas!</td><td>Kalabaw, tarsier, agila, aso</td></tr>
+<tr><td>Magbanggit ng perang papel o barya sa Pilipinas!</td><td>₱1,000, ₱500, ₱100, ₱5 barya</td></tr>
+</table>
+<h4>👨‍👩‍👧 Family &amp; Everyday Pinoy</h4>
+<table class="answers"><tr><th>Prompt</th><th>Mga halimbawang sagot</th></tr>
+<tr><td>Magbanggit ng makikita sa Pinoy kitchen!</td><td>Rice cooker, kaldero, sandok, kawali</td></tr>
+<tr><td>Magbanggit ng Pinoy childhood game!</td><td>Patintero, tumbang preso, tagu-taguan, holen</td></tr>
+<tr><td>Magbanggit ng dadalhin sa road trip o camping!</td><td>Tent, flashlight, sleeping bag, cooler</td></tr>
+<tr><td>Magbanggit ng Pinoy chichirya!</td><td>Piattos, Nova, Oishi, Chippy</td></tr>
+<tr><td>Magbanggit ng mabibili sa sari-sari store!</td><td>Candy, sardinas, kape, sabon</td></tr>
+<tr><td>Magbanggit ng palusot kapag late!</td><td>Traffic, ulan, hindi nag-ring ang alarm, walang masakyan</td></tr>
+<tr><td>Magbanggit ng makikita sa mall!</td><td>Escalator, sinehan, food court, guard</td></tr>
+<tr><td>Magbanggit ng Pinoy merienda!</td><td>Pandesal, turon, lumpia, banana cue</td></tr>
+<tr><td>Magbanggit ng silog breakfast combo!</td><td>Tapsilog, tocilog, longsilog, bangsilog</td></tr>
+<tr><td>Magbanggit ng laman ng wallet o bag!</td><td>Pera, ID, susi, tissue</td></tr>
+<tr><td>Magbanggit ng gawaing-bahay!</td><td>Magwalis, maglaba, magplantsa, maghugas ng pinggan</td></tr>
+<tr><td>Magbanggit ng alagang hayop!</td><td>Aso, pusa, isda, ibon</td></tr>
+<tr><td>Magbanggit ng prutas na mabibili sa palengke!</td><td>Mangga, saging, pakwan, pinya</td></tr>
+<tr><td>Magbanggit ng school supply!</td><td>Lapis, notebook, ballpen, pambura</td></tr>
+<tr><td>Magbanggit ng gamit sa banyo!</td><td>Tabo, sabon, tuwalya, sipilyo</td></tr>
+<tr><td>Magbanggit ng sasakyan sa kalsada!</td><td>Jeepney, tricycle, bus, motorsiklo</td></tr>
+<tr><td>Magbanggit ng tawag sa kamag-anak!</td><td>Tita, Tito, Lola, pinsan</td></tr>
+<tr><td>Magbanggit ng laro sa cellphone!</td><td>Mobile Legends, Roblox, Candy Crush, Subway Surfers</td></tr>
+<tr><td>Magbanggit ng gamit sa sala ng bahay!</td><td>Sofa, TV, electric fan, mesa</td></tr>
+<tr><td>Magbanggit ng pampalipas-oras kapag umuulan!</td><td>Manood ng pelikula, matulog, maglaro ng baraha, magbasa</td></tr>
+<tr><td>Magbanggit ng lasa (taste)!</td><td>Matamis, maalat, maasim, mapait, maanghang</td></tr>
+<tr><td>Magbanggit ng kulay!</td><td>Pula, asul, dilaw, berde</td></tr>
+</table>
+  <h2>🎭 Charades, Pinoy Henyo, Boat is Sinking &amp; Sound Singing</h2>
+  <h3>🎭 Charades</h3>
+  <ol>
+    <li>Hatiin ang pamilya sa dalawang team. Pumili ng category at oras (60, 90 o 120 segundo).</li>
+    <li>Actor lang ang dapat makakita ng salita: ipakita ito gamit ang <b>Show Word</b>, o humarap sa screen habang nakatalikod ang team niya.</li>
+    <li>Pindutin ang <b>Start</b>. I-act ng actor ang salita nang hindi nagsasalita. <b>Got It +1</b> kung nahulaan; <b>Skip</b> kung hindi. Ang team na mas maraming points ang panalo.</li>
+  </ol>
+  <h3>🤔 Pinoy Henyo</h3>
+  <ol>
+    <li>Isang player ang hahawak ng phone na nakaharap sa iba, para hindi niya makita ang salita. Kung projector ang gamit, tumalikod ang manghuhula sa screen.</li>
+    <li>Makikita ng iba ang salita. Ang manghuhula ay magtatanong ng oo o hindi lang.</li>
+    <li>Salitan ang bawat player. Bilangin kung ilang salita ang nahulaan bago maubos ang oras.</li>
+  </ol>
+  <h3>⛵ Boat is Sinking</h3>
+  <ol>
+    <li>Pindutin ang button para sa isang twist at basahin ito nang malakas.</li>
+    <li>Mabilis na maggrupo ang lahat ayon sa nakasulat. Isa pang twist, tapos ulit.</li>
+    <li>Optional: ang huling nakapasok sa grupo ay gagawa ng cute na dance o magkukwento ng biro.</li>
+  </ol>
+  <h3>🎵 Sound Singing</h3>
+  <ol>
+    <li>Pindutin ang button para makakuha ng kanta at paraan ng pagkanta.</li>
+    <li>Kantahin ng player ang melody gamit ang ipinakitang sound, halimbawa "MEOW" lang.</li>
+    <li>Kung nahulaan ng iba ang kanta, bigyan ng point ang kumanta. Salitan ang lahat.</li>
+  </ol>
+  <h3>Word lists para sa host</h3>
+<h4>Charades</h4>
+<table><tr><th>Category</th><th>Mga salita</th></tr>
+<tr><td><b>Bagong Taon / New Year</b></td><td>Media Noche, Tumatalon pag-12 Midnight, Nagpapaputok, Kumakain ng Bilog na Prutas, Nagsusuot ng Polka Dots, Naglalagay ng Barya sa Bulsa, Nagbubukas ng Pinto at Bintana, Pumapalo ng Kaldero, Nagbu-busina, Countdown sa TV, Nag-ya-yaya ng Happy New Year, Sumusulat ng Resolution, Naglalagay ng 12 Prutas sa Mesa, Nagluluto ng Pancit, Naghihiwa ng Hamon, Nagbubukas ng Queso de Bola, Nag-i-sparkler, Nagkukumpulan sa Labas para sa Fireworks, Nagyayakapan pag-Midnight, Nagbe-videoke, Nagse-selfie sa Fireworks, Natutulog pagkatapos ng Media Noche, Nagbibilang ng Aguinaldo, Nagpaplano ng 2027, Naglilinis ng Bahay bago Mag-Bagong Taon</td></tr>
+<tr><td><b>Pinoy Movies / Teleserye</b></td><td>One More Chance, Four Sisters and a Wedding, Hello, Love, Goodbye, Ang Probinsyano, Darna, Shake, Rattle &amp; Roll, Praybeyt Benjamin, Mara Clara, Encantadia, Kita Kita, My Big Bossing, Enteng Kabisote, Tanging Ina, Heneral Luna, Ang Panday, That Thing Called Tadhana, Starting Over Again, Hello, Love, Again, Goyo, Magnifico, Voltes V, Home Along da Riles, Rewind</td></tr>
+<tr><td><b>Everyday Actions</b></td><td>Sumasakay sa Jeep, Nagluluto ng Sinigang, Nagpapa-picture sa Baguio, Naghuhugas ng Pinggan, Nagse-selfie, Nagba-basketball, Nagka-karaoke, Nagda-drive sa Traffic, Nag-o-online Shopping, Nagwawalis ng Sahig, Nagsasampay ng Damit, Nag-aabang ng Grab, Naglalaba, Nag-aalaga ng Baby, Nagta-toothbrush, Natutulog at Naghihilik, Nagpapayong sa Ulan, Naghahabol ng Jeep, Nagcha-charge ng Cellphone, Nagme-makeup, Nagpapagupit sa Barber, Sumasakay sa Motor, Nag-e-exercise sa Umaga, Nagluluto ng Itlog</td></tr>
+<tr><td><b>Pagkain / Ulam</b></td><td>Lechon, Halo-Halo, Balut, Sinigang, Adobo, Sisig, Turon, Taho, Crispy Pata, Pancit Canton, Kare-Kare, Bicol Express, Dinuguan, Lumpia, Bulalo, Tapsilog, Puto Bumbong, Bibingka, Spaghetti, Chicharon, Isaw, Kinilaw, Pinakbet, Menudo</td></tr>
+<tr><td><b>Hayop</b></td><td>Kalabaw, Butiki, Aso, Pusa, Palaka, Ipis, Unggoy, Elepante, Penguin, Manok, Baboy, Kabayo, Ahas, Lamok, Paruparo, Pagong, Isda, Kambing, Tigre, Leon, Buwaya, Langgam, Pato, Agila</td></tr>
+<tr><td><b>Kanta / Artists</b></td><td>Jose Mari Chan, Sarah Geronimo, Eraserheads, BINI, SB19, Regine Velasquez, Parokya ni Edgar, Ben&amp;Ben, Moira Dela Torre, Gary V, Lea Salonga, Angeline Quinto, Bamboo, Rivermaya, December Avenue, KZ Tandingan, Cup of Joe, Vice Ganda, Rico Blanco, Aegis, Ely Buendia, IV of Spades, Dionela, TJ Monterde</td></tr>
+</table>
+<h4>Pinoy Henyo</h4>
+<table><tr><th>Category</th><th>Mga salita</th></tr>
+<tr><td><b>Tao</b></td><td>Jose Rizal, Manny Pacquiao, Jose Mari Chan, Vice Ganda, Anne Curtis, Santa Claus, Doktor, Pulis, Guro, Chef, Bombero, Manggagawa, Tsuper ng Jeep, Nurse, Pulitiko, President, Nanay, Lolo, Baby, Ninong, Piloto, Sundalo, Dentista, Barbero, Tindera</td></tr>
+<tr><td><b>Bagay</b></td><td>Tsinelas, Electric Fan, Payong, Cellphone, Walis Tambo, Tabo, Kutsara, Unan, Susi, Charger, Salamin, Relo, Sapatos, Sombrero, Libro, Lapis, Telebisyon, Ref, Kama, Sipilyo, Sabon, Tuwalya, Baso, Plato, Kaldero</td></tr>
+<tr><td><b>Hayop</b></td><td>Kalabaw, Aso, Pusa, Manok, Baboy, Isda, Butiki, Lamok, Paruparo, Pagong, Kabayo, Baka, Kambing, Pato, Daga, Ahas, Buwaya, Unggoy, Elepante, Leon, Tigre, Langgam, Gagamba, Hipon, Alimango</td></tr>
+<tr><td><b>Lugar</b></td><td>Baguio, Boracay, Mall, Palengke, Simbahan, Kusina, Beach, Jeepney, Eskwelahan, Ospital, CR, Sala, Akwaryum, Dagat, Bundok, Park, Sinehan, Restawran, Airport, Manila, Cebu, Palawan, Sagada, Gasolinahan, Botika</td></tr>
+<tr><td><b>Pagkain</b></td><td>Adobo, Lechon, Spaghetti, Mangga, Saging, Pandesal, Kape, Ice Cream, Tsokolate, Kesong Puti, Sinigang, Halo-Halo, Balut, Sisig, Turon, Taho, Tinapay, Kanin, Itlog, Hotdog, Pizza, Burger, Pancit, Gatas, Suka</td></tr>
+<tr><td><b>Bagong Taon Special</b></td><td>Paputok, Media Noche, Pancit, Bilog na Prutas, Polka Dots, Barya, Resolution, Countdown, Fireworks, Sparkler, Hamon, Queso de Bola, Kaldero, Busina, 2027, Orasan, Midnight, Suwerte, Grapes, Mansanas, Dalandan, Pakwan, Confetti, Party Hat, Torotot</td></tr>
+</table>
+<h4>Boat is Sinking</h4>
+<ol><li>Group yourselves by BIRTH MONTH!</li><li>Group yourselves by KULAY NG SUOT!</li><li>Group yourselves by UNANG LETRA NG PANGALAN!</li><li>Group yourselves by PINAKAMALAPIT NA EDAD (3 per group)!</li><li>Group yourselves by HABA NG BUHOK (maikli / katamtaman / mahaba)!</li><li>Group yourselves by SHOE SIZE (maliit / medium / malaki)!</li><li>Group yourselves by CELLPHONE BRAND!</li><li>Group yourselves by LEFT-HANDED vs RIGHT-HANDED!</li><li>Group yourselves in 4s — bawal magkatabi ang mag-asawa/magkapatid!</li><li>Group yourselves by PABORITONG PAGKAIN (kanin / tinapay / noodles)!</li><li>Group yourselves by KULAY NG SAPATOS!</li><li>Group yourselves by MAY SALAMIN vs WALANG SALAMIN!</li><li>Group yourselves by HABA NG PANGALAN (3–4 letters / 5–6 / 7+)!</li><li>Group yourselves by PABORITONG INUMIN (kape / tsaa / juice / tubig)!</li><li>Group yourselves by TAAS (matangkad / katamtaman / maliit)!</li><li>Group yourselves by SIGN SA ZODIAC (Fire / Earth / Air / Water)!</li><li>Group yourselves by KULAY NG MATA!</li><li>Group yourselves by TEAM (maaga matulog / puyat gang)!</li><li>Group yourselves by BILANG NG Kapatid (0–1 / 2–3 / 4+)!</li><li>Group yourselves by PABORITONG HAYOP (aso / pusa / iba pa)!</li><li>Group yourselves by HULING LETRA NG PANGALAN (vowel / consonant)!</li><li>Group yourselves by PABORITONG SEASON (tag-ulan / tag-init / malamig)!</li><li>Group yourselves by KUNG SINO ANG PINAKAMALAPIT NA KAPAMILYA sa&#x27;yo ngayon!</li><li>Group yourselves by KULAY NG MEDYAS o barefoot!</li><li>Group yourselves by PABORITONG MEDIA NOCHE NA PAGKAIN!</li><li>Group yourselves by KUNG ILANG ORAS SILA NATULOG KAGABI (under 6 / 6–8 / 8+)!</li><li>Group yourselves by RIGHT THUMB ON TOP vs LEFT THUMB ON TOP kapag nag-clasp ng kamay!</li><li>Group yourselves by KUNG SINO ANG NAKASUOT NG HOODIE / JACKET!</li></ol>
+<h4>Sound Singing</h4>
+<p><b>Mga kanta:</b> Auld Lang Syne, Happy New Year (ABBA), Celebration (Kool &amp; the Gang), September (Earth, Wind &amp; Fire), Dancing Queen, Hawak Kamay, Boom Tarat Tarat, Tayo&#x27;y Magsayawan, Salamat, Dahil Sa&#x27;yo, Anak, Pare Ko, Ligaya, With a Smile, Ikaw, Harana, Sana, Kahit Maputi Na Ang Buhok Ko, Bakit Nga Ba Mahal Kita, Magbalik, Huwag Kang Matakot, Tatsulok, Leaves, Tadhana, Pasko Na Naman (Jose Mari Chan), Christmas in Our Hearts, Ang Pasko ay Sumapit, Jingle Bells, Feliz Navidad, Last Christmas, YMCA, I Will Survive, Mambo No. 5, Macarena, Gangnam Style</p>
+<p><b>Mga sound:</b> Kanta gamit lang ang &#x27;MEOW&#x27; 🐱, Kanta gamit lang ang &#x27;ARF / AW-AW&#x27; 🐶, Kanta gamit lang ang &#x27;LA-LA-LA&#x27; 🎶, Kanta gamit lang ang &#x27;BEEP-BEEP&#x27; 🚗, Humming lang (sara bibig)! 🤐, Kanta gamit lang ang &#x27;HAPPY NEW YEAR&#x27; 🎆, Kanta gamit lang ang &#x27;OINK&#x27; 🐷, Kanta gamit lang ang &#x27;MOO&#x27; 🐮, Whisper lang (bulong)! 🤫, Kanta gamit ang boses ng bata 👶, Opera style! 🎭, Rap version! 🎤, Kanta habang nakapikit 🙈, Kanta gamit lang ang &#x27;DING-DONG&#x27; 🔔, Slow motion na kanta 🐢, Super bilis na kanta ⚡</p>
+<h2>⌨️ Keyboard</h2><p><b>F</b> = fullscreen sa lahat ng pages (hindi gagana habang nagta-type ka sa isang box). Family Feud: 1–5 sa set picker, 1–6 reveal tiles, X strike, R reset strikes.</p>
 </div>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }); }

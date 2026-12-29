@@ -76,7 +76,44 @@
     font-weight:800;font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
     max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
   .pasko-toast.show{opacity:1;transform:translate(-50%, 0)}
+
+html,body{max-width:100%}
+.topbar,.tools,.modes,.mode,main,.card,.btnrow,.cats{min-width:0;max-width:100%}
+.tools{flex-wrap:wrap;justify-content:flex-end}
+.cats{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.word{overflow-wrap:anywhere}
+@media (max-width:480px){
+ .brand{white-space:normal;font-size:18px}
+ .topbar{padding:6px 8px}
+ .tools{width:100%;justify-content:flex-start;gap:4px}
+ .tools .tool{padding:5px 7px;font-size:13px;white-space:normal}
+}
+@media (min-width:821px) and (max-height:900px){
+ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding-top:0;padding-bottom:8px}
+ .topbar{flex:none}
+ .modes{flex:none;padding:6px 10px 2px}
+ .mode{padding:5px 6px;font-size:17px}
+ main{min-height:0;gap:5px;padding:5px 10px 8px}
+ main>*{flex:none}
+ .cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
+ .cat{padding:3px 10px}
+ main>.card{flex:1 1 0;min-height:0;padding:8px 16px;gap:4px}
+ .word.ch{font-size:clamp(36px,8vh,76px)}
+ .word.hy{font-size:clamp(40px,10vh,100px)}
+ .word.tw{font-size:clamp(32px,7vh,64px)}
+ .word.hidden{font-size:clamp(32px,8vh,70px)!important}
+ .word.long{font-size:clamp(28px,6vh,54px)!important}
+ .modif{font-size:clamp(22px,4.5vh,40px);margin-top:0}
+ .sub{font-size:17px}
+ .pill{padding:1px 10px;font-size:16px}
+ .time{font-size:46px}
+ .btn{padding:7px 8px;font-size:20px}
+ .btn.big{padding:8px;font-size:23px}
+ .hint{display:none}
+}
+
 </style>
+<script src="./fullscreen.js" defer></script>
 </head>
 <body>
   <div class="topbar">
@@ -168,17 +205,17 @@
   /* ===== WORD DATA ===== */
   var CHARADES = {
     "Bagong Taon / New Year": ["Media Noche","Tumatalon pag-12 Midnight","Nagpapaputok","Kumakain ng Bilog na Prutas","Nagsusuot ng Polka Dots","Naglalagay ng Barya sa Bulsa","Nagbubukas ng Pinto at Bintana","Pumapalo ng Kaldero","Nagbu-busina","Countdown sa TV","Nag-ya-yaya ng Happy New Year","Sumusulat ng Resolution","Naglalagay ng 12 Prutas sa Mesa","Nagluluto ng Pancit","Naghihiwa ng Hamon","Nagbubukas ng Queso de Bola","Nag-i-sparkler","Nagkukumpulan sa Labas para sa Fireworks","Nagyayakapan pag-Midnight","Nagbe-videoke","Nagse-selfie sa Fireworks","Natutulog pagkatapos ng Media Noche","Nagbibilang ng Aguinaldo","Nagpaplano ng 2027","Naglilinis ng Bahay bago Mag-Bagong Taon"],
-    "Pinoy Movies / Teleserye": ["One More Chance","Four Sisters and a Wedding","Hello, Love, Goodbye","Ang Probinsyano","Darna","Shake, Rattle & Roll","Praybeyt Benjamin","Mara Clara","Encantadia","Kita Kita","My Big Bossing","Enteng Kabisote","Tanging Ina","Heneral Luna","Ang Panday","That Thing Called Tadhana","Starting Over Again","Hello, Love, Again","Goyo","Maid in Malacañang","Ang Tanging Ina","Voltes V","My Husband's Lover","Rewind"],
+    "Pinoy Movies / Teleserye": ["One More Chance","Four Sisters and a Wedding","Hello, Love, Goodbye","Ang Probinsyano","Darna","Shake, Rattle & Roll","Praybeyt Benjamin","Mara Clara","Encantadia","Kita Kita","My Big Bossing","Enteng Kabisote","Tanging Ina","Heneral Luna","Ang Panday","That Thing Called Tadhana","Starting Over Again","Hello, Love, Again","Goyo","Magnifico","Voltes V","Home Along da Riles","Rewind"],
     "Everyday Actions": ["Sumasakay sa Jeep","Nagluluto ng Sinigang","Nagpapa-picture sa Baguio","Naghuhugas ng Pinggan","Nagse-selfie","Nagba-basketball","Nagka-karaoke","Nagda-drive sa Traffic","Nag-o-online Shopping","Nagwawalis ng Sahig","Nagsasampay ng Damit","Nag-aabang ng Grab","Naglalaba","Nag-aalaga ng Baby","Nagta-toothbrush","Natutulog at Naghihilik","Nagpapayong sa Ulan","Naghahabol ng Jeep","Nagcha-charge ng Cellphone","Nagme-makeup","Nagpapagupit sa Barber","Sumasakay sa Motor","Nag-e-exercise sa Umaga","Nagluluto ng Itlog"],
     "Pagkain / Ulam": ["Lechon","Halo-Halo","Balut","Sinigang","Adobo","Sisig","Turon","Taho","Crispy Pata","Pancit Canton","Kare-Kare","Bicol Express","Dinuguan","Lumpia","Bulalo","Tapsilog","Puto Bumbong","Bibingka","Spaghetti","Chicharon","Isaw","Kinilaw","Pinakbet","Menudo"],
     "Hayop": ["Kalabaw","Butiki","Aso","Pusa","Palaka","Ipis","Unggoy","Elepante","Penguin","Manok","Baboy","Kabayo","Ahas","Lamok","Paruparo","Pagong","Isda","Kambing","Tigre","Leon","Buwaya","Langgam","Pato","Agila"],
-    "Kanta / Artists": ["Jose Mari Chan","Sarah Geronimo","Eraserheads","BINI","SB19","Regine Velasquez","Parokya ni Edgar","Ben&Ben","Moira Dela Torre","Gary V","Lea Salonga","Angeline Quinto","Bamboo","Rivermaya","December Avenue","KZ Tandingan","Cup of Joe","SexBomb","Rico Blanco","Aegis","Ely Buendia","IV of Spades","Dionela","TJ Monterde"]
+    "Kanta / Artists": ["Jose Mari Chan","Sarah Geronimo","Eraserheads","BINI","SB19","Regine Velasquez","Parokya ni Edgar","Ben&Ben","Moira Dela Torre","Gary V","Lea Salonga","Angeline Quinto","Bamboo","Rivermaya","December Avenue","KZ Tandingan","Cup of Joe","Vice Ganda","Rico Blanco","Aegis","Ely Buendia","IV of Spades","Dionela","TJ Monterde"]
   };
   var HENYO = {
     "Tao": ["Jose Rizal","Manny Pacquiao","Jose Mari Chan","Vice Ganda","Anne Curtis","Santa Claus","Doktor","Pulis","Guro","Chef","Bombero","Manggagawa","Tsuper ng Jeep","Nurse","Pulitiko","President","Nanay","Lolo","Baby","Ninong","Piloto","Sundalo","Dentista","Barbero","Tindera"],
     "Bagay": ["Tsinelas","Electric Fan","Payong","Cellphone","Walis Tambo","Tabo","Kutsara","Unan","Susi","Charger","Salamin","Relo","Sapatos","Sombrero","Libro","Lapis","Telebisyon","Ref","Kama","Sipilyo","Sabon","Tuwalya","Baso","Plato","Kaldero"],
     "Hayop": ["Kalabaw","Aso","Pusa","Manok","Baboy","Isda","Butiki","Lamok","Paruparo","Pagong","Kabayo","Baka","Kambing","Pato","Daga","Ahas","Buwaya","Unggoy","Elepante","Leon","Tigre","Langgam","Gagamba","Hipon","Alimango"],
-    "Lugar": ["Baguio","Boracay","Mall","Palengke","Simbahan","Kusina","Beach","Jeepney","Eskwelahan","Ospital","CR","Sala","Burol","Dagat","Bundok","Park","Sinehan","Restawran","Airport","Manila","Cebu","Palawan","Sagada","Gasolinahan","Botika"],
+    "Lugar": ["Baguio","Boracay","Mall","Palengke","Simbahan","Kusina","Beach","Jeepney","Eskwelahan","Ospital","CR","Sala","Akwaryum","Dagat","Bundok","Park","Sinehan","Restawran","Airport","Manila","Cebu","Palawan","Sagada","Gasolinahan","Botika"],
     "Pagkain": ["Adobo","Lechon","Spaghetti","Mangga","Saging","Pandesal","Kape","Ice Cream","Tsokolate","Kesong Puti","Sinigang","Halo-Halo","Balut","Sisig","Turon","Taho","Tinapay","Kanin","Itlog","Hotdog","Pizza","Burger","Pancit","Gatas","Suka"],
     "Bagong Taon Special": ["Paputok","Media Noche","Pancit","Bilog na Prutas","Polka Dots","Barya","Resolution","Countdown","Fireworks","Sparkler","Hamon","Queso de Bola","Kaldero","Busina","2027","Orasan","Midnight","Suwerte","Grapes","Mansanas","Dalandan","Pakwan","Confetti","Party Hat","Torotot"]
   };
@@ -303,6 +340,8 @@
     else if (mode === "tw") renderTw();
     else renderSg();
     updateTime(mode === "ch" ? G.ch : G.hy);
+    var w = app.querySelector(".word");
+    if (w && w.textContent.length > 26) w.classList.add("long");
   }
 
   function renderCh(){

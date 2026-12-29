@@ -71,7 +71,53 @@
     background:rgba(6,8,28,.96);color:#fbf3dc;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;
     font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  .turnpick{font-size:clamp(16px,1.6vw,22px);font-weight:800;display:flex;align-items:center;gap:8px}
+  .turnpick select{font-family:inherit;font-size:inherit;font-weight:800;background:#070b24;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:5px 10px;max-width:52vw}
+  #activeTeams .btn{min-width:0;font-size:clamp(15px,1.4vw,20px);padding:8px;overflow-wrap:anywhere}
+
+
+@media (min-width:901px){
+ .rules{font-size:clamp(25px,2.1vw,36px);line-height:1.3}
+ .need{font-size:clamp(21px,1.8vw,30px)}
+}
+@media (min-width:901px) and (max-height:900px){
+ body{height:100vh;height:100dvh;overflow:hidden}
+ .topbar{padding:5px 14px}
+ main{flex:1;min-height:0;padding:8px 12px;gap:12px}
+ .left{gap:5px;justify-content:center;min-height:0}
+ .cinfo{font-size:15px}
+ .ctitle{font-size:42px;line-height:1.05}
+ .ring{flex:1 1 0;width:auto;height:0;min-height:120px;aspect-ratio:1;max-height:100%;align-self:center;margin:0}
+ .time{font-size:clamp(60px,13vh,125px)}
+ .status{font-size:24px;line-height:1.15;min-height:28px}
+ .controls{gap:6px;flex-wrap:nowrap;flex:none}
+ .left .btn{font-size:18px;padding:7px 12px}
+ .turnpick{font-size:17px}
+ .turnpick select{padding:2px 8px}
+ .left .hint{display:none}
+ .side{padding:10px 12px;gap:6px;overflow:hidden}
+ .rules{font-size:25px;line-height:1.22}
+ .need{font-size:20px;line-height:1.2}
+ #activeTeams{display:none}
+ #activeTeams+ .scores{margin-top:0}
+ .side>.cinfo:has(+ #activeTeams){display:none}
+ .scores{gap:6px}
+ .team{padding:3px 6px;display:grid;grid-template-columns:1fr auto;align-items:center}
+ .tname,.tscore{grid-column:auto}
+ .tname{font-size:17px;border:0}
+ .tscore{font-size:26px}
+ .team .adj{grid-column:1 / -1}
+ .team .adj button{padding:0 12px;font-size:15px}
+ ol.list{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1;min-height:0}
+ ol.list li{padding:2px 6px;font-size:14px;line-height:1.15}
+ ol.list li:last-child{margin:0}
+}
+
+.safety{font-size:clamp(14px,1.3vw,20px);font-weight:800;color:#ffcc4d;margin-top:5px;line-height:1.2}
+.safety[hidden]{display:none}
 </style>
+<script src="./fullscreen.js" defer></script>
 </head>
 <body>
   <div class="topbar">
@@ -92,6 +138,11 @@
       </div>
       <div class="status" id="status">Ready? Pindutin ang Start!</div>
       <div class="controls">
+        <label class="turnpick">Naglalaro:
+          <select id="turnSelect" aria-label="Team na naglalaro"><option value="A"></option><option value="B"></option></select>
+        </label>
+      </div>
+      <div class="controls">
         <button class="btn go" id="startBtn">▶ Start (Space)</button>
         <button class="btn stop" id="stopBtn">⏸ Stop</button>
         <button class="btn" id="resetBtn">↺ Reset</button>
@@ -105,7 +156,12 @@
     </section>
     <aside class="side">
       <div><div class="cinfo">Kailangan</div><div class="need" id="need"></div></div>
-      <div><div class="cinfo">Paano</div><div class="rules" id="rules"></div></div>
+      <div><div class="cinfo">Paano</div><div class="rules" id="rules"></div><div id="safety" class="safety" hidden></div></div>
+      <div class="cinfo">Sino ang naglalaro?</div>
+      <div class="scores" id="activeTeams">
+        <button class="btn" id="activeA" type="button" aria-pressed="true"></button>
+        <button class="btn" id="activeB" type="button" aria-pressed="false"></button>
+      </div>
       <div class="scores">
         <div class="team"><div class="tname" id="nameA" contenteditable="true" spellcheck="false">Team Media Noche</div><div class="tscore" id="scoreA">0</div><div class="adj"><button data-t="A" data-d="-1">−</button><button data-t="A" data-d="1">+</button></div></div>
         <div class="team"><div class="tname" id="nameB" contenteditable="true" spellcheck="false">Team Bagong Taon</div><div class="tscore" id="scoreB">0</div><div class="adj"><button data-t="B" data-d="-1">−</button><button data-t="B" data-d="1">+</button></div></div>
@@ -123,8 +179,8 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
   var $ = function(id){ return document.getElementById(id); };
   var CH = [
     { t: "Cookie Face", need: "1 Oreo o biscuit bawat player", r: "Ilagay ang biscuit sa noo. Nang walang kamay, ibaba ito papunta sa bibig. Unang makakain, panalo!" },
-    { t: "Stack Attack", need: "12 plastic cups bawat player", r: "Gumawa ng pyramid (6-5-4-3-2-1 o 3-2-1 depende sa dami), tapos ibalik sa isang stack. Unang matapos, panalo!" },
-    { t: "Penny Hose", need: "Bote, 10 barya, medyas o stocking", r: "Isuot ang medyas sa ulo, lagyan ng barya. Igalaw ang ulo para mahulog ang barya sa bote. Pinakamaraming barya sa loob ng 1 minuto, panalo!" },
+    { t: "Stack Attack", need: "12 plastic cups bawat player", r: "Gumawa ng 2 pyramid na tig-6 na tasa (3-2-1), tapos ibalik ang lahat sa isang stack. Unang matapos, panalo!" },
+    { t: "Penny Hose", need: "Bote, 10 barya, medyas o stocking", r: "Lagyan ng barya ang malinis na medyas at isuot ito nang maluwag sa ulo. Igalaw ang ulo para mahulog ang barya sa bote. Pinakamaraming barya sa loob ng 1 minuto, panalo!" },
     { t: "Chopstick Candy", need: "Mangkok ng kendi o mani, chopsticks, maliit na mangkok", r: "Ilipat ang kendi isa-isa gamit ang chopsticks papunta sa maliit na mangkok. Pinakamarami, panalo!" },
     { t: "Ping-Pong Bounce", need: "Ping-pong ball (o kendi), baso", r: "I-bounce ang bola sa mesa at hulihin ito sa loob ng baso. Ilang beses magagawa sa 1 minuto? Pinakamarami, panalo!" },
     { t: "Suck It Up", need: "Straw, 10 maliit na papel o cotton balls, 2 mangkok", r: "Gamit ang straw, sipsipin ang papel at ilipat sa kabilang mangkok. Unang makalipat ng lahat, panalo!" },
@@ -167,8 +223,22 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     $("ctitle").textContent = c.t;
     $("need").innerHTML = "<b>🧰</b> " + c.need;
     $("rules").textContent = c.r;
+    var risky = ["Penny Hose","Chopstick Candy","Ping-Pong Bounce","Suck It Up","Nose Dive"].indexOf(c.t) >= 0;
+    $("safety").hidden = !risky;
+    $("safety").textContent = risky ? "⚠️ Ingat: pwedeng mabulunan. Huwag ipasok sa bibig; bantayan ng matanda kapag bata ang naglalaro." : "";
     $("nameA").textContent = S.nameA; $("nameB").textContent = S.nameB;
     $("scoreA").textContent = S.scoreA; $("scoreB").textContent = S.scoreB;
+    if (S.active !== "B") S.active = "A";
+    ["A","B"].forEach(function(t){
+      var b = $("active" + t), on = S.active === t;
+      b.textContent = (on ? "● " : "") + (t === "A" ? S.nameA : S.nameB);
+      b.classList.toggle("win", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("winBtn").textContent = "✅ Done! (+1 " + (S.active === "B" ? S.nameB : S.nameA) + ")";
+    $("winBtn").disabled = finished;
+    $("turnSelect").options[0].textContent = S.nameA;
+    $("turnSelect").options[1].textContent = S.nameB;
+    $("turnSelect").value = S.active;
     $("muteBtn").textContent = S.muted ? "🔇 Muted" : "🔊 Sound On";
     var ol = $("list"); ol.innerHTML = "";
     CH.forEach(function(ch, k){
@@ -214,9 +284,13 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
   $("stopBtn").onclick = stop;
   $("resetBtn").onclick = resetTimer;
   $("winBtn").onclick = function(){
-    running = false; cancelAnimationFrame(raf); left = Math.max(0, (endAt - Date.now()) / 1000);
+    if (finished) { toast("Tapos na ang turn na ito. Pindutin ang Reset para umulit."); return; }
+    if (running) left = Math.max(0, (endAt - Date.now()) / 1000);
+    running = false; cancelAnimationFrame(raf); finished = true;
+    if (S.active === "B") S.scoreB += 1; else S.scoreA += 1;
+    var teamName = S.active === "B" ? S.nameB : S.nameA;
     S.done[S.i] = true; save(); fanfare();
-    $("status").textContent = "✅ DONE! " + left.toFixed(1) + "s natira"; $("status").className = "status win";
+    $("status").textContent = "✅ DONE! +1 " + teamName + " · " + left.toFixed(1) + "s natira"; $("status").className = "status win";
     render();
   };
   function go(d){ if (running && !confirm("Palitan ang challenge habang tumatakbo ang timer?")) return; S.i = (S.i + d + CH.length) % CH.length; save(); resetTimer(); render(); }
@@ -229,6 +303,17 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
   }; });
   $("nameA").addEventListener("blur", function(){ S.nameA = $("nameA").textContent.trim() || "Team Media Noche"; save(); });
   $("nameB").addEventListener("blur", function(){ S.nameB = $("nameB").textContent.trim() || "Team Bagong Taon"; save(); });
+  ["A","B"].forEach(function(t){
+    $("active" + t).onclick = function(){
+      if (running) { toast("Piliin ang team bago mag-Start o habang naka-pause."); return; }
+      S.active = t; save();
+      var status = $("status").textContent;
+      render(); $("status").textContent = status;
+    };
+  });
+  $("turnSelect").onchange = function(){ $("active" + $("turnSelect").value).click(); $("turnSelect").value = S.active; };
+  $("nameA").addEventListener("blur", function(){ render(); });
+  $("nameB").addEventListener("blur", function(){ render(); });
   $("muteBtn").onclick = function(){ S.muted = !S.muted; save(); render(); };
 
   function started(){ return running || left < LEN || finished; }

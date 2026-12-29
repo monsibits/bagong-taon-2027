@@ -246,7 +246,68 @@
     font-weight:800;font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
     max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
   .pasko-toast.show{opacity:1;transform:translate(-50%, 0)}
+
+@media (min-width:821px){
+ .pc .nm{font-size:clamp(21px,3vh,36px)}
+ .roster.dense .pc .nm{font-size:clamp(19px,2.6vh,28px)}
+ #plist input{font-size:clamp(18px,1.6vw,26px)}
+}
+@media (min-width:821px) and (max-height:900px){
+ #setup{padding:8px 18px;overflow:hidden}
+ .stitle{display:flex;align-items:baseline;justify-content:center;gap:14px;flex:none;margin:0}
+ .stitle h1{font-size:36px;letter-spacing:2px}
+ .stitle .sub{display:none}
+ .stitle .tag{font-size:16px;margin:0}
+ .setup-grid{flex:1;min-height:0;margin-top:10px;grid-template-columns:1fr 1.15fr;gap:12px}
+ .setup-grid>.card{padding:10px 12px;min-height:0}
+ .setup-grid>.card:first-child{display:flex;flex-direction:column}
+ .card h2{font-size:19px;margin-bottom:8px}
+ .row-in input[type=text],.paste textarea{padding:5px 9px;font-size:16px}
+ .paste{margin-top:5px}
+ .paste textarea{height:36px;width:100%}
+ #plist{flex:1;min-height:0;max-height:none;align-content:start;margin-top:7px;gap:4px}
+ #plist li{padding:2px 5px}
+ #plist input{font-size:18px;padding:2px}
+ .opt{margin-bottom:6px}
+ .opt .lbl{font-size:16px;margin-bottom:3px}
+ .seg{gap:4px}
+ .seg button{padding:3px 8px;font-size:15px}
+ .cats{gap:3px}
+ .cat{padding:3px 8px;font-size:16px}
+ .cat .box{width:1.1em;height:1.1em}
+ .toggle{font-size:15px}
+ .setup-grid .rules{font-size:14px;line-height:1.25;margin-top:5px}
+ .err{min-height:0;font-size:15px}
+ .startbar{flex:none;margin:7px 0 3px;gap:10px;flex-wrap:nowrap}
+ .startbar .btn{font-size:24px;padding:6px 22px}
+ .startbar .menubtn,.startbar .btn.ghost{font-size:17px !important;padding:8px 12px !important}
+}
+
+
+@media (min-width:821px) and (max-height:900px){
+ #setup .setup-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #setup .seg{flex-wrap:nowrap}
+ #setup .seg button{min-width:0;padding:3px 6px;flex:1}
+ #setup .cat{gap:8px}
+ #setup .cat .cnt{white-space:nowrap}
+}
+
+
+@media (min-width:821px) and (max-height:900px){
+ #setup .setup-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ #plist{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow-x:hidden}
+ #plist li{min-width:0;gap:3px;flex-wrap:wrap}
+ #plist .num{width:1.3em;flex:none}
+ #plist input{flex:1 1 60px;width:60px;min-width:60px}
+ #plist .mini{padding:2px 5px;font-size:13px;flex:none}
+ #setup .paste textarea{min-width:0;width:0}
+}
+@media (min-width:821px) and (max-width:1100px) and (max-height:900px){
+ #plist{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
+<script src="./fullscreen.js" defer></script>
 </head>
 <body>
 <div id="bubbles"></div>
@@ -326,7 +387,7 @@
       </div>
       <div class="hotseat">
         <div>
-          <div class="turnlbl">🐡 HAWAK NG PUFFER:</div>
+          <div class="turnlbl">🐡 Hawak ni:</div>
           <div id="activeName">—</div>
           <div id="activeHearts"></div>
         </div>
@@ -409,80 +470,80 @@
 /* ---------------- Data ---------------- */
 var CATS = {
   newyear: { label: "🎆 New Year / Bagong Taon", badge: "🎆 New Year / Bagong Taon", prompts: [
-    "Banggit ng putahe sa Media Noche!",
-    "Banggit ng bilog na prutas na pampaswerte!",
-    "Banggit ng ginagawa ng Pinoy pag-12 midnight!",
-    "Banggit ng New Year resolution!",
-    "Banggit ng uri ng paputok!",
-    "Banggit ng kulay na pang-suwerte sa Bagong Taon!",
-    "Banggit ng inumin sa Media Noche!",
-    "Banggit ng dessert o panghimagas sa handaan!",
-    "Banggit ng ingay na maririnig pag-Bagong Taon!",
-    "Banggit ng ginagawa sa January 1!",
-    "Banggit ng pwedeng ilagay sa bulsa para sa suwerte!",
-    "Banggit ng laman ng 12 bilog na prutas sa mesa!",
-    "Banggit ng party game sa Media Noche!",
-    "Banggit ng kantang pwedeng tugtugin sa countdown!",
-    "Banggit ng damit o suot na may polka dots!",
-    "Banggit ng dahilan kung bakit masaya ang Bagong Taon!",
-    "Banggit ng tradisyon ng Pinoy tuwing New Year!",
-    "Banggit ng taong unang babatiin mo ng Manigong Bagong Taon!",
-    "Banggit ng pagkaing bilog (pampaswerte)!",
-    "Banggit ng regalo o pasalubong sa Bisperas ng Bagong Taon!",
-    "Banggit ng lugar na magandang pag-celebrate ng New Year!",
-    "Banggit ng bagay na ginagamit sa countdown!",
-    "Banggit ng salitang may \"Bagong Taon\" o pang-New Year!",
-    "Banggit ng plano ng pamilya para sa 2027!",
-    "Banggit ng pampaswerte na pinaniniwalaan ng Pinoy!",
-    "Banggit ng meryenda habang naghihintay ng midnight!"
+    "Magbanggit ng putahe sa Media Noche!",
+    "Magbanggit ng bilog na prutas na pampaswerte!",
+    "Magbanggit ng ginagawa ng Pinoy pag-12 midnight!",
+    "Magbanggit ng New Year resolution!",
+    "Magbanggit ng uri ng paputok!",
+    "Magbanggit ng kulay na pang-suwerte sa Bagong Taon!",
+    "Magbanggit ng inumin sa Media Noche!",
+    "Magbanggit ng dessert o panghimagas sa handaan!",
+    "Magbanggit ng ingay na maririnig pag-Bagong Taon!",
+    "Magbanggit ng ginagawa sa January 1!",
+    "Magbanggit ng pwedeng ilagay sa bulsa para sa suwerte!",
+    "Magbanggit ng isang prutas sa 12 bilog na prutas sa mesa!",
+    "Magbanggit ng party game sa Media Noche!",
+    "Magbanggit ng kantang pwedeng tugtugin sa countdown!",
+    "Magbanggit ng damit o suot na may polka dots!",
+    "Magbanggit ng dahilan kung bakit masaya ang Bagong Taon!",
+    "Magbanggit ng tradisyon ng Pinoy tuwing New Year!",
+    "Magbanggit ng taong unang babatiin mo ng Manigong Bagong Taon!",
+    "Magbanggit ng pagkaing bilog (pampaswerte)!",
+    "Magbanggit ng regalo o pasalubong sa Bisperas ng Bagong Taon!",
+    "Magbanggit ng lugar na magandang pag-celebrate ng New Year!",
+    "Magbanggit ng bagay na ginagamit sa countdown!",
+    "Magbanggit ng salitang may \"Bagong Taon\" o pang-New Year!",
+    "Magbanggit ng plano ng pamilya para sa 2027!",
+    "Magbanggit ng pampaswerte na pinaniniwalaan ng Pinoy!",
+    "Magbanggit ng meryenda habang naghihintay ng midnight!"
   ]},
   gk: { label: "🇵🇭 Pinoy General Knowledge", badge: "🇵🇭 Pinoy GK", prompts: [
-    "Banggit ng probinsya sa Luzon!",
-    "Banggit ng probinsya sa Visayas!",
-    "Banggit ng probinsya sa Mindanao!",
-    "Banggit ng bayani ng Pilipinas!",
-    "Banggit ng lungsod sa Metro Manila!",
-    "Banggit ng bayan o lungsod sa Cavite!",
-    "Banggit ng tourist spot sa Pilipinas!",
-    "Banggit ng ulam na may sabaw!",
-    "Banggit ng gulay sa kantang Bahay Kubo!",
-    "Banggit ng OPM band!",
-    "Banggit ng OPM singer!",
-    "Banggit ng Filipino street food!",
-    "Banggit ng pista o festival sa Pilipinas!",
-    "Banggit ng local fast food chain!",
-    "Banggit ng kilalang Filipino athlete!",
-    "Banggit ng bagay na makikita sa loob ng jeepney!",
-    "Banggit ng isla sa Pilipinas!",
-    "Banggit ng bulkang nasa Pilipinas!",
-    "Banggit ng wika o dialect sa Pilipinas!",
-    "Banggit ng palabas o TV show na Pinoy!",
-    "Banggit ng hayop na makikita sa Pilipinas!",
-    "Banggit ng perang papel o barya sa Pilipinas!"
+    "Magbanggit ng probinsya sa Luzon!",
+    "Magbanggit ng probinsya sa Visayas!",
+    "Magbanggit ng probinsya sa Mindanao!",
+    "Magbanggit ng bayani ng Pilipinas!",
+    "Magbanggit ng lungsod sa Metro Manila!",
+    "Magbanggit ng bayan o lungsod sa Cavite!",
+    "Magbanggit ng tourist spot sa Pilipinas!",
+    "Magbanggit ng ulam na may sabaw!",
+    "Magbanggit ng gulay sa kantang Bahay Kubo!",
+    "Magbanggit ng OPM band!",
+    "Magbanggit ng OPM singer!",
+    "Magbanggit ng Filipino street food!",
+    "Magbanggit ng pista o festival sa Pilipinas!",
+    "Magbanggit ng local fast food chain!",
+    "Magbanggit ng kilalang Filipino athlete!",
+    "Magbanggit ng bagay na makikita sa loob ng jeepney!",
+    "Magbanggit ng isla sa Pilipinas!",
+    "Magbanggit ng bulkang nasa Pilipinas!",
+    "Magbanggit ng wika o dialect sa Pilipinas!",
+    "Magbanggit ng palabas o TV show na Pinoy!",
+    "Magbanggit ng hayop na makikita sa Pilipinas!",
+    "Magbanggit ng perang papel o barya sa Pilipinas!"
   ]},
   family: { label: "👨‍👩‍👧 Family & Everyday Pinoy", badge: "👨‍👩‍👧 Family & Everyday", prompts: [
-    "Banggit ng makikita sa Pinoy kitchen!",
-    "Banggit ng Pinoy childhood game!",
-    "Banggit ng dadalhin sa road trip o camping!",
-    "Banggit ng Pinoy chichirya!",
-    "Banggit ng mabibili sa sari-sari store!",
-    "Banggit ng palusot kapag late!",
-    "Banggit ng makikita sa mall!",
-    "Banggit ng Pinoy merienda!",
-    "Banggit ng silog breakfast combo!",
-    "Banggit ng laman ng wallet o bag!",
-    "Banggit ng gawaing-bahay!",
-    "Banggit ng alagang hayop!",
-    "Banggit ng prutas na mabibili sa palengke!",
-    "Banggit ng school supply!",
-    "Banggit ng gamit sa banyo!",
-    "Banggit ng sasakyan sa kalsada!",
-    "Banggit ng tawag sa kamag-anak!",
-    "Banggit ng laro sa cellphone!",
-    "Banggit ng gamit sa sala ng bahay!",
-    "Banggit ng pampalipas-oras kapag umuulan!",
-    "Banggit ng lasa (taste)!",
-    "Banggit ng kulay!"
+    "Magbanggit ng makikita sa Pinoy kitchen!",
+    "Magbanggit ng Pinoy childhood game!",
+    "Magbanggit ng dadalhin sa road trip o camping!",
+    "Magbanggit ng Pinoy chichirya!",
+    "Magbanggit ng mabibili sa sari-sari store!",
+    "Magbanggit ng palusot kapag late!",
+    "Magbanggit ng makikita sa mall!",
+    "Magbanggit ng Pinoy merienda!",
+    "Magbanggit ng silog breakfast combo!",
+    "Magbanggit ng laman ng wallet o bag!",
+    "Magbanggit ng gawaing-bahay!",
+    "Magbanggit ng alagang hayop!",
+    "Magbanggit ng prutas na mabibili sa palengke!",
+    "Magbanggit ng school supply!",
+    "Magbanggit ng gamit sa banyo!",
+    "Magbanggit ng sasakyan sa kalsada!",
+    "Magbanggit ng tawag sa kamag-anak!",
+    "Magbanggit ng laro sa cellphone!",
+    "Magbanggit ng gamit sa sala ng bahay!",
+    "Magbanggit ng pampalipas-oras kapag umuulan!",
+    "Magbanggit ng lasa (taste)!",
+    "Magbanggit ng kulay!"
   ]}
 };
 var DEFAULT_NAMES = ["Player 1","Player 2","Player 3","Player 4","Player 5","Player 6"];

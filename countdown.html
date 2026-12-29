@@ -57,7 +57,19 @@
     font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%, 0)}
   @media (max-width: 520px){ .clock{gap:4px} .sep{font-size:clamp(40px,11vw,90px)} .num{font-size:clamp(52px,15vw,120px)} }
+
+  .bar{justify-content:space-between}
+  .tools{align-items:center;justify-content:flex-end}
+  #soundBtn{width:158px;flex:0 0 158px;white-space:nowrap;text-align:center}
+  .bar .tools .tool{white-space:nowrap}
+  @media (max-width:520px){
+    .tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    #soundBtn{width:100%;flex:auto}
+    .testtag{top:164px}
+  }
+
 </style>
+<script src="./fullscreen.js" defer></script>
 </head>
 <body>
 <canvas id="fw" aria-hidden="true"></canvas>
@@ -65,7 +77,7 @@
   <div class="brand">🕛 Countdown to 2027</div>
   <div class="tools">
     <button class="tool gold" id="menuBtn">🏠 Menu</button>
-    <button class="tool" id="soundBtn">🔇 Tap to Enable Sound</button>
+    <button class="tool" id="soundBtn" title="Tap to enable sound">🔇 Enable Sound</button>
     <button class="tool" id="testBtn" title="Rehearse: 15-second countdown">🧪 Test 15s</button>
     <button class="tool" id="fsBtn">⛶ Fullscreen</button>
   </div>
@@ -130,9 +142,15 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     try { var b = c.createBuffer(1,1,22050); var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch(e){}
     soundOn = true; muted = false; label();
   }
-  function label(){ var b = $("soundBtn"); b.textContent = (soundOn && !muted) ? "🔊 Sound On" : (soundOn ? "🔇 Muted" : "🔇 Tap to Enable Sound"); b.classList.toggle("on", soundOn && !muted); }
-  $("soundBtn").onclick = function(){ if (!soundOn) enableSound(); else { muted = !muted; label(); } };
-  ["touchstart","pointerdown","click","keydown"].forEach(function(ev){ document.addEventListener(ev, function(){ if (!soundOn) enableSound(); }, { passive:true, capture:true }); });
+  function label(){ var b = $("soundBtn"); b.textContent = (soundOn && !muted) ? "🔊 Sound On" : (soundOn ? "🔇 Sound Off" : "🔇 Enable Sound"); b.classList.toggle("on", soundOn && !muted); }
+  $("soundBtn").onclick = function(){
+    if (!soundOn) { enableSound(); }
+    else { muted = !muted; label(); if (!muted) ac(); }
+  };
+  ["touchstart","pointerdown","click","keydown"].forEach(function(ev){ document.addEventListener(ev, function(e){
+    if (e.target && e.target.closest && e.target.closest("#soundBtn")) return;
+    if (!soundOn) enableSound();
+  }, { passive:true, capture:true }); });
   function ok(){ return soundOn && !muted && AC; }
   function tone(f, start, dur, type, vol){
     if (!ok()) return; var c = AC, t = c.currentTime + start;

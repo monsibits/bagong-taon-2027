@@ -71,7 +71,26 @@
     font-weight:800;font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
     max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+@media (min-width:1000px) and (min-height:600px){
+ body{height:100vh;height:100dvh;min-height:0;justify-content:center;padding:12px 24px}
+ header{margin-bottom:8px}
+ .lights{font-size:20px;margin-bottom:0;line-height:1.1}
+ h1{font-size:clamp(36px,5.8vh,60px)}
+ .sub{margin-top:4px;font-size:20px}
+ .tools{margin-bottom:12px}
+ .tools button,.tools a{padding:6px 18px;font-size:18px}
+ .grid{flex:1;min-height:0;max-height:900px;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}
+ a.card{min-height:0;padding:8px 14px;border-width:2px}
+ .emoji{font-size:clamp(36px,6vh,68px);margin-bottom:6px}
+ .name{font-size:clamp(25px,3.6vh,36px);line-height:1.1}
+ .desc{margin-top:6px;font-size:18px;line-height:1.2}
+ .play{margin-top:10px;padding:6px 24px;font-size:17px}
+ footer{margin-top:10px}
+}
+
 </style>
+<script src="./fullscreen.js" defer></script>
 </head>
 <body>
   <canvas id="fw" aria-hidden="true"></canvas>

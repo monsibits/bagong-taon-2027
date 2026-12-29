@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1528">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<title>Puffer Bagong Taon · Pinoy New Year Krillion-style</title>
+<style>
+  :root{
+    --bg:#040d1c; --bg2:#0a1f3d; --panel:#0d2344; --panel2:#12305a;
+    --cyan:#3fd8ff; --cyan2:#1aa7d6; --pink:#ff4f8b; --pink2:#ff7aa8;
+    --gold:#ffd24a; --green:#3ddc84; --red:#ff3b4e; --white:#f4f8ff;
+    --muted:#8fb0d8; --line:#1e4477;
+    --mono:"Courier New",Courier,"Lucida Console",monospace;
+    --sans:"Trebuchet MS","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%;min-height:-webkit-fill-available;background:var(--bg);background-color:#0b1528;color:var(--white);font-family:var(--sans);overflow:hidden}
+  html{background-color:#0b1528}
+  body{
+    background:
+      radial-gradient(ellipse at 50% 120%, #123a6b 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 0%, #0b2a52 0%, var(--bg) 70%);
+    background-color:#0b1528;
+  }
+  button,input{font-family:inherit}
+  button{cursor:pointer;border:none;color:var(--white)}
+  .hidden{display:none !important}
+  #bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .bub{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(120,200,255,.25);background:rgba(120,200,255,.06);animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh)}}
+
+  .screen{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column;
+    padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+    padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  body{min-height:100dvh}
+
+  /* ---------- Buttons ---------- */
+  .btn{border-radius:14px;padding:.7em 1.1em;font-weight:900;font-size:clamp(14px,1.5vw,24px);
+    background:var(--panel2);border:2px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.45);transition:transform .08s,filter .15s;letter-spacing:.5px}
+  .btn:hover{filter:brightness(1.15)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+  .btn.ok{background:linear-gradient(#2fd97f,#169a55);border-color:#7dffb5;color:#031a0d}
+  .btn.bad{background:linear-gradient(#ff5566,#b5182a);border-color:#ff9aa5}
+  .btn.next{background:linear-gradient(var(--gold),#d69a10);border-color:#ffe9a0;color:#2a1b00}
+  .btn.cyan{background:linear-gradient(var(--cyan),var(--cyan2));border-color:#b8f1ff;color:#021b2a}
+  .btn.ghost{background:rgba(255,255,255,.06)}
+  .btn.small{padding:.45em .8em;font-size:clamp(12px,1.2vw,19px);border-radius:10px}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  /* ---------- Setup ---------- */
+  #setup{overflow:auto;padding:clamp(10px,2vh,28px) clamp(12px,3vw,48px)}
+  .stitle{text-align:center;margin:0 0 .2em}
+  .stitle h1{font-family:var(--mono);font-weight:900;margin:0;font-size:clamp(34px,6vw,84px);letter-spacing:6px;
+    color:var(--white);text-shadow:4px 4px 0 #0b3a6b, 0 0 30px rgba(63,216,255,.35)}
+  .stitle .sub{font-family:var(--mono);color:var(--cyan);letter-spacing:4px;font-size:clamp(13px,1.6vw,24px);font-weight:700}
+  .stitle .tag{color:var(--pink2);font-size:clamp(13px,1.5vw,22px);margin-top:.3em;font-weight:700}
+  .setup-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(10px,1.6vw,28px);margin-top:clamp(8px,1.5vh,20px)}
+  .card{background:rgba(13,35,68,.85);border:2px solid var(--line);border-radius:18px;padding:clamp(10px,1.4vw,22px)}
+  .card h2{margin:0 0 .6em;font-size:clamp(16px,1.8vw,28px);color:var(--gold);letter-spacing:1px}
+  .card h2 span{color:var(--muted);font-weight:600;font-size:.75em}
+  .row-in{display:flex;gap:8px}
+  .row-in input[type=text], .paste textarea{flex:1;background:#06152c;border:2px solid var(--line);color:#fff;border-radius:12px;
+    padding:.55em .8em;font-size:clamp(15px,1.5vw,24px);font-weight:700;outline:none;min-width:0}
+  .row-in input:focus, .paste textarea:focus{border-color:var(--cyan)}
+  .paste{display:flex;gap:8px;margin-top:8px}
+  .paste textarea{resize:none;height:2.6em;font-family:inherit}
+  #plist{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:42vh;overflow:auto}
+  #plist li{display:flex;align-items:center;gap:6px;background:#0a1f3d;border:1px solid var(--line);border-radius:10px;padding:4px 6px}
+  #plist .num{font-family:var(--mono);color:var(--cyan);font-weight:900;width:1.8em;text-align:center;font-size:clamp(13px,1.3vw,20px)}
+  #plist input{flex:1;min-width:0;background:transparent;border:none;color:#fff;font-size:clamp(14px,1.4vw,22px);font-weight:800;outline:none;padding:.3em .2em;border-bottom:1px dashed transparent}
+  #plist input:focus{border-bottom-color:var(--cyan)}
+  #plist .mini{background:var(--panel2);border-radius:7px;padding:3px 7px;font-size:clamp(12px,1.1vw,17px);font-weight:900}
+  #plist .mini.del{background:#5a1420;color:#ffb3bb}
+  .pcount{color:var(--muted);font-size:clamp(12px,1.1vw,17px);margin-top:6px}
+  .opt{margin-bottom:clamp(8px,1.4vh,18px)}
+  .opt .lbl{font-weight:800;font-size:clamp(14px,1.4vw,22px);margin-bottom:.35em}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{background:#06152c;border:2px solid var(--line);border-radius:10px;padding:.4em .85em;font-weight:900;font-size:clamp(14px,1.4vw,22px);min-width:2.6em}
+  .seg button.on{background:var(--cyan);border-color:#c9f5ff;color:#021b2a;box-shadow:0 0 18px rgba(63,216,255,.45)}
+  .cats{display:flex;flex-direction:column;gap:6px}
+  .cat{display:flex;align-items:center;gap:10px;background:#06152c;border:2px solid var(--line);border-radius:12px;padding:.45em .8em;font-weight:800;font-size:clamp(14px,1.4vw,22px);cursor:pointer}
+  .cat.on{border-color:var(--gold);background:#1a2f52}
+  .cat .box{width:1.3em;height:1.3em;border-radius:6px;border:2px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:.9em}
+  .cat.on .box{background:var(--gold);border-color:var(--gold);color:#2a1b00}
+  .cat .cnt{margin-left:auto;color:var(--muted);font-size:.8em}
+  .toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;font-size:clamp(13px,1.3vw,20px)}
+  .sw{width:2.6em;height:1.4em;border-radius:1em;background:#334;position:relative;transition:.2s;flex:none;border:2px solid var(--line)}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:calc(1.4em - 8px);height:calc(1.4em - 8px);border-radius:50%;background:#aab;transition:.2s}
+  .toggle.on .sw{background:var(--green)}
+  .toggle.on .sw::after{left:calc(1.2em + 2px);background:#fff}
+  .rules{color:var(--muted);font-size:clamp(12px,1.15vw,18px);line-height:1.45;margin:.4em 0 0}
+  .rules b{color:#fff}
+  .startbar{display:flex;justify-content:center;gap:12px;margin:clamp(10px,2vh,24px) 0 6px;flex-wrap:wrap}
+  .startbar .btn{font-size:clamp(20px,2.4vw,38px);padding:.55em 1.6em}
+  .err{color:#ff9aa5;text-align:center;font-weight:800;min-height:1.3em;font-size:clamp(13px,1.3vw,20px)}
+
+  /* ---------- Game ---------- */
+  #game{padding:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.6vh 1.2vw;background:rgba(0,0,0,.35);border-bottom:2px solid var(--line)}
+  .brand{font-family:var(--mono);font-weight:900;letter-spacing:3px;font-size:clamp(16px,1.9vw,32px);white-space:nowrap}
+  .brand em{font-style:normal;color:var(--pink)}
+  .topinfo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .badge{border-radius:999px;padding:.25em .9em;font-weight:900;font-size:clamp(12px,1.25vw,20px);border:2px solid;white-space:nowrap}
+  .badge.newyear{color:#ffd9e4;border-color:var(--pink);background:rgba(255,79,139,.18)}
+  .badge.gk{color:#d4f6ff;border-color:var(--cyan);background:rgba(63,216,255,.15)}
+  .badge.family{color:#fff1c2;border-color:var(--gold);background:rgba(255,210,74,.15)}
+  .badge.count{color:#fff;border-color:var(--line);background:rgba(255,255,255,.06);font-family:var(--mono)}
+  .topbtns{display:flex;gap:6px}
+  .iconbtn{background:rgba(255,255,255,.07);border:2px solid var(--line);border-radius:10px;padding:.35em .6em;font-size:clamp(14px,1.4vw,22px);font-weight:900}
+  .menubtn{border-color:#e5b832 !important}
+  .startbar .menubtn{font-size:clamp(15px,1.6vw,24px) !important;padding:.55em 1em !important}
+  @media (max-width: 480px){
+    .topbtns{gap:4px}
+    .topbtns .iconbtn{padding:.3em .45em;font-size:15px}
+    .startbar{gap:8px}
+    .startbar .btn{font-size:clamp(15px,4.2vw,20px);padding:.55em .9em}
+  }
+
+  .main{flex:1;display:grid;grid-template-columns:1fr min(30vw,460px);gap:1.2vw;padding:1.2vh 1.2vw;min-height:0}
+  .stage{display:flex;flex-direction:column;gap:1.2vh;min-height:0}
+  .promptbox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(180deg,rgba(18,48,90,.9),rgba(8,24,48,.9));border:3px solid var(--cyan2);border-radius:24px;
+    padding:1.5vh 2vw;position:relative;box-shadow:0 0 40px rgba(63,216,255,.15) inset, 6px 6px 0 rgba(255,79,139,.55);min-height:0}
+  .promptbox .kicker{font-family:var(--mono);color:var(--cyan);letter-spacing:4px;font-weight:900;font-size:clamp(12px,1.4vw,24px)}
+  #promptText{font-weight:900;line-height:1.12;font-size:clamp(30px,5.2vw,96px);margin:.25em 0 .1em;text-shadow:0 4px 0 rgba(0,0,0,.45);text-wrap:balance}
+  .promptbox .rule{color:var(--muted);font-weight:700;font-size:clamp(12px,1.3vw,22px)}
+  .promptbox.swap #promptText{animation:pop .35s ease}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .hotseat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5vw;
+    background:linear-gradient(90deg,rgba(255,79,139,.22),rgba(13,35,68,.9));border:3px solid var(--pink);border-radius:24px;
+    padding:1vh 1.6vw;box-shadow:0 0 36px rgba(255,79,139,.25)}
+  .turnlbl{font-family:var(--mono);color:var(--pink2);letter-spacing:4px;font-weight:900;font-size:clamp(12px,1.3vw,22px)}
+  #activeName{font-weight:900;font-size:clamp(36px,6vw,110px);line-height:1.05;overflow-wrap:anywhere;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+  #activeHearts{font-size:clamp(26px,3.4vw,60px);margin-top:.1em;letter-spacing:.08em}
+  .timerwrap{position:relative;width:clamp(120px,20vh,230px);height:clamp(120px,20vh,230px)}
+  .timerwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .timerwrap circle{fill:none;stroke-width:14}
+  .tring-bg{stroke:rgba(255,255,255,.1)}
+  .tring{stroke:var(--cyan);stroke-linecap:round;transition:stroke .2s}
+  .timerwrap.low .tring{stroke:var(--red)}
+  .timerwrap.paused .tring{stroke:var(--gold)}
+  #timerNum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-weight:900;font-size:clamp(44px,8vh,96px);line-height:1}
+  #timerNum small{font-family:var(--sans);font-size:.28em;color:var(--muted);letter-spacing:2px;margin-top:.2em}
+  .timerwrap.low #timerNum{color:#ff6b78;animation:pulse .5s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.12)}}
+  .puffer{position:absolute;right:-.3em;top:-.45em;font-size:clamp(26px,4.5vh,52px);filter:drop-shadow(0 0 10px rgba(255,79,139,.7))}
+  .timerwrap.low .puffer{animation:shake .25s infinite}
+  @keyframes shake{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.15)}}
+
+  .roster{display:flex;flex-direction:column;background:rgba(13,35,68,.8);border:2px solid var(--line);border-radius:20px;padding:.8vh .7vw;min-height:0}
+  .roster h3{margin:0 0 .5vh;font-family:var(--mono);letter-spacing:3px;color:var(--cyan);font-size:clamp(12px,1.3vw,22px);display:flex;justify-content:space-between}
+  .roster h3 span{color:var(--muted)}
+  #rosterList{flex:1;display:grid;gap:.5vh;min-height:0;align-content:stretch}
+  .pc{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.5vw;background:#0a1f3d;border:2px solid var(--line);border-radius:12px;padding:.2vh .5vw;min-height:0;overflow:hidden;transition:.2s}
+  .pc .ord{font-family:var(--mono);color:var(--muted);font-weight:900;font-size:clamp(11px,1.6vh,20px);width:1.4em;text-align:center}
+  .pc .nm{font-weight:900;font-size:clamp(14px,2.3vh,34px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc .hh{font-size:clamp(12px,2vh,30px);white-space:nowrap;letter-spacing:.04em}
+  .pc .adj{display:flex;gap:3px;opacity:.55}
+  .pc:hover .adj{opacity:1}
+  .pc .adj button{background:var(--panel2);border-radius:6px;font-weight:900;padding:1px 6px;font-size:clamp(11px,1.5vh,20px)}
+  .pc.active{border-color:var(--pink);background:linear-gradient(90deg,rgba(255,79,139,.35),rgba(10,31,61,.9));box-shadow:0 0 22px rgba(255,79,139,.45);transform:scale(1.02)}
+  .pc.active .ord{color:var(--pink2)}
+  .pc.out{opacity:.38;filter:grayscale(1)}
+  .pc.out .nm{text-decoration:line-through}
+  .pc.hurt{animation:hurt .5s}
+  .roster.dense .pc{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:.35vw;padding:.1vh .4vw}
+  .roster.dense .pc .ord{grid-row:1 / 3}
+  .roster.dense .pc .nm{grid-column:2;grid-row:1;align-self:end;font-size:clamp(12px,1.9vh,28px)}
+  .roster.dense .pc .hh{grid-column:2;grid-row:2;align-self:start;font-size:clamp(10px,1.5vh,22px)}
+  .roster.dense .pc .adj{grid-column:3;grid-row:1 / 3;flex-direction:column}
+  @keyframes hurt{30%{background:#7a1020;transform:translateX(-6px)}60%{transform:translateX(6px)}}
+  .roster .hint{color:var(--muted);font-size:clamp(10px,1.2vh,15px);margin-top:.4vh;text-align:center}
+
+  .controls{display:flex;gap:.6vw;padding:.8vh 1.2vw 1.2vh;align-items:stretch}
+  .controls .btn{flex:1;font-size:clamp(14px,1.7vw,30px);padding:.5em .4em}
+  .controls .btn small{display:block;font-weight:700;opacity:.75;font-size:.55em;margin-top:.15em}
+  .controls .btn.sec{flex:.6}
+
+  /* Overlays */
+  .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(2,8,18,.72);backdrop-filter:blur(3px)}
+  .flash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;
+    background:radial-gradient(circle,rgba(190,10,35,.82),rgba(90,0,15,.75));animation:flashin .25s}
+  @keyframes flashin{from{opacity:0}to{opacity:1}}
+  .flash .big{font-weight:900;font-size:clamp(60px,14vw,240px);line-height:1;text-shadow:0 6px 0 rgba(0,0,0,.4);animation:boom .5s}
+  @keyframes boom{0%{transform:scale(.3)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .flash .who{font-weight:900;font-size:clamp(30px,6vw,100px);margin-top:.1em}
+  .flash .msg{font-weight:800;font-size:clamp(20px,3vw,52px);color:#ffd6dc;margin-top:.2em}
+  .panel{background:var(--panel);border:3px solid var(--cyan2);border-radius:26px;padding:clamp(16px,3vw,44px);text-align:center;max-width:92vw;box-shadow:0 0 60px rgba(63,216,255,.25)}
+  .panel h2{margin:0 0 .3em;font-size:clamp(24px,3.5vw,60px)}
+  .panel .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1em}
+  .panel .btns .btn{font-size:clamp(16px,1.8vw,30px)}
+  #pausedBox .big{font-family:var(--mono);letter-spacing:6px;color:var(--gold);font-weight:900;font-size:clamp(40px,8vw,130px)}
+  .losebox .ico{font-size:clamp(50px,10vh,120px);line-height:1}
+  .losebox .who{font-weight:900;font-size:clamp(30px,5vw,84px);color:#fff}
+  .losebox .sub{font-size:clamp(18px,2.4vw,40px);color:#ffb3bb;font-weight:800;margin:.2em 0}
+  .losebox.elim{border-color:var(--red)}
+  .keys{color:var(--muted);font-size:clamp(11px,1.1vw,17px);margin-top:.8em}
+  #winnerScreen{background:
+      radial-gradient(ellipse at 50% 30%, #1d4a85 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 120%, #5a1530 0%, transparent 60%), var(--bg)}
+  #winnerScreen .inner{margin:auto;text-align:center;padding:2vh 4vw}
+  .trophy{font-size:clamp(60px,16vh,190px);line-height:1;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+  .wlabel{font-family:var(--mono);letter-spacing:8px;color:var(--gold);font-weight:900;font-size:clamp(18px,3vw,50px)}
+  #winnerName{font-weight:900;font-size:clamp(50px,11vw,200px);line-height:1.05;margin:.1em 0;overflow-wrap:anywhere;
+    background:linear-gradient(180deg,#fff6c8,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4))}
+  #winnerHearts{font-size:clamp(30px,5vw,80px)}
+  #winnerScreen .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:3vh}
+  #winnerScreen .btns .btn{font-size:clamp(16px,2vw,34px)}
+  #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .cf{position:absolute;top:-20px;width:12px;height:18px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  /* phones: keep the in-game top buttons (sound, test, fullscreen, setup) on screen */
+  @media (max-width: 820px){
+    .top{flex-wrap:wrap;gap:4px 8px;padding:6px 8px}
+    .topinfo{order:3;flex-basis:100%}
+    .topbtns{margin-left:auto}
+  }
+  @media (max-width: 820px) and (orientation: portrait){
+    html,body{overflow:auto}
+    .screen{height:auto;min-height:100dvh}
+    .setup-grid{grid-template-columns:1fr}
+    #plist{grid-template-columns:1fr;max-height:none}
+    .main{grid-template-columns:1fr}
+    .hotseat{grid-template-columns:1fr auto}
+    #rosterList{grid-template-columns:1fr 1fr}
+    .controls{flex-wrap:wrap}
+    .controls .btn{flex:1 1 40%}
+  }
+  .pasko-toast{background:rgba(4,13,28,.96);border-color:var(--cyan);color:var(--white)}
+
+  /* iPhone toast + test sound */
+  .pasko-toast{position:fixed;left:50%;bottom:max(24px, calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%, 20px);
+    background:rgba(8,20,14,.96);color:#fbf3dc;border:2px solid #e5b832;border-radius:14px;padding:12px 18px;
+    font-weight:800;font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+    max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .pasko-toast.show{opacity:1;transform:translate(-50%, 0)}
+</style>
+</head>
+<body>
+<div id="bubbles"></div>
+
+<!-- ================= SETUP ================= -->
+<section id="setup" class="screen">
+  <div class="stitle">
+    <h1>🐡 PUFFER BAGONG TAON</h1>
+    <div class="sub">PINOY NEW YEAR PARTY · KRILLION-STYLE</div>
+    <div class="tag">Pasa ang puffer · huwag hayaang sumabog sa'yo!</div>
+  </div>
+  <div class="setup-grid">
+    <div class="card">
+      <h2>👥 Contestants <span id="pcountLbl"></span></h2>
+      <div class="row-in">
+        <input type="text" id="nameInput" maxlength="24" placeholder="Type a name, then Enter">
+        <button class="btn small cyan" id="addBtn">+ Add</button>
+      </div>
+      <div class="paste">
+        <textarea id="pasteInput" placeholder="Or paste names separated by commas: Ana, Ben, Carlo, Bea…"></textarea>
+        <button class="btn small" id="pasteBtn">Paste</button>
+      </div>
+      <ul id="plist"></ul>
+      <div class="pcount" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>2–20 players · use ▲▼ to change turn order · ✕ to remove</span><button class="btn small ghost" id="clearBtn">🗑 Clear all</button></div>
+    </div>
+    <div class="card">
+      <div class="opt">
+        <div class="lbl">❤️ Starting hearts per player</div>
+        <div class="seg" id="heartSeg"></div>
+      </div>
+      <div class="opt">
+        <div class="lbl">⏱️ Turn timer</div>
+        <div class="seg" id="timerSeg"></div>
+      </div>
+      <div class="opt">
+        <div class="lbl">🗂️ Categories</div>
+        <div class="cats" id="catList"></div>
+      </div>
+      <div class="opt">
+        <div class="toggle on" id="autoToggle"><span class="sw"></span> 🔄 Auto new prompt after heart loss</div>
+      </div>
+      <p class="rules"><b>Paano maglaro:</b> Lahat pareho ang tanong. Sasagot nang malakas ang player na hawak ang puffer bago maubos ang oras. <b>Bawal ulitin</b> ang sagot na nasabi na. Kapag tama, pindutin ang <b>Valid</b> at lilipat sa susunod. Kapag mali, paulit, o ubos ang oras, mawawalan ng ❤️. Ang huling natitira, panalo!</p>
+    </div>
+  </div>
+  <div class="err" id="setupErr"></div>
+  <div class="startbar">
+    <button class="btn ok" id="startBtn">▶ START GAME</button>
+    <button class="btn ghost" id="setupTestSnd">🔔 Test Sound</button>
+    <button class="btn ghost" id="setupFs">⛶ Fullscreen</button>
+    <button class="btn ghost menubtn" id="setupMenuBtn" title="Back to main menu">🏠 Menu</button>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="game" class="screen hidden">
+  <div class="top">
+    <div class="brand">🐡 PUFFER <em>BAGONG TAON</em></div>
+    <div class="topinfo">
+      <span class="badge" id="catBadge">🎆 New Year</span>
+      <span class="badge count" id="promptCount">PROMPT 1 / 70</span>
+      <span class="badge count" id="aliveCount">👥 0 left</span>
+    </div>
+    <div class="topbtns">
+      <button class="iconbtn menubtn" id="menuBtn" title="Back to main menu">🏠</button>
+      <button class="iconbtn" id="muteBtn" title="Mute (M)">🔊</button>
+      <button class="iconbtn" id="testSndBtn" title="Test sound">🔔</button>
+      <button class="iconbtn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+      <button class="iconbtn" id="setupBtn" title="Setup / Restart">⚙️</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="stage">
+      <div class="promptbox" id="promptBox">
+        <div class="kicker">MAGBIGAY NG SAGOT:</div>
+        <div id="promptText">—</div>
+        <div class="rule">Bawal ulitin ang sagot na nasabi na · Host ang huhusga ✅❌</div>
+      </div>
+      <div class="hotseat">
+        <div>
+          <div class="turnlbl">🐡 HAWAK NG PUFFER:</div>
+          <div id="activeName">—</div>
+          <div id="activeHearts"></div>
+        </div>
+        <div class="timerwrap" id="timerWrap">
+          <svg viewBox="0 0 200 200">
+            <circle class="tring-bg" cx="100" cy="100" r="86"></circle>
+            <circle class="tring" id="tring" cx="100" cy="100" r="86"></circle>
+          </svg>
+          <div id="timerNum">7<small>SECONDS</small></div>
+          <div class="puffer">🐡</div>
+        </div>
+      </div>
+    </div>
+    <div class="roster">
+      <h3>CONTESTANTS <span id="rosterInfo"></span></h3>
+      <div id="rosterList"></div>
+      <div class="hint">Host: tap +/− sa player para ayusin ang ❤️</div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn ok" id="validBtn">✅ Valid / Next Player<small>Space / Enter</small></button>
+    <button class="btn bad" id="loseBtn">💔 Lose Heart<small>X</small></button>
+    <button class="btn sec" id="newBtn">🔄 New Prompt<small>N</small></button>
+    <button class="btn sec" id="pauseBtn">⏸ Pause<small>P</small></button>
+  </div>
+</section>
+
+<!-- overlays -->
+<div id="heartFlash" class="flash hidden"></div>
+
+<div id="loseOverlay" class="overlay hidden">
+  <div class="panel losebox" id="loseBox">
+    <div class="ico" id="loseIco">💥</div>
+    <div class="who" id="loseWho">—</div>
+    <div class="sub" id="loseSub">—</div>
+    <div id="loseHearts" style="font-size:clamp(24px,3.5vw,56px)"></div>
+    <div class="btns"><button class="btn next" id="nextTurnBtn">Next Turn →</button></div>
+    <div class="keys">Press Space / Enter to continue</div>
+  </div>
+</div>
+
+<div id="pausedOverlay" class="overlay hidden">
+  <div class="panel" id="pausedBox">
+    <div class="big">⏸ PAUSED</div>
+    <div class="btns"><button class="btn cyan" id="resumeBtn">▶ Resume</button></div>
+  </div>
+</div>
+
+<div id="confirmOverlay" class="overlay hidden">
+  <div class="panel">
+    <h2>⚙️ Back to Setup?</h2>
+    <div style="font-size:clamp(14px,1.6vw,24px);color:var(--muted)">The current game will end. Players and settings are kept.</div>
+    <div class="btns">
+      <button class="btn next" id="confirmYes">Yes, Setup / Restart</button>
+      <button class="btn ghost" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WINNER ================= -->
+<section id="winnerScreen" class="screen hidden">
+  <div id="confetti"></div>
+  <div class="inner">
+    <div class="trophy">🏆</div>
+    <div class="wlabel">★ LAST PUFFER STANDING ★</div>
+    <div id="winnerName">—</div>
+    <div id="winnerHearts"></div>
+    <div style="font-size:clamp(18px,2.6vw,44px);font-weight:800;margin-top:.3em">Manigong Bagong Taon! 🎆</div>
+    <div class="btns">
+      <button class="btn ok" id="againBtn">🔁 Play Again (Same Players)</button>
+      <button class="btn ghost" id="backSetupBtn">⚙️ Back to Setup</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Data ---------------- */
+var CATS = {
+  newyear: { label: "🎆 New Year / Bagong Taon", badge: "🎆 New Year / Bagong Taon", prompts: [
+    "Banggit ng putahe sa Media Noche!",
+    "Banggit ng bilog na prutas na pampaswerte!",
+    "Banggit ng ginagawa ng Pinoy pag-12 midnight!",
+    "Banggit ng New Year resolution!",
+    "Banggit ng uri ng paputok!",
+    "Banggit ng kulay na pang-suwerte sa Bagong Taon!",
+    "Banggit ng inumin sa Media Noche!",
+    "Banggit ng dessert o panghimagas sa handaan!",
+    "Banggit ng ingay na maririnig pag-Bagong Taon!",
+    "Banggit ng ginagawa sa January 1!",
+    "Banggit ng pwedeng ilagay sa bulsa para sa suwerte!",
+    "Banggit ng laman ng 12 bilog na prutas sa mesa!",
+    "Banggit ng party game sa Media Noche!",
+    "Banggit ng kantang pwedeng tugtugin sa countdown!",
+    "Banggit ng damit o suot na may polka dots!",
+    "Banggit ng dahilan kung bakit masaya ang Bagong Taon!",
+    "Banggit ng tradisyon ng Pinoy tuwing New Year!",
+    "Banggit ng taong unang babatiin mo ng Manigong Bagong Taon!",
+    "Banggit ng pagkaing bilog (pampaswerte)!",
+    "Banggit ng regalo o pasalubong sa Bisperas ng Bagong Taon!",
+    "Banggit ng lugar na magandang pag-celebrate ng New Year!",
+    "Banggit ng bagay na ginagamit sa countdown!",
+    "Banggit ng salitang may \"Bagong Taon\" o pang-New Year!",
+    "Banggit ng plano ng pamilya para sa 2027!",
+    "Banggit ng pampaswerte na pinaniniwalaan ng Pinoy!",
+    "Banggit ng meryenda habang naghihintay ng midnight!"
+  ]},
+  gk: { label: "🇵🇭 Pinoy General Knowledge", badge: "🇵🇭 Pinoy GK", prompts: [
+    "Banggit ng probinsya sa Luzon!",
+    "Banggit ng probinsya sa Visayas!",
+    "Banggit ng probinsya sa Mindanao!",
+    "Banggit ng bayani ng Pilipinas!",
+    "Banggit ng lungsod sa Metro Manila!",
+    "Banggit ng bayan o lungsod sa Cavite!",
+    "Banggit ng tourist spot sa Pilipinas!",
+    "Banggit ng ulam na may sabaw!",
+    "Banggit ng gulay sa kantang Bahay Kubo!",
+    "Banggit ng OPM band!",
+    "Banggit ng OPM singer!",
+    "Banggit ng Filipino street food!",
+    "Banggit ng pista o festival sa Pilipinas!",
+    "Banggit ng local fast food chain!",
+    "Banggit ng kilalang Filipino athlete!",
+    "Banggit ng bagay na makikita sa loob ng jeepney!",
+    "Banggit ng isla sa Pilipinas!",
+    "Banggit ng bulkang nasa Pilipinas!",
+    "Banggit ng wika o dialect sa Pilipinas!",
+    "Banggit ng palabas o TV show na Pinoy!",
+    "Banggit ng hayop na makikita sa Pilipinas!",
+    "Banggit ng perang papel o barya sa Pilipinas!"
+  ]},
+  family: { label: "👨‍👩‍👧 Family & Everyday Pinoy", badge: "👨‍👩‍👧 Family & Everyday", prompts: [
+    "Banggit ng makikita sa Pinoy kitchen!",
+    "Banggit ng Pinoy childhood game!",
+    "Banggit ng dadalhin sa road trip o camping!",
+    "Banggit ng Pinoy chichirya!",
+    "Banggit ng mabibili sa sari-sari store!",
+    "Banggit ng palusot kapag late!",
+    "Banggit ng makikita sa mall!",
+    "Banggit ng Pinoy merienda!",
+    "Banggit ng silog breakfast combo!",
+    "Banggit ng laman ng wallet o bag!",
+    "Banggit ng gawaing-bahay!",
+    "Banggit ng alagang hayop!",
+    "Banggit ng prutas na mabibili sa palengke!",
+    "Banggit ng school supply!",
+    "Banggit ng gamit sa banyo!",
+    "Banggit ng sasakyan sa kalsada!",
+    "Banggit ng tawag sa kamag-anak!",
+    "Banggit ng laro sa cellphone!",
+    "Banggit ng gamit sa sala ng bahay!",
+    "Banggit ng pampalipas-oras kapag umuulan!",
+    "Banggit ng lasa (taste)!",
+    "Banggit ng kulay!"
+  ]}
+};
+var DEFAULT_NAMES = ["Player 1","Player 2","Player 3","Player 4","Player 5","Player 6"];
+var LS_KEY = "pufferBagongTaonSetup_v1";
+
+/* ---------------- State ---------------- */
+var settings = { names: DEFAULT_NAMES.slice(), hearts: 3, timer: 7, cats: { newyear: true, gk: true, family: true }, autoNew: true, muted: false };
+var game = null; // { players:[{name,hearts,out}], active, deck:[], deckPos, shown, remaining, running, state, lastTickSec }
+// game.state: "running" | "paused" | "lost" | "confirm" | "over"
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------------- Persistence ---------------- */
+function loadSettings(){
+  try{
+    var s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if (s && typeof s === "object"){
+      if (Array.isArray(s.names) && s.names.length) settings.names = s.names.slice(0,20).map(String);
+      if (s.hearts >= 1 && s.hearts <= 5) settings.hearts = s.hearts;
+      if ([5,7,10,12,15].indexOf(s.timer) >= 0) settings.timer = s.timer;
+      if (s.cats) settings.cats = { newyear: !!s.cats.newyear, gk: !!s.cats.gk, family: !!s.cats.family };
+      if (typeof s.autoNew === "boolean") settings.autoNew = s.autoNew;
+      if (typeof s.muted === "boolean") settings.muted = s.muted;
+    }
+  }catch(e){}
+}
+function saveSettings(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(settings)); }catch(e){} }
+
+/* ---------------- Sound (Web Audio) ---------------- */
+var actx = null;
+var __ctx = null;
+function __getCtx(fromGesture){
+  var C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  __setPlaybackSession();
+  if (!actx){ try{ actx = new C(); }catch(e){ actx = null; } }
+  __ctx = actx;
+  if (!actx) return null;
+  if (actx.state !== "running" && actx.state !== "closed"){ try{ var p = actx.resume(); if (p && p.catch) p.catch(function(){}); }catch(e){} }
+  if (fromGesture && !__audioUnlocked) __unlockWithBuffer(actx);
+  return actx;
+}
+function audio(){ return __getCtx(false); }
+  /* iOS Safari audio unlock: create/resume the context inside a user gesture,
+   play a 1-sample silent buffer, and (iOS 16.4+) mark the session as "playback"
+   so sound plays even when the Ring/Silent switch is on silent. */
+var __audioUnlocked = false;
+function __setPlaybackSession(){
+  try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch(e){}
+}
+function __unlockWithBuffer(c){
+  try {
+    var b = c.createBuffer(1, 1, 22050);
+    var s = c.createBufferSource();
+    s.buffer = b; s.connect(c.destination);
+    if (s.start) s.start(0); else if (s.noteOn) s.noteOn(0);
+    __audioUnlocked = true;
+  } catch(e){}
+}
+function __installUnlock(){
+  var evs = ["touchstart", "touchend", "pointerdown", "click", "keydown"];
+  var h = function(){ try { __getCtx(true); } catch(e){} };
+  evs.forEach(function(ev){ document.addEventListener(ev, h, { passive: true, capture: true }); });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && __ctx) { try { if (__ctx.state !== "running") __ctx.resume(); } catch(e){} } });
+}
+var __toastTimer = null;
+function paskoToast(msg, ms){
+  var t = document.getElementById("paskoToast");
+  if (!t) { t = document.createElement("div"); t.id = "paskoToast"; t.className = "pasko-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(__toastTimer);
+  __toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 3000);
+}
+function paskoToggleFullscreen(){
+  var d = document, el = d.documentElement;
+  try {
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      var ex = d.exitFullscreen || d.webkitExitFullscreen;
+      if (ex) { var q = ex.call(d); if (q && q.catch) q.catch(function(){}); }
+      return;
+    }
+    var enabled = d.fullscreenEnabled || d.webkitFullscreenEnabled;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (enabled && fn) {
+      var p = fn.call(el);
+      if (p && p.catch) p.catch(function(){ paskoToast("Sa iPhone: tap Share → Add to Home Screen para full screen!"); });
+      return;
+    }
+  } catch(e){}
+  var standalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if (standalone) paskoToast("Full screen na ito ✅");
+  else paskoToast("Sa iPhone: tap Share → Add to Home Screen para full screen!");
+}
+__installUnlock();
+function testSound(){
+  var c = __getCtx(true);
+  if (!c){ paskoToast("Hindi supported ang sound sa browser na ito."); return; }
+  var wasMuted = settings.muted; settings.muted = false;
+  SFX.ding();
+  settings.muted = wasMuted;
+  setTimeout(function(){
+    if (c.state === "running") paskoToast(wasMuted ? "🔔 Ding! (Naka-mute ang laro — i-tap ang 🔊)" : "🔔 Ding! Gumagana ang sound.");
+    else paskoToast("I-tap ulit ang screen para ma-activate ang sound.");
+  }, 250);
+}
+function tone(freq, start, dur, type, vol, slideTo){
+  var c = audio(); if (!c || settings.muted) return;
+  var t0 = c.currentTime + start;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t0);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.3, t0 + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+var SFX = {
+  ding: function(){ tone(1318, 0, 0.35, "sine", 0.35); tone(1976, 0.06, 0.45, "sine", 0.25); tone(2637, 0.06, 0.3, "triangle", 0.08); },
+  tick: function(){ tone(1100, 0, 0.07, "square", 0.18); },
+  buzz: function(){ tone(150, 0, 0.55, "sawtooth", 0.35, 90); tone(155, 0, 0.55, "square", 0.2, 92); },
+  boom: function(){ tone(220, 0, 0.5, "sawtooth", 0.4, 40); tone(90, 0, 0.6, "sine", 0.5, 30); },
+  elim: function(){ tone(400, 0, 0.25, "triangle", 0.3, 300); tone(300, 0.22, 0.25, "triangle", 0.3, 220); tone(220, 0.44, 0.6, "triangle", 0.3, 110); },
+  fanfare: function(){
+    var n = [523, 659, 784, 1047];
+    for (var i = 0; i < n.length; i++){ tone(n[i], i * 0.16, 0.3, "square", 0.18); tone(n[i] * 2, i * 0.16, 0.3, "sine", 0.1); }
+    [523, 659, 784, 1047].forEach(function(f){ tone(f, 0.7, 1.2, "square", 0.12); });
+  },
+  click: function(){ tone(700, 0, 0.05, "sine", 0.12); }
+};
+
+/* ---------------- Hearts helpers ---------------- */
+function heartsStr(h, max){
+  var s = "";
+  for (var i = 0; i < max; i++) s += (i < h ? "❤️" : "🖤");
+  return s;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+/* ---------------- Setup UI ---------------- */
+function renderSetup(){
+  var ul = $("plist"); ul.innerHTML = "";
+  settings.names.forEach(function(n, i){
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="num">' + (i + 1) + '</span>' +
+      '<input type="text" maxlength="24" value="' + esc(n) + '" data-i="' + i + '">' +
+      '<button class="mini" data-act="up" data-i="' + i + '" title="Move up">▲</button>' +
+      '<button class="mini" data-act="down" data-i="' + i + '" title="Move down">▼</button>' +
+      '<button class="mini del" data-act="del" data-i="' + i + '" title="Remove">✕</button>';
+    ul.appendChild(li);
+  });
+  $("pcountLbl").textContent = "(" + settings.names.length + ")";
+  segRender("heartSeg", [1,2,3,4,5], settings.hearts, function(v){ return "❤️".repeat(v) + " " + v; });
+  segRender("timerSeg", [5,7,10,12,15], settings.timer, function(v){ return v + "s"; });
+  var cl = $("catList"); cl.innerHTML = "";
+  Object.keys(CATS).forEach(function(k){
+    var d = document.createElement("div");
+    d.className = "cat" + (settings.cats[k] ? " on" : "");
+    d.setAttribute("data-cat", k);
+    d.innerHTML = '<span class="box">' + (settings.cats[k] ? "✓" : "") + '</span>' + esc(CATS[k].label) + '<span class="cnt">' + CATS[k].prompts.length + ' prompts</span>';
+    cl.appendChild(d);
+  });
+  $("autoToggle").className = "toggle" + (settings.autoNew ? " on" : "");
+  $("muteBtn").textContent = settings.muted ? "🔇" : "🔊";
+}
+function segRender(id, vals, cur, fmt){
+  var el = $(id); el.innerHTML = "";
+  vals.forEach(function(v){
+    var b = document.createElement("button");
+    b.textContent = fmt(v);
+    if (v === cur) b.className = "on";
+    b.onclick = function(){
+      if (id === "heartSeg") settings.hearts = v; else settings.timer = v;
+      SFX.click(); saveSettings(); renderSetup();
+    };
+    el.appendChild(b);
+  });
+}
+function cleanName(s){ return String(s || "").replace(/\s+/g, " ").trim().slice(0, 24); }
+function addNames(list){
+  setupError("");
+  var added = 0;
+  list.forEach(function(n){
+    n = cleanName(n);
+    if (!n) return;
+    if (settings.names.length >= 20) return;
+    settings.names.push(n); added++;
+  });
+  saveSettings(); renderSetup();
+  return added;
+}
+function setupError(msg){ $("setupErr").textContent = msg || ""; }
+
+$("addBtn").onclick = function(){
+  var v = $("nameInput").value;
+  if (!cleanName(v)) return;
+  if (settings.names.length >= 20){ setupError("Maximum 20 players."); return; }
+  addNames([v]); $("nameInput").value = ""; setupError(""); $("nameInput").focus();
+};
+$("nameInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); $("addBtn").click(); } });
+$("clearBtn").onclick = function(){ settings.names = []; saveSettings(); renderSetup(); setupError(""); };
+$("pasteBtn").onclick = function(){
+  var parts = $("pasteInput").value.split(/[,\n;]+/);
+  var before = settings.names.length;
+  addNames(parts);
+  if (settings.names.length > before) $("pasteInput").value = "";
+  if (settings.names.length >= 20) setupError("Maximum 20 players.");
+};
+$("pasteInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); $("pasteBtn").click(); } });
+$("plist").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if (!b) return;
+  var i = +b.getAttribute("data-i"), a = b.getAttribute("data-act"), arr = settings.names;
+  if (a === "del") arr.splice(i, 1);
+  if (a === "up" && i > 0){ var t = arr[i - 1]; arr[i - 1] = arr[i]; arr[i] = t; }
+  if (a === "down" && i < arr.length - 1){ var u = arr[i + 1]; arr[i + 1] = arr[i]; arr[i] = u; }
+  saveSettings(); renderSetup();
+});
+$("plist").addEventListener("input", function(e){
+  if (e.target.tagName === "INPUT"){ settings.names[+e.target.getAttribute("data-i")] = e.target.value; saveSettings(); }
+});
+$("catList").addEventListener("click", function(e){
+  var d = e.target.closest(".cat"); if (!d) return;
+  var k = d.getAttribute("data-cat");
+  settings.cats[k] = !settings.cats[k];
+  if (!settings.cats.newyear && !settings.cats.gk && !settings.cats.family){ settings.cats[k] = true; setupError("Pumili ng kahit isang category."); }
+  else setupError("");
+  saveSettings(); renderSetup();
+});
+$("autoToggle").onclick = function(){ settings.autoNew = !settings.autoNew; saveSettings(); renderSetup(); };
+
+/* ---------------- Screens ---------------- */
+function showScreen(id){
+  ["setup", "game", "winnerScreen"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+}
+
+/* ---------------- Deck ---------------- */
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function buildDeck(){
+  var d = [];
+  Object.keys(CATS).forEach(function(k){ if (settings.cats[k]) CATS[k].prompts.forEach(function(p){ d.push({ cat: k, text: p }); }); });
+  return shuffle(d);
+}
+function nextPrompt(){
+  if (!game.deck.length || game.deckPos >= game.deck.length){
+    var last = game.current ? game.current.text : null;
+    game.deck = buildDeck(); game.deckPos = 0; if (game.deckBuilt) game.cycle++; game.deckBuilt = true;
+    if (game.deck.length > 1 && game.deck[0].text === last){ var t = game.deck[0]; game.deck[0] = game.deck[1]; game.deck[1] = t; }
+  }
+  game.current = game.deck[game.deckPos++];
+  game.shown++;
+  var box = $("promptBox");
+  box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
+  renderPrompt();
+}
+function renderPrompt(){
+  $("promptText").textContent = game.current.text;
+  var b = $("catBadge");
+  b.className = "badge " + game.current.cat;
+  b.textContent = CATS[game.current.cat].badge;
+  $("promptCount").textContent = "PROMPT " + game.deckPos + " / " + game.deck.length + (game.cycle > 1 ? " · ROUND " + game.cycle : "");
+}
+
+/* ---------------- Game flow ---------------- */
+function startGame(){
+  // commit any typed-but-not-added name
+  if (cleanName($("nameInput").value)){ if (settings.names.length < 20) settings.names.push(cleanName($("nameInput").value)); $("nameInput").value = ""; }
+  settings.names = settings.names.map(cleanName).filter(Boolean);
+  if (settings.names.length < 2){ renderSetup(); setupError("Kailangan ng at least 2 players."); showScreen("setup"); return; }
+  saveSettings(); __getCtx(true);
+  game = {
+    players: settings.names.map(function(n){ return { name: n, hearts: settings.hearts, out: false }; }),
+    active: 0, deck: [], deckPos: 0, cycle: 1, deckBuilt: false, shown: 0, current: null,
+    remaining: settings.timer * 1000, running: false, state: "running", lastTickSec: null, maxHearts: settings.hearts
+  };
+  hideAllOverlays();
+  showScreen("game");
+  nextPrompt();
+  renderGame();
+  startTimer();
+}
+function aliveIdx(){ var r = []; game.players.forEach(function(p, i){ if (!p.out) r.push(i); }); return r; }
+function nextAlive(from){
+  var n = game.players.length;
+  for (var k = 1; k <= n; k++){ var i = (from + k) % n; if (!game.players[i].out) return i; }
+  return from;
+}
+
+function startTimer(){ game.remaining = settings.timer * 1000; game.lastTickSec = null; game.running = true; game.state = "running"; renderTimer(); }
+function pauseTimer(){ game.running = false; }
+
+var lastFrame = performance.now();
+function loop(now){
+  var dt = now - lastFrame; lastFrame = now;
+  if (game && game.running && game.state === "running"){
+    game.remaining -= dt;
+    var sec = Math.ceil(game.remaining / 1000);
+    if (sec <= 3 && sec >= 1 && sec !== game.lastTickSec){ game.lastTickSec = sec; SFX.tick(); }
+    if (game.remaining <= 0){ game.remaining = 0; renderTimer(); loseHeart("time"); }
+    else renderTimer();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+var CIRC = 2 * Math.PI * 86;
+function renderTimer(){
+  if (!game) return;
+  var frac = Math.max(0, Math.min(1, game.remaining / (settings.timer * 1000)));
+  var ring = $("tring");
+  ring.style.strokeDasharray = CIRC;
+  ring.style.strokeDashoffset = CIRC * (1 - frac);
+  var sec = Math.ceil(game.remaining / 1000);
+  var tw = $("timerWrap");
+  $("timerNum").innerHTML = sec + "<small>" + (game.state === "paused" ? "PAUSED" : "SECONDS") + "</small>";
+  tw.classList.toggle("low", sec <= 3 && game.state === "running");
+  tw.classList.toggle("paused", game.state !== "running");
+}
+
+function renderGame(){
+  if (!game) return;
+  var p = game.players[game.active];
+  $("activeName").textContent = p.name;
+  $("activeHearts").textContent = heartsStr(p.hearts, game.maxHearts);
+  var alive = aliveIdx().length;
+  $("aliveCount").textContent = "👥 " + alive + " left";
+  $("rosterInfo").textContent = game.players.length + " players";
+  var list = $("rosterList");
+  var n = game.players.length;
+  var cols = n > 10 ? 2 : 1;
+  list.parentNode.classList.toggle("dense", n > 10);
+  list.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+  list.style.gridAutoRows = "1fr";
+  list.innerHTML = "";
+  game.players.forEach(function(pl, i){
+    var d = document.createElement("div");
+    d.className = "pc" + (i === game.active && !pl.out ? " active" : "") + (pl.out ? " out" : "");
+    d.setAttribute("data-i", i);
+    d.innerHTML = '<span class="ord">' + (i === game.active && !pl.out ? "🐡" : (i + 1)) + '</span>' +
+      '<span class="nm">' + esc(pl.name) + (pl.out ? " 💀 OUT" : "") + '</span>' +
+      '<span class="hh">' + (pl.out ? "" : heartsStr(pl.hearts, game.maxHearts)) + '</span>' +
+      '<span class="adj"><button data-adj="-1" data-i="' + i + '" title="-1 heart">−</button><button data-adj="1" data-i="' + i + '" title="+1 heart">+</button></span>';
+    list.appendChild(d);
+  });
+  renderTimer();
+}
+
+function validAnswer(){
+  if (!game || game.state !== "running") return;
+  SFX.ding();
+  game.active = nextAlive(game.active);
+  renderGame();
+  startTimer();
+}
+function newPromptManual(){
+  if (!game || (game.state !== "running" && game.state !== "paused")) return;
+  nextPrompt();
+}
+
+function loseHeart(reason){
+  if (!game || game.state !== "running") return;
+  pauseTimer();
+  game.state = "lost";
+  var p = game.players[game.active];
+  p.hearts = Math.max(0, p.hearts - 1);
+  applyLoss(p, reason);
+}
+function applyLoss(p, reason){
+  var eliminated = p.hearts <= 0;
+  if (eliminated) p.out = true;
+  renderGame();
+  var card = document.querySelector('.pc[data-i="' + game.active + '"]');
+  if (card) card.classList.add("hurt");
+
+  var alive = aliveIdx();
+  if (alive.length <= 1){
+    setTimeout(function(){ endGame(alive.length === 1 ? alive[0] : game.active); }, 900);
+  }
+  SFX.boom();
+  setTimeout(function(){ if (eliminated) SFX.elim(); else SFX.buzz(); }, 120);
+
+  var fl = $("heartFlash");
+  fl.innerHTML = '<div class="big">' + (reason === "time" ? "💥" : "💔") + '</div>' +
+    '<div class="who">' + esc(p.name) + '</div>' +
+    '<div class="msg">' + (reason === "time" ? "TIME'S UP! −1 ❤️" : "−1 ❤️") + (eliminated ? " · ELIMINATED! 💀" : "") + '</div>';
+  fl.classList.remove("hidden");
+  setTimeout(function(){
+    fl.classList.add("hidden");
+    if (aliveIdx().length <= 1) return;
+    showLosePanel(p, eliminated, reason);
+  }, 1500);
+}
+function showLosePanel(p, eliminated, reason){
+  var box = $("loseBox");
+  box.className = "panel losebox" + (eliminated ? " elim" : "");
+  $("loseIco").textContent = eliminated ? "💀" : "💔";
+  $("loseWho").textContent = p.name + (eliminated ? " — ELIMINATED!" : "");
+  $("loseSub").textContent = eliminated ? "Ubos na ang hearts. Bye bye puffer! 🐡" : (reason === "time" ? "Sumabog ang puffer! Nawalan ng 1 ❤️" : "Mali / paulit na sagot. Nawalan ng 1 ❤️");
+  $("loseHearts").textContent = eliminated ? "" : heartsStr(p.hearts, game.maxHearts);
+  $("loseOverlay").classList.remove("hidden");
+}
+function nextTurn(){
+  if (!game || game.state !== "lost" || $("loseOverlay").classList.contains("hidden")) return;
+  $("loseOverlay").classList.add("hidden");
+  // if active was eliminated or not, move to next alive after the active player
+  game.active = game.players[game.active].out ? nextAlive(game.active) : nextAlive(game.active);
+  if (settings.autoNew) nextPrompt();
+  renderGame();
+  startTimer();
+}
+
+function adjustHearts(i, delta){
+  if (!game || game.state === "over") return;
+  var p = game.players[i];
+  if (delta > 0){
+    if (p.out){ p.out = false; p.hearts = 1; }
+    else p.hearts = Math.min(game.maxHearts + 2, p.hearts + 1);
+    SFX.click(); renderGame();
+    return;
+  }
+  if (p.out) return;
+  // manual -1: if it's the active player during a running turn, behave like Lose Heart
+  if (i === game.active && game.state === "running"){ loseHeart("manual"); return; }
+  p.hearts = Math.max(0, p.hearts - 1);
+  if (p.hearts <= 0) p.out = true;
+  SFX.buzz(); renderGame();
+  var alive = aliveIdx();
+  if (alive.length <= 1){ setTimeout(function(){ endGame(alive.length === 1 ? alive[0] : i); }, 600); }
+  else if (game.players[game.active].out){ game.active = nextAlive(game.active); renderGame(); }
+}
+$("rosterList").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-adj]"); if (!b) return;
+  adjustHearts(+b.getAttribute("data-i"), +b.getAttribute("data-adj"));
+});
+
+function togglePause(){
+  if (!game) return;
+  if (game.state === "running"){
+    pauseTimer(); game.state = "paused"; $("pausedOverlay").classList.remove("hidden"); $("pauseBtn").innerHTML = "▶ Resume<small>P</small>"; renderTimer();
+  } else if (game.state === "paused"){
+    $("pausedOverlay").classList.add("hidden"); game.state = "running"; game.running = true; lastFrame = performance.now(); $("pauseBtn").innerHTML = "⏸ Pause<small>P</small>"; renderTimer();
+  }
+}
+
+function endGame(winnerIdx){
+  game.state = "over"; game.running = false;
+  hideAllOverlays();
+  var w = game.players[winnerIdx];
+  $("winnerName").textContent = w.name;
+  $("winnerHearts").textContent = heartsStr(w.hearts, Math.max(game.maxHearts, w.hearts));
+  showScreen("winnerScreen");
+  SFX.fanfare();
+  confetti();
+}
+function confetti(){
+  var c = $("confetti"); c.innerHTML = "";
+  var colors = ["#ff4f8b", "#3fd8ff", "#ffd24a", "#3ddc84", "#ffffff", "#ff7aa8"];
+  for (var i = 0; i < 90; i++){
+    var d = document.createElement("div");
+    d.className = "cf";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+    d.style.animationDelay = (Math.random() * 2) + "s";
+    d.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    c.appendChild(d);
+  }
+}
+function hideAllOverlays(){
+  ["heartFlash", "loseOverlay", "pausedOverlay", "confirmOverlay"].forEach(function(id){ $(id).classList.add("hidden"); });
+}
+
+/* ---------------- Controls ---------------- */
+$("startBtn").onclick = startGame;
+$("validBtn").onclick = validAnswer;
+$("loseBtn").onclick = function(){ loseHeart("manual"); };
+$("newBtn").onclick = newPromptManual;
+$("pauseBtn").onclick = togglePause;
+$("resumeBtn").onclick = togglePause;
+$("nextTurnBtn").onclick = nextTurn;
+$("setupBtn").onclick = function(){
+  if (!game) return;
+  if (game.state === "running"){ pauseTimer(); game.prevState = "running"; }
+  else game.prevState = game.state;
+  game.state = "confirm";
+  $("confirmOverlay").classList.remove("hidden");
+};
+function cancelConfirm(){
+  $("confirmOverlay").classList.add("hidden");
+  if (!game) return;
+  game.state = game.prevState || "paused";
+  if (game.state === "running"){ game.running = true; lastFrame = performance.now(); }
+}
+$("confirmNo").onclick = cancelConfirm;
+$("confirmYes").onclick = function(){ hideAllOverlays(); game = null; renderSetup(); showScreen("setup"); };
+$("againBtn").onclick = function(){ startGame(); };
+$("backSetupBtn").onclick = function(){ game = null; renderSetup(); showScreen("setup"); };
+function toggleMute(){ __getCtx(true); settings.muted = !settings.muted; saveSettings(); $("muteBtn").textContent = settings.muted ? "🔇" : "🔊"; if (!settings.muted) SFX.ding(); }
+$("muteBtn").onclick = toggleMute;
+function toggleFs(){ paskoToggleFullscreen(); }
+$("fsBtn").onclick = toggleFs;
+$("setupMenuBtn").onclick = function(){ location.href = "./index.html"; };
+$("menuBtn").onclick = function(){
+  var wasRunning = !!(game && game.state === "running");
+  if (wasRunning) togglePause();
+  if (confirm("Babalik sa main menu?")) location.href = "./index.html";
+  else if (wasRunning && game && game.state === "paused") togglePause();
+};
+$("setupFs").onclick = toggleFs;
+$("testSndBtn").onclick = testSound;
+$("setupTestSnd").onclick = testSound;
+
+document.addEventListener("keydown", function(e){
+  var tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.repeat) return;
+  var k = e.key, kl = k.toLowerCase();
+  var inGame = !$("game").classList.contains("hidden");
+  if (kl === "f"){ toggleFs(); return; }
+  if (kl === "m"){ toggleMute(); return; }
+  if (!inGame || !game){
+    if (!$("winnerScreen").classList.contains("hidden") && (k === " " || k === "Enter")){ e.preventDefault(); }
+    return;
+  }
+  if (game.state === "confirm"){ if (k === "Escape") cancelConfirm(); return; }
+  if (k === " " || k === "Enter"){
+    e.preventDefault();
+    if (game.state === "running") validAnswer();
+    else if (game.state === "lost" && !$("loseOverlay").classList.contains("hidden")) nextTurn();
+    else if (game.state === "paused") togglePause();
+    return;
+  }
+  if (kl === "x"){ if (game.state === "running") loseHeart("manual"); return; }
+  if (kl === "n"){ newPromptManual(); return; }
+  if (kl === "p" || k === "Escape"){ togglePause(); return; }
+});
+
+/* ---------------- Decor ---------------- */
+(function bubbles(){
+  var b = $("bubbles");
+  for (var i = 0; i < 18; i++){
+    var d = document.createElement("div");
+    var s = 8 + Math.random() * 30;
+    d.className = "bub";
+    d.style.width = s + "px"; d.style.height = s + "px";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.animationDuration = (9 + Math.random() * 14) + "s";
+    d.style.animationDelay = (-Math.random() * 20) + "s";
+    b.appendChild(d);
+  }
+})();
+
+loadSettings();
+renderSetup();
+showScreen("setup");
+
+// expose for testing
+window.__pp = { get game(){ return game; }, settings: settings, CATS: CATS };
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

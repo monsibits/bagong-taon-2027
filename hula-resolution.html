@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<meta name="robots" content="noindex, nofollow">
+<title>Hula Resolution · Bagong Taon 2027</title>
+<style>
+  :root{--bg:#0a1030;--bg2:#16205a;--bg3:#05081c;--gold:#f2c744;--cream:#fbf3dc}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%;background:var(--bg)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--cream);
+    background:radial-gradient(ellipse at center,var(--bg2) 0%,var(--bg) 55%,var(--bg3) 100%);
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    padding-top:env(safe-area-inset-top);padding-bottom:max(10px, env(safe-area-inset-bottom))}
+  button{font-family:inherit;cursor:pointer;border:none}
+  input,textarea,select{font-family:inherit}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:rgba(0,0,0,.25);border-bottom:3px solid var(--gold);flex-wrap:wrap}
+  .brand{font-size:clamp(18px,2.4vw,30px);font-weight:900;color:var(--gold);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .tool{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:10px;padding:6px 10px;font-weight:700;font-size:clamp(12px,1.2vw,16px)}
+  .menubtn{background:rgba(242,199,68,.18);border-color:var(--gold);color:var(--gold)}
+  main{flex:1;display:flex;flex-direction:column;padding:14px;gap:12px;min-height:0}
+  .hidden{display:none !important}
+  h2{color:var(--gold);margin:0;font-size:clamp(22px,3vw,40px)}
+  .note{font-size:clamp(15px,1.7vw,22px);opacity:.9}
+  .setupgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width: 800px){ .setupgrid{grid-template-columns:1fr} }
+  .card{background:rgba(255,255,255,.05);border:2px solid rgba(242,199,68,.5);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=text]{flex:1;min-width:140px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:#070c28;color:#fff;padding:10px 12px;font-size:clamp(16px,1.6vw,22px)}
+  .btn{border-radius:12px;padding:10px 18px;font-weight:900;font-size:clamp(15px,1.6vw,22px);color:#fff;background:#1d2a6b;border:2px solid rgba(255,255,255,.3);box-shadow:0 4px 0 rgba(0,0,0,.4)}
+  .btn:active{transform:translateY(2px)}
+  .btn.gold{background:var(--gold);color:#1a1404;border-color:#fff1b8}
+  .btn.big{font-size:clamp(20px,2.4vw,34px);padding:14px 30px}
+  .btn.danger{background:#7a1d1d}
+  ul.entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
+  ul.entries li{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);border-radius:10px;padding:8px 10px;font-size:clamp(15px,1.5vw,21px)}
+  ul.entries li .who{font-weight:900;color:var(--gold);min-width:5em}
+  ul.entries li .txt{flex:1}
+  ul.entries li button{background:#7a1d1d;color:#fff;border-radius:8px;padding:4px 10px;font-weight:900}
+  .presets{display:flex;flex-wrap:wrap;gap:6px}
+  .presets button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(242,199,68,.6);border-radius:999px;padding:6px 12px;font-size:clamp(13px,1.3vw,17px);font-weight:700}
+  /* play */
+  #play{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+  .prog{font-size:clamp(15px,1.8vw,26px);font-weight:800;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+  .paper{width:min(1100px, 94vw);background:#fbf3dc;color:#1a1404;border-radius:22px;padding:clamp(20px,4vh,60px) clamp(18px,4vw,70px);
+    box-shadow:0 16px 40px rgba(0,0,0,.5);border:6px solid var(--gold);position:relative}
+  .paper .q{font-size:clamp(16px,2vw,30px);font-weight:800;opacity:.7;margin-bottom:1vh}
+  .paper .res{font-size:clamp(30px,5.6vw,84px);font-weight:900;line-height:1.12}
+  .reveal{min-height:1.3em;font-size:clamp(30px,5.5vw,80px);font-weight:900;color:#ff7aa8;text-shadow:0 0 24px rgba(255,122,168,.5)}
+  .reveal small{display:block;font-size:.45em;color:var(--cream);opacity:.85;letter-spacing:2px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .hint{opacity:.75;font-size:clamp(12px,1.2vw,16px)}
+  .scores{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .sc{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 12px;font-weight:800;font-size:clamp(14px,1.4vw,20px);display:flex;gap:8px;align-items:center}
+  .sc b{color:var(--gold);font-size:1.3em}
+  .sc button{background:#1d2a6b;color:#fff;border-radius:8px;padding:2px 10px;font-weight:900;font-size:18px}
+  .toast{position:fixed;left:50%;bottom:max(24px, calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%, 20px);
+    background:rgba(6,8,28,.96);color:#fbf3dc;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;
+    font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🤫 Hula Resolution</div>
+    <div class="tools">
+      <button class="tool" id="setupBtn">📝 Setup</button>
+      <button class="tool menubtn" id="menuBtn">🏠 Menu</button>
+      <button class="tool" id="muteBtn">🔊 Sound On</button>
+      <button class="tool" id="fsBtn">⛶ Fullscreen</button>
+    </div>
+  </div>
+  <main>
+    <!-- SETUP (host only) -->
+    <section id="setup">
+      <h2>📝 Host Setup <span style="font-size:.55em;opacity:.8">(itago sa players ang screen na ito)</span></h2>
+      <p class="note">I-type ang pangalan at resolution ng bawat player. O kaya, gumamit ng funny preset resolutions at ilagay kung sino ang "may-ari".</p>
+      <div class="setupgrid">
+        <div class="card">
+          <div class="row">
+            <input type="text" id="who" maxlength="24" placeholder="Pangalan (hal. Tito Boy)">
+            <input type="text" id="res" maxlength="120" placeholder="Resolution (hal. Mag-gym ako… tuwing may sale)">
+          </div>
+          <div class="row">
+            <button class="btn gold" id="addBtn">+ Add Resolution</button>
+            <button class="btn" id="anonBtn">+ Add na walang pangalan (Funny Preset)</button>
+          </div>
+          <div class="note"><b>Funny presets</b> (i-tap para ilagay sa box):</div>
+          <div class="presets" id="presets"></div>
+        </div>
+        <div class="card">
+          <div class="note"><b>Mga naka-lista:</b> <span id="count"></span></div>
+          <ul class="entries" id="entries"></ul>
+          <div class="row">
+            <button class="btn gold big" id="playBtn">▶ Start Game</button>
+            <button class="btn" id="shuffleBtn">🔀 Shuffle</button>
+            <button class="btn danger" id="clearBtn">🗑 Clear all</button>
+          </div>
+          <p class="note">Paano: Ipapakita ang isang resolution. Huhulaan ng pamilya kung sino ang sumulat. Pindutin ang <b>Reveal</b>. Optional: bigyan ng puntos ang nakahula.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="play" class="hidden">
+      <div class="prog" id="prog"></div>
+      <div class="paper">
+        <div class="q">📜 Ang New Year Resolution ko para sa 2027:</div>
+        <div class="res" id="resText"></div>
+      </div>
+      <div class="reveal" id="reveal"></div>
+      <div class="controls">
+        <button class="btn" id="pPrev">◀ Prev</button>
+        <button class="btn gold big" id="revealBtn">👀 Reveal (Space)</button>
+        <button class="btn" id="pNext">Next ▶</button>
+      </div>
+      <div class="scores" id="scores"></div>
+      <div class="hint">Keys: Space reveal · → next · ← prev · F fullscreen</div>
+    </section>
+  </main>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }); }
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var PRESETS = [
+    "Magda-diet ako… simula sa susunod na Lunes. Lagi namang susunod na Lunes.",
+    "Hindi na ako magpupuyat… maliban kung may bagong K-drama.",
+    "Mag-iipon ako. Pero bawal muna ang Shopee sale.",
+    "Mag-e-exercise ako araw-araw. Walking papunta sa ref, counted na ba?",
+    "Matututo akong magluto… ng kanin, at least.",
+    "Hindi na ako bibili ng damit. Sapatos lang.",
+    "Sasagutin ko na agad ang chat ni Mama.",
+    "Babawasan ko ang kape. From 5 cups to 4.",
+    "Aayusin ko ang kwarto ko. Ilalagay ko lahat sa isang box.",
+    "Magbabasa ako ng 12 libro. Audiobook habang natutulog, counted?",
+    "Hindi na ako magagalit sa traffic. Magdadala na lang ako ng snacks.",
+    "Maghahanap na ako ng jowa. O jowa ng jowa, basta may mag-aabot ng ketchup."
+  ];
+  var STORE = "nyHula2027";
+  var S = { list: [], idx: 0, revealed: false, screen: "setup", scores: {}, muted: false };
+  try { var sv = JSON.parse(localStorage.getItem(STORE) || "null"); if (sv && Array.isArray(sv.list)) S = sv; } catch(e){}
+  function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} }
+
+  var AC = null;
+  function ac(){ var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+    if (!AC) { try { AC = new C(); } catch(e){ AC = null; } }
+    if (AC && AC.state !== "running") { try { var p = AC.resume(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+    return AC; }
+  ["touchstart","pointerdown","click","keydown"].forEach(function(ev){ document.addEventListener(ev, function(){ var c = ac(); if (c) { try { var b = c.createBuffer(1,1,22050); var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch(e){} } }, { passive:true, capture:true }); });
+  function tone(f, start, dur, type, vol){ var c = ac(); if (!c || S.muted) return; var t = c.currentTime + start;
+    var o = c.createOscillator(), g = c.createGain(); o.type = type || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); }
+  function ding(){ tone(1318,0,0.5,"sine",0.35); tone(1760,0.08,0.6,"triangle",0.18); }
+  function whoosh(){ tone(500,0,0.15,"triangle",0.2); }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+
+  function renderSetup(){
+    $("count").textContent = S.list.length + " resolution" + (S.list.length === 1 ? "" : "s");
+    var ul = $("entries"); ul.innerHTML = "";
+    S.list.forEach(function(e, k){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="who">' + esc(e.who || "???") + '</span><span class="txt">' + esc(e.text) + '</span>';
+      var b = document.createElement("button"); b.textContent = "✕"; b.title = "Remove";
+      b.onclick = function(){ S.list.splice(k, 1); save(); renderSetup(); };
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function add(withName){
+    var text = $("res").value.trim(); if (!text) { $("res").focus(); return; }
+    var who = withName ? $("who").value.trim() : "";
+    if (withName && !who) { $("who").focus(); toast("Ilagay ang pangalan, o pindutin ang \"walang pangalan\"."); return; }
+    S.list.push({ who: who, text: text });
+    $("res").value = ""; if (withName) $("who").value = "";
+    save(); renderSetup(); $("res").focus();
+  }
+  $("addBtn").onclick = function(){ add(true); };
+  $("anonBtn").onclick = function(){ add(false); };
+  ["who","res"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); if (id === "who") $("res").focus(); else add(true); } }); });
+  var pr = $("presets");
+  PRESETS.forEach(function(p){ var b = document.createElement("button"); b.type = "button"; b.textContent = p; b.onclick = function(){ $("res").value = p; $("who").focus(); }; pr.appendChild(b); });
+  $("shuffleBtn").onclick = function(){ for (var i = S.list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = S.list[i]; S.list[i] = S.list[j]; S.list[j] = t; } save(); renderSetup(); };
+  $("clearBtn").onclick = function(){ if (!S.list.length || confirm("Burahin lahat ng resolutions at puntos?")) { S.list = []; S.scores = {}; S.idx = 0; save(); renderSetup(); } };
+
+  function names(){ var n = []; S.list.forEach(function(e){ if (e.who && n.indexOf(e.who) < 0) n.push(e.who); }); return n; }
+  function renderPlay(){
+    if (!S.list.length) { showSetup(); return; }
+    if (S.idx >= S.list.length) S.idx = S.list.length - 1;
+    if (S.idx < 0) S.idx = 0;
+    var e = S.list[S.idx];
+    $("prog").textContent = "Resolution " + (S.idx + 1) + " / " + S.list.length + " · Kaninong resolution 'to? 🤔";
+    $("resText").textContent = "“" + e.text + "”";
+    $("reveal").innerHTML = S.revealed ? ('<small>SINULAT NI</small>' + esc(e.who || "???")) : "❓";
+    $("revealBtn").textContent = S.revealed ? "🙈 Hide" : "👀 Reveal (Space)";
+    var sc = $("scores"); sc.innerHTML = "";
+    names().forEach(function(n){
+      var d = document.createElement("div"); d.className = "sc";
+      d.innerHTML = '<span>' + esc(n) + '</span><b>' + (S.scores[n] || 0) + '</b>';
+      var m = document.createElement("button"); m.textContent = "−"; m.onclick = function(){ S.scores[n] = Math.max(0, (S.scores[n] || 0) - 1); save(); renderPlay(); };
+      var p = document.createElement("button"); p.textContent = "+"; p.title = "Nakuhulaan / puntos"; p.onclick = function(){ S.scores[n] = (S.scores[n] || 0) + 1; save(); renderPlay(); };
+      d.appendChild(m); d.appendChild(p); sc.appendChild(d);
+    });
+  }
+  function showSetup(){ S.screen = "setup"; save(); $("setup").classList.remove("hidden"); $("play").classList.add("hidden"); renderSetup(); }
+  function showPlay(){
+    if (!S.list.length) { toast("Magdagdag muna ng kahit isang resolution."); return; }
+    S.screen = "play"; S.revealed = false; save();
+    $("setup").classList.add("hidden"); $("play").classList.remove("hidden"); renderPlay();
+  }
+  $("playBtn").onclick = function(){ S.idx = 0; showPlay(); };
+  $("setupBtn").onclick = function(){ if (S.screen === "setup") { showPlay(); } else { if (confirm("Babalik sa Host Setup? Makikita ng players ang mga pangalan.")) showSetup(); } };
+  function reveal(){ if (S.screen !== "play") return; S.revealed = !S.revealed; save(); if (S.revealed) ding(); renderPlay(); }
+  function move(d){ if (S.screen !== "play") return; var n = S.idx + d; if (n >= S.list.length) { toast("Tapos na ang lahat ng resolutions! 🎉"); return; } if (n < 0) return; S.idx = n; S.revealed = false; whoosh(); save(); renderPlay(); }
+  $("revealBtn").onclick = reveal;
+  $("pNext").onclick = function(){ move(1); };
+  $("pPrev").onclick = function(){ move(-1); };
+  $("muteBtn").onclick = function(){ S.muted = !S.muted; save(); $("muteBtn").textContent = S.muted ? "🔇 Muted" : "🔊 Sound On"; };
+
+  $("menuBtn").onclick = function(){
+    if (S.screen === "play" && !confirm("Babalik sa main menu? Naka-save ang mga resolutions.")) return;
+    location.href = "./index.html";
+  };
+  var t0 = null;
+  function toast(msg){ var t = $("nyToast"); if (!t) { t = document.createElement("div"); t.id = "nyToast"; t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show"); clearTimeout(t0); t0 = setTimeout(function(){ t.classList.remove("show"); }, 3000); }
+  function fs(){ var d = document, el = d.documentElement;
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) { var ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) { var q = ex.call(d); if (q && q.catch) q.catch(function(){}); } return; }
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (fn) { var p = fn.call(el); if (p && p.catch) p.catch(function(){ toast("Sa iPhone: tap Share → Add to Home Screen para full screen!"); }); return; }
+    } catch(e){}
+    toast("Sa iPhone: tap Share → Add to Home Screen para full screen!");
+  }
+  $("fsBtn").onclick = fs;
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.code === "Space") { e.preventDefault(); reveal(); }
+    else if (e.key === "ArrowRight") move(1);
+    else if (e.key === "ArrowLeft") move(-1);
+    else if (e.key === "f" || e.key === "F") fs();
+  });
+  $("muteBtn").textContent = S.muted ? "🔇 Muted" : "🔊 Sound On";
+  if (S.screen === "play" && S.list.length) { $("setup").classList.add("hidden"); $("play").classList.remove("hidden"); renderPlay(); } else showSetup();
+})();
+</script>
+</body>
+</html>

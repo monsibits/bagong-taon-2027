@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<meta name="robots" content="noindex, nofollow">
+<title>Media Noche 2027 · New Year Party Games</title>
+<style>
+  :root { --bg:#0a1030; --bg2:#16205a; --gold:#f2c744; --cream:#fbf3dc; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; background-color: var(--bg); }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--cream);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(242,199,68,.16), transparent 35%),
+      radial-gradient(circle at 85% 90%, rgba(150,110,255,.16), transparent 40%),
+      linear-gradient(160deg, var(--bg), var(--bg2) 55%, #05081c);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 18px;
+    padding-top: max(28px, calc(env(safe-area-inset-top) + 12px));
+    padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+  }
+  #fw { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
+  header, .tools, main, footer { position: relative; z-index: 1; }
+  header { text-align: center; margin-bottom: 16px; }
+  .lights { font-size: 30px; letter-spacing: 6px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: clamp(30px, 6vw, 64px); color: var(--gold); letter-spacing: 1px; text-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 26px rgba(242,199,68,.35); }
+  .sub { margin-top: 8px; font-size: clamp(15px, 2.4vw, 22px); opacity: .92; }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+  .tools button, .tools a {
+    font-family: inherit; cursor: pointer; color: var(--cream); text-decoration: none;
+    background: rgba(255,255,255,.07); border: 2px solid var(--gold); border-radius: 999px;
+    padding: 10px 22px; font-weight: 800; font-size: clamp(15px, 2.2vw, 20px);
+    box-shadow: 0 6px 18px rgba(0,0,0,.3);
+  }
+  #musicBtn.on { background: var(--gold); color: #1a1404; box-shadow: 0 0 22px rgba(242,199,68,.55); }
+  .grid { width: 100%; max-width: 1280px; display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  a.card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    text-decoration: none; color: var(--cream);
+    background: rgba(255,255,255,.06);
+    border: 3px solid var(--gold); border-radius: 24px;
+    padding: 26px 20px; min-height: 220px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    transition: transform .15s ease, background .15s ease;
+  }
+  a.card:hover, a.card:focus-visible { transform: translateY(-4px) scale(1.02); background: rgba(242,199,68,.14); outline: none; }
+  a.card:active { transform: scale(.98); }
+  a.card.hero { border-color: #ff7aa8; background: linear-gradient(160deg, rgba(255,122,168,.16), rgba(242,199,68,.10)); }
+  .emoji { font-size: clamp(48px, 7vw, 76px); line-height: 1; margin-bottom: 10px; }
+  .name { font-size: clamp(22px, 3vw, 34px); font-weight: 800; color: var(--gold); }
+  .desc { margin-top: 8px; font-size: clamp(15px, 1.9vw, 20px); }
+  .play { margin-top: 16px; display: inline-block; background: var(--gold); color: #1a1404;
+          font-weight: 800; font-size: clamp(15px, 1.8vw, 19px); padding: 10px 26px; border-radius: 999px; }
+  footer { margin-top: 26px; opacity: .8; font-size: 15px; text-align: center; }
+  footer a { color: var(--gold); }
+  .toast{position:fixed;left:50%;bottom:max(24px, calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%, 20px);
+    background:rgba(6,8,28,.96);color:#fbf3dc;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;
+    font-weight:800;font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+    max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+</style>
+</head>
+<body>
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <header>
+    <div class="lights">🎆✨🎇</div>
+    <h1>Media Noche 2027 · Party Games</h1>
+    <div class="sub">Piliin ang laro · Tap to play</div>
+  </header>
+  <div class="tools">
+    <button id="musicBtn" type="button" aria-pressed="false">🎵 New Year Music: OFF</button>
+    <button id="fsBtn" type="button">⛶ Fullscreen</button>
+    <a href="./host.html">📋 Host Sheet</a>
+  </div>
+  <main class="grid">
+    <a class="card hero" href="./countdown.html">
+      <div class="emoji">🕛</div>
+      <div class="name">Countdown to Midnight</div>
+      <div class="desc">Live countdown to 2027 + fireworks</div>
+      <span class="play">▶ Open</span>
+    </a>
+    <a class="card" href="./family-feud.html">
+      <div class="emoji">🎊</div>
+      <div class="name">Pinoy New Year Family Feud</div>
+      <div class="desc">5 Rounds + Fast Money</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card" href="./minute-to-win-it.html">
+      <div class="emoji">⏱️</div>
+      <div class="name">Minute-to-Win-It</div>
+      <div class="desc">60-second challenges · 10 games</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card" href="./hula-resolution.html">
+      <div class="emoji">🤫</div>
+      <div class="name">Hula Resolution</div>
+      <div class="desc">Kaninong resolution 'to? Guess who!</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card" href="./puffer-bagong-taon.html">
+      <div class="emoji">🐡</div>
+      <div class="name">Puffer Bagong Taon</div>
+      <div class="desc">Rapid-fire elimination quiz · up to 20 players</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card" href="./word-games.html">
+      <div class="emoji">🎭</div>
+      <div class="name">Charades, Pinoy Henyo &amp; Twists</div>
+      <div class="desc">New Year words + timer + Boat is Sinking &amp; Sound Singing</div>
+      <span class="play">▶ Play</span>
+    </a>
+  </main>
+  <footer>Manigong Bagong Taon 2027! 🥂 · <a href="./host.html">Host answer sheet</a></footer>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+}
+</script>
+<script>
+/* Background fireworks (decorative) */
+(function(){
+  var cv = document.getElementById("fw"), g = cv.getContext("2d"), parts = [], W, H;
+  function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  window.addEventListener("resize", size); size();
+  var cols = ["#f2c744","#ff7aa8","#7ad7ff","#ffffff","#b99cff","#8dffb0"];
+  function burst(){
+    var x = W * (0.1 + Math.random()*0.8), y = H * (0.08 + Math.random()*0.45), c = cols[Math.floor(Math.random()*cols.length)];
+    var n = 36 + Math.floor(Math.random()*20);
+    for (var i=0;i<n;i++){ var a = Math.random()*Math.PI*2, sp = (1.2 + Math.random()*3) * (W/1280 + 0.4);
+      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:c}); }
+  }
+  function loop(){
+    g.clearRect(0,0,W,H);
+    for (var i=parts.length-1;i>=0;i--){ var p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.012;
+      if (p.life <= 0) { parts.splice(i,1); continue; }
+      g.globalAlpha = Math.max(0, p.life) * 0.8; g.fillStyle = p.c;
+      g.beginPath(); g.arc(p.x, p.y, 2.4, 0, Math.PI*2); g.fill();
+    }
+    g.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  burst(); setInterval(burst, 1400); loop();
+})();
+</script>
+<script>
+(function () {
+  /* "Auld Lang Syne" (traditional, public domain) — music-box loop, pure Web Audio, offline */
+  var btn = document.getElementById("musicBtn");
+  var ctx = null, master = null, playing = false, timer = null, nextTime = 0, step = 0;
+  var N = { C4:60, D4:62, E4:64, F4:65, G4:67, A4:69, B4:71, C5:72, D5:74, E5:76, F5:77, G5:79, A5:81 };
+  // [melody, bass, beats] — 4/4, starts on pickup
+  var ALS = [
+    ["C4","F3",1],
+    ["F4","F3",1.5],["F4",null,.5],["F4","F3",1],["A4",null,1],
+    ["G4","C4",1.5],["F4",null,.5],["G4","C4",1],["A4",null,1],
+    ["F4","F3",1.5],["F4",null,.5],["A4","F3",1],["C5",null,1],
+    ["D5","A#3",3],["D5",null,1],
+    ["C5","F3",1.5],["A4",null,.5],["A4","F3",1],["F4",null,1],
+    ["G4","C4",1.5],["F4",null,.5],["G4","C4",1],["A4",null,1],
+    ["F4","A#3",1.5],["D4",null,.5],["D4","C4",1],["C4",null,1],
+    ["F4","F3",3],["D5",null,1],
+    ["C5","F3",1.5],["A4",null,.5],["A4","F3",1],["F4",null,1],
+    ["G4","C4",1.5],["F4",null,.5],["G4","C4",1],["D5",null,1],
+    ["C5","A#3",1.5],["A4",null,.5],["A4","F3",1],["C5",null,1],
+    ["D5","A#3",3],["D5",null,1],
+    ["C5","F3",1.5],["A4",null,.5],["A4","F3",1],["F4",null,1],
+    ["G4","C4",1.5],["F4",null,.5],["G4","C4",1],["A4",null,1],
+    ["F4","A#3",1.5],["D4",null,.5],["D4","C4",1],["C4",null,1],
+    ["F4","F3",3],[null,null,1]
+  ];
+  var BEAT = 0.5;
+  var BASS = { F3:53, C4:60, "A#3":58 };
+  function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function chime(m, t, dur, vol, soft) {
+    var f = midiHz(m);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, 0.9));
+    g.connect(master);
+    var o1 = ctx.createOscillator(); o1.type = soft ? "sine" : "triangle"; o1.frequency.value = f;
+    o1.connect(g); o1.start(t); o1.stop(t + Math.max(dur, 0.9) + 0.05);
+    var g2 = ctx.createGain(); g2.gain.setValueAtTime(soft ? 0.25 : 0.35, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, 0.9) * 0.7);
+    g2.connect(g);
+    var o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = f * 2.002;
+    o2.connect(g2); o2.start(t); o2.stop(t + Math.max(dur, 0.9) + 0.05);
+  }
+  function scheduler() {
+    while (nextTime < ctx.currentTime + 0.3) {
+      var ev = ALS[step];
+      var dur = ev[2] * BEAT;
+      if (ev[0]) chime(N[ev[0]] + 12, nextTime, dur, 0.55, false);
+      if (ev[1]) chime(BASS[ev[1]] - 12, nextTime, dur * 1.5, 0.35, true);
+      nextTime += dur;
+      step = (step + 1) % ALS.length;
+    }
+  }
+  function unlock() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!ctx) {
+      ctx = new C();
+      master = ctx.createGain(); master.gain.value = 0.18;
+      var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200;
+      master.connect(lp); lp.connect(ctx.destination);
+    }
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    try { var b = ctx.createBuffer(1, 1, 22050); var src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(0); } catch (e) {}
+    if (ctx.state !== "running" && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+  }
+  function setLabel() {
+    btn.textContent = playing ? "🎵 Playing: Auld Lang Syne (Tap to Mute)" : "🎵 New Year Music: OFF";
+    btn.classList.toggle("on", playing);
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+  }
+  function start() {
+    unlock(); if (playing) return;
+    playing = true; step = 0; nextTime = ctx.currentTime + 0.08;
+    master.gain.setValueAtTime(0.18, ctx.currentTime);
+    scheduler(); timer = setInterval(scheduler, 100); setLabel();
+  }
+  function stop() {
+    playing = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    if (master) { var t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.0001, t + 0.25); }
+    setLabel();
+  }
+  btn.addEventListener("click", function () { if (playing) stop(); else start(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} }
+    else if (!document.hidden && playing && ctx && ctx.state !== "running") { try { ctx.resume(); } catch (e) {} }
+  });
+  setLabel();
+})();
+</script>
+<script>
+(function(){
+  var t0 = null;
+  function toast(msg){
+    var t = document.getElementById("nyToast");
+    if (!t) { t = document.createElement("div"); t.id = "nyToast"; t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show"); clearTimeout(t0);
+    t0 = setTimeout(function(){ t.classList.remove("show"); }, 3000);
+  }
+  document.getElementById("fsBtn").onclick = function(){
+    var d = document, el = d.documentElement;
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) { var ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) { var q = ex.call(d); if (q && q.catch) q.catch(function(){}); } return; }
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (fn) { var p = fn.call(el); if (p && p.catch) p.catch(function(){ toast("Sa iPhone: tap Share → Add to Home Screen para full screen!"); }); return; }
+    } catch(e){}
+    toast("Sa iPhone: tap Share → Add to Home Screen para full screen!");
+  };
+  document.addEventListener("keydown", function(e){ if (e.key === "f" || e.key === "F") document.getElementById("fsBtn").click(); });
+})();
+</script>
+</body>
+</html>

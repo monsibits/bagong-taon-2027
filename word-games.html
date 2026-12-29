@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<title>Charades, Pinoy Henyo &amp; Twists · Bagong Taon 2027</title>
+<style>
+  :root{--bg:#0a1030;--bg2:#16205a;--bg3:#05081c;--gold:#e5b832;--gold2:#d4a017;--white:#fff;--red:#c62828;--red2:#ff3b30;--cream:#fbf3dc;--green:#2e9e5b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%;background-color:#0a1030}
+  html{min-height:-webkit-fill-available}
+  body{font-family:"Trebuchet MS","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(ellipse at center,var(--bg2) 0%,var(--bg) 55%,var(--bg3) 100%);
+    background-color:#0a1030;color:var(--white);min-height:100vh;min-height:-webkit-fill-available;min-height:100dvh;
+    display:flex;flex-direction:column;overflow-x:hidden;
+    padding-top:max(12px, env(safe-area-inset-top));padding-bottom:max(12px, env(safe-area-inset-bottom));
+    padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  button{font-family:inherit;cursor:pointer;border:none;user-select:none;-webkit-user-select:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 12px;background:rgba(0,0,0,.25);border-bottom:3px solid var(--gold2);flex-wrap:wrap}
+  .brand{font-size:clamp(16px,2.4vw,28px);font-weight:900;color:var(--gold);text-shadow:0 2px 0 #000;white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:nowrap}
+  .tool{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+  .menubtn{background:rgba(229,184,50,.18);border-color:var(--gold);color:var(--gold)}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px 2px}
+  .mode{background:var(--bg3);color:#fff;border:2px solid var(--gold2);border-radius:12px;padding:9px 6px;font-weight:800;font-size:clamp(13px,3.6vw,19px)}
+  .mode.active{background:var(--gold);color:#1a1404;box-shadow:0 0 14px rgba(229,184,50,.6)}
+  @media (min-width:820px){.modes{grid-template-columns:repeat(4,1fr);max-width:1100px;width:100%;margin:0 auto}}
+  main{flex:1;display:flex;flex-direction:column;padding:8px 10px 10px;gap:8px;max-width:1100px;width:100%;margin:0 auto}
+  .cats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  @media (min-width:820px){.cats{flex-wrap:wrap;justify-content:center}}
+  .cat{flex:0 0 auto;background:rgba(255,255,255,.07);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+  .cat.active{background:#fff;color:var(--bg);border-color:#fff}
+  .card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+    background:linear-gradient(#1a2460,#0e1540);border:3px solid var(--gold);border-radius:20px;padding:14px 12px;min-height:190px;
+    box-shadow:0 6px 0 #04061a,0 0 24px rgba(0,0,0,.4);position:relative;overflow:hidden}
+  .label{font-size:clamp(12px,2vw,18px);font-weight:800;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+  .word{font-weight:900;line-height:1.05;text-shadow:0 3px 4px #000;word-break:break-word;max-width:100%}
+  .word.ch{font-size:clamp(36px,8vw,96px)}
+  .word.hy{font-size:clamp(46px,13vw,150px)}
+  .word.tw{font-size:clamp(28px,6.5vw,72px)}
+  .word.hidden{color:#a3a8cc;font-size:clamp(28px,7vw,70px)!important;letter-spacing:4px}
+  .sub{font-size:clamp(14px,2.4vw,22px);color:#d9dcf0;font-weight:700}
+  .modif{font-size:clamp(20px,4.5vw,44px);font-weight:900;color:var(--gold);line-height:1.1;margin-top:6px}
+  .stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .pill{background:#070b24;border:2px solid var(--gold2);border-radius:12px;padding:4px 12px;font-weight:800;font-size:clamp(14px,2.6vw,20px)}
+  .pill b{color:var(--gold)}
+  .timerow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+  .time{font-size:clamp(44px,9vw,90px);font-weight:900;line-height:1;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 #000}
+  .time.warn{color:#ffcc4d}
+  .time.over{color:var(--red2);animation:pulse .6s infinite alternate}
+  @keyframes pulse{from{opacity:1}to{opacity:.45}}
+  .seg{display:flex;gap:4px}
+  .seg button{background:var(--bg3);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 9px;font-weight:800;font-size:14px}
+  .seg button.active{background:#fff;color:var(--bg);border-color:#fff}
+  .btnrow{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+  .btnrow.three{grid-template-columns:1fr 1fr 1fr}
+  .btn{border-radius:14px;padding:14px 8px;font-weight:900;font-size:clamp(16px,4.2vw,24px);color:#fff;background:#070b24;border:2px solid rgba(255,255,255,.45);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .btn.gold{background:var(--gold);color:#1a1404;border-color:var(--gold2)}
+  .btn.green{background:var(--green);border-color:#1d6b3c}
+  .btn.red{background:var(--red);border-color:#8e1c1c}
+  .btn.big{padding:18px 8px;font-size:clamp(20px,5vw,30px);grid-column:1 / -1}
+  .hint{text-align:center;font-size:13px;opacity:.75}
+  .pasko-toast{position:fixed;left:50%;bottom:max(24px, calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%, 20px);
+    background:rgba(6,8,28,.96);color:#fbf3dc;border:2px solid #e5b832;border-radius:14px;padding:12px 18px;
+    font-weight:800;font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+    max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .pasko-toast.show{opacity:1;transform:translate(-50%, 0)}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🎭 New Year Charades &amp; Henyo</div>
+    <div class="tools">
+      <button class="tool menubtn" id="menuBtn" title="Back to main menu">🏠 Menu</button>
+      <button class="tool" id="muteBtn">🔊 Sound On</button>
+      <button class="tool" id="testSndBtn" title="Test sound">🔔 Test</button>
+      <button class="tool" id="fsBtn">⛶ Fullscreen</button>
+    </div>
+  </div>
+  <div class="modes" id="modes">
+    <button class="mode" data-mode="ch">🎭 Charades</button>
+    <button class="mode" data-mode="hy">🤔 Pinoy Henyo</button>
+    <button class="mode" data-mode="tw">⛵ Boat is Sinking</button>
+    <button class="mode" data-mode="sg">🎵 Sound Singing</button>
+  </div>
+  <main id="app"></main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var muted = false;
+  try { muted = localStorage.getItem("wgMuted") === "1"; } catch(e){}
+
+  /* ===== AUDIO (same iOS unlock as Family Feud) ===== */
+  var AC = null, __ctx = null, __audioUnlocked = false;
+  function __setPlaybackSession(){ try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch(e){} }
+  function __unlockWithBuffer(c){
+    try { var b = c.createBuffer(1, 1, 22050); var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination);
+      if (s.start) s.start(0); else if (s.noteOn) s.noteOn(0); __audioUnlocked = true; } catch(e){}
+  }
+  function __getCtx(fromGesture){
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    __setPlaybackSession();
+    if (!AC) { try { AC = new C(); } catch(e) { AC = null; } }
+    __ctx = AC; if (!AC) return null;
+    if (AC.state !== "running" && AC.state !== "closed") { try { var p = AC.resume(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+    if (fromGesture && !__audioUnlocked) __unlockWithBuffer(AC);
+    return AC;
+  }
+  function ac(){ return __getCtx(false); }
+  (function(){
+    var evs = ["touchstart", "touchend", "pointerdown", "click", "keydown"];
+    var h = function(){ try { __getCtx(true); } catch(e){} };
+    evs.forEach(function(ev){ document.addEventListener(ev, h, { passive: true, capture: true }); });
+    document.addEventListener("visibilitychange", function(){ if (!document.hidden && __ctx) { try { if (__ctx.state !== "running") __ctx.resume(); } catch(e){} } });
+  })();
+  var __toastTimer = null;
+  function paskoToast(msg, ms){
+    var t = $("paskoToast");
+    if (!t) { t = document.createElement("div"); t.id = "paskoToast"; t.className = "pasko-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(__toastTimer); __toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 3000);
+  }
+  function tone(freq, start, dur, type, vol, endFreq){
+    var c = ac(); if (!c || muted) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine";
+    var t = c.currentTime + start;
+    o.frequency.setValueAtTime(freq, t);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.3, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  var snd = {
+    ding: function(){ tone(1318,0,0.5,"sine",0.35); tone(2637,0,0.35,"sine",0.15); tone(1760,0.08,0.6,"triangle",0.18); },
+    whoosh: function(){ tone(900,0,0.18,"triangle",0.22,300); },
+    tick: function(){ tone(1000,0,0.07,"square",0.2); },
+    fanfare: function(){
+      var notes = [523,659,784,1046,784,1046,1318];
+      notes.forEach(function(n,i){ tone(n, i*0.12, 0.35, "square", 0.14); tone(n/2, i*0.12, 0.35, "triangle", 0.12); });
+      [523,659,784,1046].forEach(function(n){ tone(n, 0.9, 1.1, "square", 0.12); });
+    },
+    buzzer: function(){
+      var c = ac(); if (!c || muted) return;
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "square"; o.frequency.value = 180;
+      var t = c.currentTime;
+      g.gain.setValueAtTime(0.3, t); g.gain.setValueAtTime(0.3, t + 1.3);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.55);
+    }
+  };
+
+  /* ===== WORD DATA ===== */
+  var CHARADES = {
+    "Bagong Taon / New Year": ["Media Noche","Tumatalon pag-12 Midnight","Nagpapaputok","Kumakain ng Bilog na Prutas","Nagsusuot ng Polka Dots","Naglalagay ng Barya sa Bulsa","Nagbubukas ng Pinto at Bintana","Pumapalo ng Kaldero","Nagbu-busina","Countdown sa TV","Nag-ya-yaya ng Happy New Year","Sumusulat ng Resolution","Naglalagay ng 12 Prutas sa Mesa","Nagluluto ng Pancit","Naghihiwa ng Hamon","Nagbubukas ng Queso de Bola","Nag-i-sparkler","Nagkukumpulan sa Labas para sa Fireworks","Nagyayakapan pag-Midnight","Nagbe-videoke","Nagse-selfie sa Fireworks","Natutulog pagkatapos ng Media Noche","Nagbibilang ng Aguinaldo","Nagpaplano ng 2027","Naglilinis ng Bahay bago Mag-Bagong Taon"],
+    "Pinoy Movies / Teleserye": ["One More Chance","Four Sisters and a Wedding","Hello, Love, Goodbye","Ang Probinsyano","Darna","Shake, Rattle & Roll","Praybeyt Benjamin","Mara Clara","Encantadia","Kita Kita","My Big Bossing","Enteng Kabisote","Tanging Ina","Heneral Luna","Ang Panday","That Thing Called Tadhana","Starting Over Again","Hello, Love, Again","Goyo","Maid in Malacañang","Ang Tanging Ina","Voltes V","My Husband's Lover","Rewind"],
+    "Everyday Actions": ["Sumasakay sa Jeep","Nagluluto ng Sinigang","Nagpapa-picture sa Baguio","Naghuhugas ng Pinggan","Nagse-selfie","Nagba-basketball","Nagka-karaoke","Nagda-drive sa Traffic","Nag-o-online Shopping","Nagwawalis ng Sahig","Nagsasampay ng Damit","Nag-aabang ng Grab","Naglalaba","Nag-aalaga ng Baby","Nagta-toothbrush","Natutulog at Naghihilik","Nagpapayong sa Ulan","Naghahabol ng Jeep","Nagcha-charge ng Cellphone","Nagme-makeup","Nagpapagupit sa Barber","Sumasakay sa Motor","Nag-e-exercise sa Umaga","Nagluluto ng Itlog"],
+    "Pagkain / Ulam": ["Lechon","Halo-Halo","Balut","Sinigang","Adobo","Sisig","Turon","Taho","Crispy Pata","Pancit Canton","Kare-Kare","Bicol Express","Dinuguan","Lumpia","Bulalo","Tapsilog","Puto Bumbong","Bibingka","Spaghetti","Chicharon","Isaw","Kinilaw","Pinakbet","Menudo"],
+    "Hayop": ["Kalabaw","Butiki","Aso","Pusa","Palaka","Ipis","Unggoy","Elepante","Penguin","Manok","Baboy","Kabayo","Ahas","Lamok","Paruparo","Pagong","Isda","Kambing","Tigre","Leon","Buwaya","Langgam","Pato","Agila"],
+    "Kanta / Artists": ["Jose Mari Chan","Sarah Geronimo","Eraserheads","BINI","SB19","Regine Velasquez","Parokya ni Edgar","Ben&Ben","Moira Dela Torre","Gary V","Lea Salonga","Angeline Quinto","Bamboo","Rivermaya","December Avenue","KZ Tandingan","Cup of Joe","SexBomb","Rico Blanco","Aegis","Ely Buendia","IV of Spades","Dionela","TJ Monterde"]
+  };
+  var HENYO = {
+    "Tao": ["Jose Rizal","Manny Pacquiao","Jose Mari Chan","Vice Ganda","Anne Curtis","Santa Claus","Doktor","Pulis","Guro","Chef","Bombero","Manggagawa","Tsuper ng Jeep","Nurse","Pulitiko","President","Nanay","Lolo","Baby","Ninong","Piloto","Sundalo","Dentista","Barbero","Tindera"],
+    "Bagay": ["Tsinelas","Electric Fan","Payong","Cellphone","Walis Tambo","Tabo","Kutsara","Unan","Susi","Charger","Salamin","Relo","Sapatos","Sombrero","Libro","Lapis","Telebisyon","Ref","Kama","Sipilyo","Sabon","Tuwalya","Baso","Plato","Kaldero"],
+    "Hayop": ["Kalabaw","Aso","Pusa","Manok","Baboy","Isda","Butiki","Lamok","Paruparo","Pagong","Kabayo","Baka","Kambing","Pato","Daga","Ahas","Buwaya","Unggoy","Elepante","Leon","Tigre","Langgam","Gagamba","Hipon","Alimango"],
+    "Lugar": ["Baguio","Boracay","Mall","Palengke","Simbahan","Kusina","Beach","Jeepney","Eskwelahan","Ospital","CR","Sala","Burol","Dagat","Bundok","Park","Sinehan","Restawran","Airport","Manila","Cebu","Palawan","Sagada","Gasolinahan","Botika"],
+    "Pagkain": ["Adobo","Lechon","Spaghetti","Mangga","Saging","Pandesal","Kape","Ice Cream","Tsokolate","Kesong Puti","Sinigang","Halo-Halo","Balut","Sisig","Turon","Taho","Tinapay","Kanin","Itlog","Hotdog","Pizza","Burger","Pancit","Gatas","Suka"],
+    "Bagong Taon Special": ["Paputok","Media Noche","Pancit","Bilog na Prutas","Polka Dots","Barya","Resolution","Countdown","Fireworks","Sparkler","Hamon","Queso de Bola","Kaldero","Busina","2027","Orasan","Midnight","Suwerte","Grapes","Mansanas","Dalandan","Pakwan","Confetti","Party Hat","Torotot"]
+  };
+  var TWISTS = [
+    "Group yourselves by BIRTH MONTH!",
+    "Group yourselves by KULAY NG SUOT!",
+    "Group yourselves by UNANG LETRA NG PANGALAN!",
+    "Group yourselves by PINAKAMALAPIT NA EDAD (3 per group)!",
+    "Group yourselves by HABA NG BUHOK (maikli / katamtaman / mahaba)!",
+    "Group yourselves by SHOE SIZE (maliit / medium / malaki)!",
+    "Group yourselves by CELLPHONE BRAND!",
+    "Group yourselves by LEFT-HANDED vs RIGHT-HANDED!",
+    "Group yourselves in 4s — bawal magkatabi ang mag-asawa/magkapatid!",
+    "Group yourselves by PABORITONG PAGKAIN (kanin / tinapay / noodles)!",
+    "Group yourselves by KULAY NG SAPATOS!",
+    "Group yourselves by MAY SALAMIN vs WALANG SALAMIN!",
+    "Group yourselves by HABA NG PANGALAN (3–4 letters / 5–6 / 7+)!",
+    "Group yourselves by PABORITONG INUMIN (kape / tsaa / juice / tubig)!",
+    "Group yourselves by TAAS (matangkad / katamtaman / maliit)!",
+    "Group yourselves by SIGN SA ZODIAC (Fire / Earth / Air / Water)!",
+    "Group yourselves by KULAY NG MATA!",
+    "Group yourselves by TEAM (maaga matulog / puyat gang)!",
+    "Group yourselves by BILANG NG Kapatid (0–1 / 2–3 / 4+)!",
+    "Group yourselves by PABORITONG HAYOP (aso / pusa / iba pa)!",
+    "Group yourselves by HULING LETRA NG PANGALAN (vowel / consonant)!",
+    "Group yourselves by PABORITONG SEASON (tag-ulan / tag-init / malamig)!",
+    "Group yourselves by KUNG SINO ANG PINAKAMALAPIT NA KAPAMILYA sa'yo ngayon!",
+    "Group yourselves by KULAY NG MEDYAS o barefoot!",
+    "Group yourselves by PABORITONG MEDIA NOCHE NA PAGKAIN!",
+    "Group yourselves by KUNG ILANG ORAS SILA NATULOG KAGABI (under 6 / 6–8 / 8+)!",
+    "Group yourselves by RIGHT THUMB ON TOP vs LEFT THUMB ON TOP kapag nag-clasp ng kamay!",
+    "Group yourselves by KUNG SINO ANG NAKASUOT NG HOODIE / JACKET!"
+  ];
+  var SONGS = [
+    "Auld Lang Syne","Happy New Year (ABBA)","Celebration (Kool & the Gang)","September (Earth, Wind & Fire)","Dancing Queen",
+    "Hawak Kamay","Boom Tarat Tarat","Tayo'y Magsayawan","Salamat","Dahil Sa'yo","Anak","Pare Ko","Ligaya",
+    "With a Smile","Ikaw","Harana","Sana","Kahit Maputi Na Ang Buhok Ko","Bakit Nga Ba Mahal Kita","Magbalik",
+    "Huwag Kang Matakot","Tatsulok","Leaves","Tadhana","Pasko Na Naman (Jose Mari Chan)","Christmas in Our Hearts",
+    "Ang Pasko ay Sumapit","Jingle Bells","Feliz Navidad","Last Christmas","YMCA","I Will Survive","Mambo No. 5","Macarena","Gangnam Style"
+  ];
+  var MODIFIERS = [
+    "Kanta gamit lang ang 'MEOW' 🐱","Kanta gamit lang ang 'ARF / AW-AW' 🐶","Kanta gamit lang ang 'LA-LA-LA' 🎶",
+    "Kanta gamit lang ang 'BEEP-BEEP' 🚗","Humming lang (sara bibig)! 🤐","Kanta gamit lang ang 'HAPPY NEW YEAR' 🎆",
+    "Kanta gamit lang ang 'OINK' 🐷","Kanta gamit lang ang 'MOO' 🐮","Whisper lang (bulong)! 🤫",
+    "Kanta gamit ang boses ng bata 👶","Opera style! 🎭","Rap version! 🎤","Kanta habang nakapikit 🙈",
+    "Kanta gamit lang ang 'DING-DONG' 🔔","Slow motion na kanta 🐢","Super bilis na kanta ⚡"
+  ];
+
+  /* ===== SHUFFLED DECKS (no repeat until exhausted) ===== */
+  var decks = {};
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pool(data, cat){
+    if (Array.isArray(data)) return data.slice();
+    if (cat === "All") { var all = []; Object.keys(data).forEach(function(k){ all = all.concat(data[k]); }); return all; }
+    return (data[cat] || []).slice();
+  }
+  function draw(key, data, cat, avoid){
+    var d = decks[key];
+    if (!d || !d.length) {
+      d = shuffle(pool(data, cat));
+      if (avoid && d.length > 1 && d[d.length - 1] === avoid) { var t = d[0]; d[0] = d[d.length - 1]; d[d.length - 1] = t; }
+    }
+    var w = d.pop(); decks[key] = d; return w;
+  }
+
+  /* ===== STATE ===== */
+  var mode = "ch";
+  try { var m0 = localStorage.getItem("wgModeNY"); if (m0 && /^(ch|hy|tw|sg)$/.test(m0)) mode = m0; } catch(e){}
+  var G = {
+    ch: { cat: "Bagong Taon / New Year", word: "", hidden: true, score: 0, skipped: 0, dur: 60, left: 60, running: false, started: false },
+    hy: { cat: "Tao", word: "", hidden: false, dur: 120, left: 120, running: false, started: false, done: null },
+    tw: { word: "", n: 0 },
+    sg: { song: "", mod: "" }
+  };
+  var tick = null;
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function fmt(s){ s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+
+  function stopTick(){ if (tick) { clearInterval(tick); tick = null; } }
+  function startTick(st, onEnd){
+    stopTick();
+    st.running = true; st.started = true;
+    var endAt = Date.now() + st.left * 1000, lastShown = Math.ceil(st.left);
+    tick = setInterval(function(){
+      st.left = Math.max(0, (endAt - Date.now()) / 1000);
+      var shown = Math.ceil(st.left);
+      if (shown !== lastShown) {
+        lastShown = shown;
+        if (shown <= 5 && shown > 0) snd.tick();
+      }
+      updateTime(st);
+      if (st.left <= 0) { stopTick(); st.running = false; snd.buzzer(); onEnd(); }
+    }, 100);
+  }
+
+  function updateTime(st){
+    var el = $("time"); if (!el) return;
+    el.textContent = fmt(st.left);
+    el.classList.toggle("warn", st.left <= 10 && st.left > 0);
+    el.classList.toggle("over", st.started && st.left <= 0);
+  }
+
+  function catBar(data, cur, prefix){
+    var keys = ["All"].concat(Object.keys(data));
+    return '<div class="cats">' + keys.map(function(k){
+      return '<button class="cat' + (k === cur ? " active" : "") + '" data-' + prefix + '="' + esc(k) + '">' + esc(k) + '</button>';
+    }).join("") + '</div>';
+  }
+  function timerControls(st, prefix){
+    return '<div class="timerow"><div class="time" id="time">' + fmt(st.left) + '</div>' +
+      '<div class="seg">' + [60,90,120].map(function(s){ return '<button data-' + prefix + 'dur="' + s + '" class="' + (st.dur === s ? "active" : "") + '">' + s + 's</button>'; }).join("") + '</div></div>';
+  }
+
+  /* ===== RENDER ===== */
+  var app = $("app");
+  function render(){
+    document.querySelectorAll(".mode").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-mode") === mode); });
+    $("muteBtn").textContent = muted ? "🔇 Muted" : "🔊 Sound On";
+    if (mode === "ch") renderCh();
+    else if (mode === "hy") renderHy();
+    else if (mode === "tw") renderTw();
+    else renderSg();
+    updateTime(mode === "ch" ? G.ch : G.hy);
+  }
+
+  function renderCh(){
+    var s = G.ch;
+    if (!s.word) s.word = draw("ch|" + s.cat, CHARADES, s.cat);
+    var over = s.started && s.left <= 0;
+    app.innerHTML = catBar(CHARADES, s.cat, "chcat") +
+      '<div class="card"><div class="label">🎭 Charades · ' + esc(s.cat) + '</div>' +
+      '<div class="word ch' + (s.hidden ? " hidden" : "") + '">' + (s.hidden ? "🙈 HIDDEN" : esc(s.word)) + '</div>' +
+      (over ? '<div class="sub">⏰ TIME\'S UP!</div>' : '<div class="sub">' + (s.hidden ? "I-tap ang Show para silipin ng actor" : "I-act mo 'to — bawal magsalita!") + '</div>') +
+      '</div>' +
+      '<div class="stats"><div class="pill">✅ Got It: <b>' + s.score + '</b></div><div class="pill">⏭ Skipped: <b>' + s.skipped + '</b></div></div>' +
+      timerControls(s, "ch") +
+      '<div class="btnrow three">' +
+        '<button class="btn gold" id="chStart">' + (s.running ? "⏸ Pause" : (s.started && !over ? "▶ Resume" : "▶ Start")) + '</button>' +
+        '<button class="btn" id="chReset">↺ Reset</button>' +
+        '<button class="btn" id="chHide">' + (s.hidden ? "👁 Show Word" : "🙈 Hide Word") + '</button>' +
+      '</div>' +
+      '<div class="btnrow">' +
+        '<button class="btn green" id="chGot">✅ Got It +1</button>' +
+        '<button class="btn red" id="chSkip">⏭ Skip</button>' +
+      '</div>';
+    app.querySelectorAll("[data-chcat]").forEach(function(b){ b.onclick = function(){
+      s.cat = b.getAttribute("data-chcat"); s.word = draw("ch|" + s.cat, CHARADES, s.cat); s.hidden = true; snd.whoosh(); render(); }; });
+    app.querySelectorAll("[data-chdur]").forEach(function(b){ b.onclick = function(){
+      stopTick(); s.dur = parseInt(b.getAttribute("data-chdur"), 10); s.left = s.dur; s.running = false; s.started = false; render(); }; });
+    $("chStart").onclick = function(){
+      if (s.running) { stopTick(); s.running = false; render(); return; }
+      if (s.left <= 0) { s.left = s.dur; }
+      snd.whoosh(); startTick(s, function(){ render(); }); render();
+    };
+    $("chReset").onclick = function(){ stopTick(); s.left = s.dur; s.running = false; s.started = false; s.score = 0; s.skipped = 0; s.hidden = true; render(); };
+    $("chHide").onclick = function(){ s.hidden = !s.hidden; render(); };
+    function nextCh(){ s.word = draw("ch|" + s.cat, CHARADES, s.cat, s.word); }
+    $("chGot").onclick = function(){
+      if (!s.running) { paskoToast(s.started && s.left <= 0 ? "⏰ Time's up! Pindutin ang Start para sa bagong round." : "▶ Pindutin muna ang Start."); return; }
+      s.score++; snd.ding(); nextCh(); s.hidden = true; render();
+    };
+    $("chSkip").onclick = function(){
+      if (!s.running) { paskoToast(s.started && s.left <= 0 ? "⏰ Time's up! Pindutin ang Start para sa bagong round." : "▶ Pindutin muna ang Start."); return; }
+      s.skipped++; snd.whoosh(); nextCh(); s.hidden = true; render();
+    };
+  }
+
+  function renderHy(){
+    var s = G.hy;
+    if (!s.word) s.word = draw("hy|" + s.cat, HENYO, s.cat);
+    var over = s.started && s.left <= 0 && s.done === null;
+    app.innerHTML = catBar(HENYO, s.cat, "hycat") +
+      '<div class="card"><div class="label">🤔 Pinoy Henyo · ' + esc(s.cat) + '</div>' +
+      '<div class="word hy' + (s.hidden ? " hidden" : "") + '">' + (s.hidden ? "🙈 ???" : esc(s.word)) + '</div>' +
+      (s.done !== null ? '<div class="modif">🎉 NAHULAAN! Oras: ' + fmt(s.done) + '</div>' :
+        (over ? '<div class="sub">⏰ TIME\'S UP! Sagot: ' + (s.hidden ? "(Show para makita)" : esc(s.word)) + '</div>' :
+        '<div class="sub">' + (s.hidden ? "Itapat sa noo, tapos i-tap ang Show" : "Itapat ang phone sa noo · Yes/No lang ang sagot") + '</div>')) +
+      '</div>' +
+      timerControls(s, "hy") +
+      '<div class="btnrow three">' +
+        '<button class="btn gold" id="hyStart">' + (s.running ? "⏸ Pause" : (s.started && !over && s.done === null ? "▶ Resume" : "▶ Start")) + '</button>' +
+        '<button class="btn" id="hyHide">' + (s.hidden ? "👁 Show Word" : "🙈 Hide Word") + '</button>' +
+        '<button class="btn" id="hyReset">↺ Reset</button>' +
+      '</div>' +
+      '<div class="btnrow">' +
+        '<button class="btn green" id="hyGot">✅ Got It!</button>' +
+        '<button class="btn red" id="hyNext">➡ Next Word</button>' +
+      '</div>';
+    app.querySelectorAll("[data-hycat]").forEach(function(b){ b.onclick = function(){
+      stopTick(); s.cat = b.getAttribute("data-hycat"); s.word = draw("hy|" + s.cat, HENYO, s.cat); s.left = s.dur; s.running = false; s.started = false; s.done = null; s.hidden = false; snd.whoosh(); render(); }; });
+    app.querySelectorAll("[data-hydur]").forEach(function(b){ b.onclick = function(){
+      stopTick(); s.dur = parseInt(b.getAttribute("data-hydur"), 10); s.left = s.dur; s.running = false; s.started = false; s.done = null; render(); }; });
+    $("hyStart").onclick = function(){
+      if (s.running) { stopTick(); s.running = false; render(); return; }
+      if (s.done !== null || s.left <= 0) { s.left = s.dur; s.done = null; s.word = draw("hy|" + s.cat, HENYO, s.cat, s.word); }
+      snd.whoosh(); startTick(s, function(){ render(); }); render();
+    };
+    $("hyHide").onclick = function(){ s.hidden = !s.hidden; render(); };
+    $("hyReset").onclick = function(){ stopTick(); s.left = s.dur; s.running = false; s.started = false; s.done = null; render(); };
+    $("hyGot").onclick = function(){
+      if (!s.started) { paskoToast("▶ Pindutin muna ang Start."); return; }
+      if (s.done !== null) return;
+      var used = s.dur - s.left;
+      stopTick(); s.running = false; s.done = used; s.hidden = false;
+      if (s.left > 0) snd.fanfare();
+      render();
+    };
+    $("hyNext").onclick = function(){
+      stopTick(); s.word = draw("hy|" + s.cat, HENYO, s.cat, s.word); s.left = s.dur; s.running = false; s.started = false; s.done = null; s.hidden = true;
+      snd.whoosh(); render();
+    };
+  }
+
+  function renderTw(){
+    var s = G.tw;
+    if (!s.word) { s.word = draw("tw", TWISTS); s.n = 1; }
+    app.innerHTML =
+      '<div class="card"><div class="label">⛵ The Boat is Sinking! · Twist #' + s.n + '</div>' +
+      '<div class="word tw">' + esc(s.word) + '</div></div>' +
+      '<div class="btnrow"><button class="btn gold big" id="twNext">🎲 Next Twist</button></div>' +
+      '<div class="hint">Walang uulit hanggang maubos ang lahat ng twists (' + TWISTS.length + ').</div>';
+    $("twNext").onclick = function(){ s.word = draw("tw", TWISTS, null, s.word); s.n++; snd.whoosh(); render(); };
+  }
+
+  function renderSg(){
+    var s = G.sg;
+    app.innerHTML =
+      '<div class="card"><div class="label">🎵 Sound Singing</div>' +
+      (s.song ? '<div class="word tw">' + esc(s.song) + '</div><div class="modif">' + esc(s.mod) + '</div>' :
+        '<div class="word tw">I-tap ang 🎲</div><div class="sub">Lalabas ang kanta + funny na sound!</div>') +
+      '</div>' +
+      '<div class="btnrow"><button class="btn gold big" id="sgNext">🎲 ' + (s.song ? "Next Song + Sound" : "Generate Song + Sound") + '</button></div>' +
+      '<div class="hint">' + SONGS.length + ' kanta · ' + MODIFIERS.length + ' silly sounds · walang uulit hanggang maubos.</div>';
+    $("sgNext").onclick = function(){ s.song = draw("sg", SONGS, null, s.song); s.mod = draw("sgm", MODIFIERS, null, s.mod); snd.ding(); render(); };
+  }
+
+  /* ===== TOP BAR ===== */
+  document.querySelectorAll(".mode").forEach(function(b){ b.onclick = function(){
+    var nm = b.getAttribute("data-mode");
+    if (nm !== mode) { stopTick(); [G.ch, G.hy].forEach(function(st){ st.running = false; }); mode = nm; try { localStorage.setItem("wgModeNY", mode); } catch(e){} }
+    render();
+  }; });
+  $("menuBtn").onclick = function(){
+    var mid = G.ch.running || G.hy.running || G.ch.score > 0;
+    if (mid && !confirm("Babalik sa main menu?")) return;
+    stopTick(); location.href = "./index.html";
+  };
+  $("muteBtn").onclick = function(){ muted = !muted; try { localStorage.setItem("wgMuted", muted ? "1" : "0"); } catch(e){} __getCtx(true); render(); if (!muted) snd.ding(); };
+  $("fsBtn").onclick = function(){
+    var d = document, el = d.documentElement;
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) { var ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) { var q = ex.call(d); if (q && q.catch) q.catch(function(){}); } return; }
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (fn) { var p = fn.call(el); if (p && p.catch) p.catch(function(){ paskoToast("Sa iPhone: tap Share → Add to Home Screen para full screen!"); }); return; }
+    } catch(e){}
+    paskoToast("Sa iPhone: tap Share → Add to Home Screen para full screen!");
+  };
+  $("testSndBtn").onclick = function(){
+    var c = __getCtx(true);
+    if (!c) { paskoToast("Hindi supported ang sound sa browser na ito."); return; }
+    var was = muted; muted = false; snd.ding(); muted = was;
+    setTimeout(function(){
+      if (c.state === "running") paskoToast(was ? "🔔 Ding! (Naka-mute ang laro — i-tap ang Sound On)" : "🔔 Ding! Gumagana ang sound.");
+      else paskoToast("I-tap ulit ang screen para ma-activate ang sound.");
+    }, 250);
+  };
+
+  render();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

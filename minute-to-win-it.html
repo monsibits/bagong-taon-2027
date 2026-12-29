@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<meta name="robots" content="noindex, nofollow">
+<title>Minute-to-Win-It · Bagong Taon 2027</title>
+<style>
+  :root{--bg:#0a1030;--bg2:#16205a;--bg3:#05081c;--gold:#f2c744;--cream:#fbf3dc}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%;background:var(--bg)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--cream);
+    background:radial-gradient(ellipse at center,var(--bg2) 0%,var(--bg) 55%,var(--bg3) 100%);
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    padding-top:env(safe-area-inset-top);padding-bottom:max(10px, env(safe-area-inset-bottom))}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:rgba(0,0,0,.25);border-bottom:3px solid var(--gold);flex-wrap:wrap}
+  .brand{font-size:clamp(18px,2.4vw,30px);font-weight:900;color:var(--gold);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .tool{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:10px;padding:6px 10px;font-weight:700;font-size:clamp(12px,1.2vw,16px)}
+  .menubtn{background:rgba(242,199,68,.18);border-color:var(--gold);color:var(--gold)}
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:16px;padding:14px;min-height:0}
+  @media (max-width: 860px){ main{grid-template-columns:1fr} }
+  .left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0}
+  .cinfo{font-size:clamp(14px,1.6vw,22px);font-weight:800;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+  .ctitle{font-size:clamp(28px,4.6vw,68px);font-weight:900;text-align:center;line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+  .ring{position:relative;width:min(52vh, 44vw, 520px);aspect-ratio:1;margin:4px 0}
+  @media (max-width: 860px){ .ring{width:min(60vw, 42vh, 420px)} }
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:16}
+  .ring .bg{stroke:rgba(255,255,255,.12)}
+  .ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+  .ring.low .fg{stroke:#ff5a5a}
+  .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-variant-numeric:tabular-nums;
+    font-size:clamp(70px,13vw,200px);line-height:1;color:#fff;text-shadow:0 0 30px rgba(242,199,68,.35)}
+  .time small{font-size:.22em;letter-spacing:3px;color:#c9cdf0;margin-top:.3em}
+  .ring.low .time{color:#ff8a80}
+  .status{font-size:clamp(20px,3vw,44px);font-weight:900;min-height:1.2em;color:var(--gold)}
+  .status.win{color:#8dffb0}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btn{border-radius:14px;padding:12px 22px;font-weight:900;font-size:clamp(16px,1.8vw,26px);color:#fff;background:#1d2a6b;border:2px solid rgba(255,255,255,.3);box-shadow:0 4px 0 rgba(0,0,0,.4)}
+  .btn:active{transform:translateY(2px)}
+  .btn.go{background:#1f9d55;border-color:#8dffb0}
+  .btn.stop{background:#c62828;border-color:#ff8a80}
+  .btn.win{background:var(--gold);color:#1a1404;border-color:#fff1b8}
+  .side{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.05);border:2px solid rgba(242,199,68,.5);border-radius:18px;padding:14px;min-width:0}
+  .side h2{margin:0;color:var(--gold);font-size:clamp(18px,2vw,28px)}
+  .need{font-size:clamp(16px,1.7vw,24px);line-height:1.35}
+  .need b{color:var(--gold)}
+  .rules{font-size:clamp(17px,1.9vw,28px);line-height:1.35}
+  ol.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;overflow:auto}
+  ol.list li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.2);cursor:pointer;font-size:clamp(14px,1.4vw,20px);font-weight:700}
+  ol.list li.cur{background:var(--gold);color:#1a1404}
+  ol.list li.done{opacity:.55;text-decoration:line-through}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .team{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:8px;text-align:center}
+  .tname{font-weight:900;font-size:clamp(15px,1.6vw,22px);outline:none;border-bottom:1px dashed rgba(255,255,255,.35)}
+  .tscore{font-weight:900;font-size:clamp(30px,3.6vw,54px);color:var(--gold)}
+  .team .adj{display:flex;gap:6px;justify-content:center}
+  .team .adj button{background:#1d2a6b;color:#fff;border-radius:8px;padding:4px 12px;font-weight:900;font-size:18px}
+  .hint{opacity:.75;font-size:clamp(12px,1.2vw,16px);text-align:center}
+  .toast{position:fixed;left:50%;bottom:max(24px, calc(env(safe-area-inset-bottom) + 16px));transform:translate(-50%, 20px);
+    background:rgba(6,8,28,.96);color:#fbf3dc;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;
+    font-size:clamp(14px,1.8vw,20px);z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">⏱️ Minute-to-Win-It · Bagong Taon</div>
+    <div class="tools">
+      <button class="tool menubtn" id="menuBtn">🏠 Menu</button>
+      <button class="tool" id="muteBtn">🔊 Sound On</button>
+      <button class="tool" id="fsBtn">⛶ Fullscreen</button>
+    </div>
+  </div>
+  <main>
+    <section class="left">
+      <div class="cinfo" id="cinfo">Challenge 1 / 10</div>
+      <div class="ctitle" id="ctitle"></div>
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="88"></circle><circle class="fg" id="fg" cx="100" cy="100" r="88"></circle></svg>
+        <div class="time"><span id="tnum">60</span><small>SECONDS</small></div>
+      </div>
+      <div class="status" id="status">Ready? Pindutin ang Start!</div>
+      <div class="controls">
+        <button class="btn go" id="startBtn">▶ Start (Space)</button>
+        <button class="btn stop" id="stopBtn">⏸ Stop</button>
+        <button class="btn" id="resetBtn">↺ Reset</button>
+        <button class="btn win" id="winBtn">✅ Done! (+1)</button>
+      </div>
+      <div class="controls">
+        <button class="btn" id="prevBtn">◀ Prev</button>
+        <button class="btn" id="nextBtn">Next Challenge ▶</button>
+      </div>
+      <div class="hint">Keys: Space start/stop · R reset · → next · ← prev · F fullscreen</div>
+    </section>
+    <aside class="side">
+      <div><div class="cinfo">Kailangan</div><div class="need" id="need"></div></div>
+      <div><div class="cinfo">Paano</div><div class="rules" id="rules"></div></div>
+      <div class="scores">
+        <div class="team"><div class="tname" id="nameA" contenteditable="true" spellcheck="false">Team Media Noche</div><div class="tscore" id="scoreA">0</div><div class="adj"><button data-t="A" data-d="-1">−</button><button data-t="A" data-d="1">+</button></div></div>
+        <div class="team"><div class="tname" id="nameB" contenteditable="true" spellcheck="false">Team Bagong Taon</div><div class="tscore" id="scoreB">0</div><div class="adj"><button data-t="B" data-d="-1">−</button><button data-t="B" data-d="1">+</button></div></div>
+      </div>
+      <div class="cinfo">Mga Challenge</div>
+      <ol class="list" id="list"></ol>
+    </aside>
+  </main>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }); }
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CH = [
+    { t: "Cookie Face", need: "1 Oreo o biscuit bawat player", r: "Ilagay ang biscuit sa noo. Nang walang kamay, ibaba ito papunta sa bibig. Unang makakain, panalo!" },
+    { t: "Stack Attack", need: "12 plastic cups bawat player", r: "Gumawa ng pyramid (6-5-4-3-2-1 o 3-2-1 depende sa dami), tapos ibalik sa isang stack. Unang matapos, panalo!" },
+    { t: "Penny Hose", need: "Bote, 10 barya, medyas o stocking", r: "Isuot ang medyas sa ulo, lagyan ng barya. Igalaw ang ulo para mahulog ang barya sa bote. Pinakamaraming barya sa loob ng 1 minuto, panalo!" },
+    { t: "Chopstick Candy", need: "Mangkok ng kendi o mani, chopsticks, maliit na mangkok", r: "Ilipat ang kendi isa-isa gamit ang chopsticks papunta sa maliit na mangkok. Pinakamarami, panalo!" },
+    { t: "Ping-Pong Bounce", need: "Ping-pong ball (o kendi), baso", r: "I-bounce ang bola sa mesa at hulihin ito sa loob ng baso. Ilang beses magagawa sa 1 minuto? Pinakamarami, panalo!" },
+    { t: "Suck It Up", need: "Straw, 10 maliit na papel o cotton balls, 2 mangkok", r: "Gamit ang straw, sipsipin ang papel at ilipat sa kabilang mangkok. Unang makalipat ng lahat, panalo!" },
+    { t: "Nose Dive", need: "Petroleum jelly, bilog na kendi o cotton balls, plato", r: "Lagyan ng jelly ang ilong. Dumikit ng kendi gamit lang ang ilong at ilipat sa plato. Pinakamarami, panalo!" },
+    { t: "Defying Gravity", need: "3 tinidor, 1 kutsara", r: "Pagkabitin ang 3 tinidor sa gilid ng kutsara at ibalanse sa gilid ng baso o bote. Dapat hindi mahulog nang 3 segundo." },
+    { t: "This Blows", need: "Ping-pong ball, mesa", r: "Hipan ang bola mula isang dulo ng mesa papunta sa kabilang dulo nang hindi ito nahuhulog. Ilang beses sa 1 minuto?" },
+    { t: "Junk in the Trunk", need: "Tissue box, 6–10 ping-pong balls, tali", r: "Itali ang tissue box sa bewang, nakaharap sa likod. Igalaw ang balakang para mailabas ang lahat ng bola. Unang maubos, panalo!" }
+  ];
+  var STORE = "nyMinute2027";
+  var S = { i: 0, done: [], scoreA: 0, scoreB: 0, nameA: "Team Media Noche", nameB: "Team Bagong Taon", muted: false };
+  try { var sv = JSON.parse(localStorage.getItem(STORE) || "null"); if (sv && typeof sv.i === "number") S = sv; } catch(e){}
+  if (!S.done || S.done.length !== CH.length) S.done = CH.map(function(){ return false; });
+  function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} }
+
+  var LEN = 60, left = LEN, running = false, endAt = 0, raf = null, finished = false, lastTickSec = 60;
+  var CIRC = 2 * Math.PI * 88;
+  $("fg").style.strokeDasharray = CIRC;
+
+  /* audio */
+  var AC = null;
+  function ac(){ var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+    if (!AC) { try { AC = new C(); } catch(e){ AC = null; } }
+    if (AC && AC.state !== "running") { try { var p = AC.resume(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+    return AC; }
+  ["touchstart","pointerdown","click","keydown"].forEach(function(ev){ document.addEventListener(ev, function(){ var c = ac(); if (c) { try { var b = c.createBuffer(1,1,22050); var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch(e){} } }, { passive:true, capture:true }); });
+  function tone(f, start, dur, type, vol){ var c = ac(); if (!c || S.muted) return; var t = c.currentTime + start;
+    var o = c.createOscillator(), g = c.createGain(); o.type = type || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); }
+  function buzzer(){ var c = ac(); if (!c || S.muted) return; [150, 156, 300].forEach(function(f){ var t = c.currentTime;
+    var o = c.createOscillator(), g = c.createGain(); o.type = "sawtooth"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.28, t); g.gain.setValueAtTime(0.28, t + 1.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.55); }); }
+  function fanfare(){ [523,659,784,1046].forEach(function(n,i){ tone(n, i*0.12, 0.3, "square", 0.14); }); tone(1318, 0.5, 0.8, "square", 0.14); }
+
+  function render(){
+    var c = CH[S.i];
+    $("cinfo").textContent = "Challenge " + (S.i + 1) + " / " + CH.length;
+    $("ctitle").textContent = c.t;
+    $("need").innerHTML = "<b>🧰</b> " + c.need;
+    $("rules").textContent = c.r;
+    $("nameA").textContent = S.nameA; $("nameB").textContent = S.nameB;
+    $("scoreA").textContent = S.scoreA; $("scoreB").textContent = S.scoreB;
+    $("muteBtn").textContent = S.muted ? "🔇 Muted" : "🔊 Sound On";
+    var ol = $("list"); ol.innerHTML = "";
+    CH.forEach(function(ch, k){
+      var li = document.createElement("li");
+      li.textContent = (k + 1) + ". " + ch.t + (S.done[k] ? " ✅" : "");
+      if (k === S.i) li.className = "cur"; else if (S.done[k]) li.className = "done";
+      li.onclick = function(){ if (k !== S.i && running && !confirm("Palitan ang challenge habang tumatakbo ang timer?")) return; S.i = k; save(); resetTimer(); render(); };
+      ol.appendChild(li);
+    });
+    drawTime();
+  }
+  function drawTime(){
+    var shown = Math.ceil(left - 0.0001); if (shown < 0) shown = 0;
+    $("tnum").textContent = shown;
+    $("fg").style.strokeDashoffset = CIRC * (1 - left / LEN);
+    $("ring").classList.toggle("low", left <= 10 && left > 0);
+  }
+  function loop(){
+    if (!running) return;
+    left = Math.max(0, (endAt - Date.now()) / 1000);
+    var s = Math.ceil(left - 0.0001);
+    if (s !== lastTickSec) { lastTickSec = s; if (s <= 5 && s > 0) tone(1000, 0, 0.08, "square", 0.2); }
+    drawTime();
+    if (left <= 0) { running = false; finished = true; buzzer(); $("status").textContent = "⏰ TIME'S UP!"; $("status").className = "status"; return; }
+    raf = requestAnimationFrame(loop);
+  }
+  function start(){
+    ac();
+    if (running) return;
+    if (finished || left <= 0) { left = LEN; finished = false; }
+    running = true; endAt = Date.now() + left * 1000; lastTickSec = Math.ceil(left);
+    tone(660, 0, 0.15, "square", 0.2); tone(990, 0.15, 0.25, "square", 0.2);
+    $("status").textContent = "GO! 💪"; $("status").className = "status";
+    loop();
+  }
+  function stop(){
+    if (!running) return;
+    running = false; left = Math.max(0, (endAt - Date.now()) / 1000); cancelAnimationFrame(raf);
+    $("status").textContent = "⏸ Paused"; drawTime();
+  }
+  function resetTimer(){ running = false; cancelAnimationFrame(raf); left = LEN; finished = false; lastTickSec = 60; $("status").textContent = "Ready? Pindutin ang Start!"; $("status").className = "status"; drawTime(); }
+  $("startBtn").onclick = start;
+  $("stopBtn").onclick = stop;
+  $("resetBtn").onclick = resetTimer;
+  $("winBtn").onclick = function(){
+    running = false; cancelAnimationFrame(raf); left = Math.max(0, (endAt - Date.now()) / 1000);
+    S.done[S.i] = true; save(); fanfare();
+    $("status").textContent = "✅ DONE! " + left.toFixed(1) + "s natira"; $("status").className = "status win";
+    render();
+  };
+  function go(d){ if (running && !confirm("Palitan ang challenge habang tumatakbo ang timer?")) return; S.i = (S.i + d + CH.length) % CH.length; save(); resetTimer(); render(); }
+  $("nextBtn").onclick = function(){ go(1); };
+  $("prevBtn").onclick = function(){ go(-1); };
+  document.querySelectorAll(".adj button").forEach(function(b){ b.onclick = function(){
+    var t = b.getAttribute("data-t"), d = parseInt(b.getAttribute("data-d"), 10);
+    if (t === "A") S.scoreA = Math.max(0, S.scoreA + d); else S.scoreB = Math.max(0, S.scoreB + d);
+    save(); render();
+  }; });
+  $("nameA").addEventListener("blur", function(){ S.nameA = $("nameA").textContent.trim() || "Team Media Noche"; save(); });
+  $("nameB").addEventListener("blur", function(){ S.nameB = $("nameB").textContent.trim() || "Team Bagong Taon"; save(); });
+  $("muteBtn").onclick = function(){ S.muted = !S.muted; save(); render(); };
+
+  function started(){ return running || left < LEN || finished; }
+  $("menuBtn").onclick = function(){
+    if (started() && !confirm("Babalik sa main menu? Titigil ang timer.")) return;
+    location.href = "./index.html";
+  };
+  var t0 = null;
+  function toast(msg){ var t = $("nyToast"); if (!t) { t = document.createElement("div"); t.id = "nyToast"; t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show"); clearTimeout(t0); t0 = setTimeout(function(){ t.classList.remove("show"); }, 3000); }
+  function fs(){ var d = document, el = d.documentElement;
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) { var ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) { var q = ex.call(d); if (q && q.catch) q.catch(function(){}); } return; }
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (fn) { var p = fn.call(el); if (p && p.catch) p.catch(function(){ toast("Sa iPhone: tap Share → Add to Home Screen para full screen!"); }); return; }
+    } catch(e){}
+    toast("Sa iPhone: tap Share → Add to Home Screen para full screen!");
+  }
+  $("fsBtn").onclick = fs;
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || (e.target && e.target.isContentEditable)) return;
+    if (e.code === "Space") { e.preventDefault(); if (running) stop(); else start(); }
+    else if (e.key === "r" || e.key === "R") resetTimer();
+    else if (e.key === "ArrowRight") go(1);
+    else if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "f" || e.key === "F") fs();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -308,6 +308,8 @@
 
 </style>
 <script src="./fullscreen.js" defer></script>
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js"></script>
 </head>
 <body>
 <div id="bubbles"></div>
@@ -663,6 +665,7 @@ function tone(freq, start, dur, type, vol, slideTo){
   o.connect(g); g.connect(c.destination);
   o.start(t0); o.stop(t0 + dur + 0.05);
 }
+Fest.bind(function(){ return __ctx; }, function(){ return settings.muted; });
 var SFX = {
   ding: function(){ tone(1318, 0, 0.35, "sine", 0.35); tone(1976, 0.06, 0.45, "sine", 0.25); tone(2637, 0.06, 0.3, "triangle", 0.08); },
   tick: function(){ tone(1100, 0, 0.07, "square", 0.18); },
@@ -895,6 +898,7 @@ function renderGame(){
 function validAnswer(){
   if (!game || game.state !== "running") return;
   SFX.ding();
+  Fest.score('promptBox', "✓ Tama!", "", false);
   game.active = nextAlive(game.active);
   renderGame();
   startTimer();
@@ -924,6 +928,7 @@ function applyLoss(p, reason){
     setTimeout(function(){ endGame(alive.length === 1 ? alive[0] : game.active); }, 900);
   }
   SFX.boom();
+  Fest.strike("promptBox");
   setTimeout(function(){ if (eliminated) SFX.elim(); else SFX.buzz(); }, 120);
 
   var fl = $("heartFlash");
@@ -997,6 +1002,7 @@ function endGame(winnerIdx){
   $("winnerHearts").textContent = heartsStr(w.hearts, Math.max(game.maxHearts, w.hearts));
   showScreen("winnerScreen");
   SFX.fanfare();
+  Fest.finale();
   confetti();
 }
 function confetti(){

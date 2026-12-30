@@ -391,6 +391,8 @@
 </style>
 <script src="./feud-data.js"></script>
 <script src="./fullscreen.js" defer></script>
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js"></script>
 </head>
 <body>
   <div class="topbar">
@@ -642,6 +644,7 @@
     o.connect(g); g.connect(c.destination);
     o.start(t); o.stop(t + dur + 0.05);
   }
+  Fest.bind(function(){ return __ctx; }, function(){ return S.muted; });
   var snd = {
     ding: function(){ tone(1318,0,0.5,"sine",0.35); tone(2637,0,0.35,"sine",0.15); tone(1760,0.08,0.6,"triangle",0.18); },
     undo: function(){ tone(600,0,0.15,"triangle",0.2); tone(400,0.08,0.2,"triangle",0.2); },
@@ -696,14 +699,19 @@
   function toggleTile(k){
     if (S.tab > 4) return;
     var st = curRound(); if (k >= ROUNDS[S.tab].a.length) return;
-    if (st.tiles[k] === 0){ st.tiles[k] = 1; snd.ding(); }
+    var opened = st.tiles[k] === 0;
+    if (opened){ st.tiles[k] = 1; snd.ding(); }
     else { st.tiles[k] = 0; snd.undo(); }
     save(); render();
+    if (opened){ Fest.flip($("board").children[k], "+" + ROUNDS[S.tab].a[k][1] * ROUNDS[S.tab].mult, 0); Fest.sound("reveal"); }
   }
   function revealRemaining(){
     var st = curRound();
+    var newly = st.tiles.map(function(v,k){ return v === 0 ? k : -1; }).filter(function(k){ return k >= 0; });
     st.tiles = st.tiles.map(function(v){ return v === 0 ? 2 : v; });
     save(); render();
+    newly.forEach(function(k,i){ Fest.flip($("board").children[k], "", 1 + i*110); });
+    if (newly.length) Fest.sound("reveal");
   }
   var overlayTimer = null;
   function showOverlay(txt){
@@ -720,6 +728,7 @@
     if (st.strikes < 3) st.strikes++;
     snd.buzz();
     showOverlay(new Array(st.strikes + 1).join("X"));
+    Fest.strike("board");
     save(); render();
   }
   function resetStrikes(){ if (S.tab > 4) return; curRound().strikes = 0; save(); render(); }
@@ -732,6 +741,7 @@
     st.tiles = st.tiles.map(function(v){ return v === 1 ? 2 : v; });
     snd.fanfare();
     save(); render();
+    Fest.score(team === "A" ? "scoreA" : "scoreB", "+" + pot, team === "A" ? S.nameA : S.nameB, true);
   }
 
   /* ===== RENDER ===== */
@@ -788,6 +798,7 @@
       var d = parseInt(b.getAttribute("data-d"), 10);
       if (b.getAttribute("data-team") === "A") S.scoreA = Math.max(0, S.scoreA + d); else S.scoreB = Math.max(0, S.scoreB + d);
       save(); render();
+      if (d > 0) Fest.score(b.getAttribute("data-team") === "A" ? "scoreA" : "scoreB", "+" + d, "", false);
     };
   });
   function bindName(id, key){
@@ -946,7 +957,7 @@
         if (sec <= 5 && sec >= 1) snd.tick();
         lastTickSec = sec;
       }
-      if (timerLeft <= 0) { timerRunning = false; stopTimerLoop(); snd.buzzer(); }
+      if (timerLeft <= 0) { timerRunning = false; stopTimerLoop(); snd.buzzer(); Fest.timeup("fast"); }
       updateTimerDisplay();
     }, 100);
     updateTimerDisplay();
@@ -1026,7 +1037,7 @@
   $("timerReset").onclick = function(){ timerRunning = false; stopTimerLoop(); timerLeft = S.timerLen; updateTimerDisplay(); };
   $("t20").onclick = function(){ setTimerLen(20); };
   $("t25").onclick = function(){ setTimerLen(25); };
-  $("dupBtn").onclick = function(){ snd.dup(); showOverlay("DUP!"); };
+  $("dupBtn").onclick = function(){ snd.dup(); showOverlay("DUP!"); Fest.strike("fast"); };
   $("hideP1Btn").onclick = function(){ S.p1Hidden = !S.p1Hidden; save(); renderFM(); };
   $("fmClearBtn").onclick = function(){
     if (S.fmAwarded) { paskoToast("Naibigay na ang Fast Money points. Gamitin ang Reset Game kung uulitin ang set."); return; }
@@ -1043,6 +1054,7 @@
     if (team === "A") S.scoreA += t; else S.scoreB += t;
     S.fmAwarded = team;
     snd.fanfare(); save(); renderFM();
+    Fest.score(null, "+" + t, name + " · Fast Money", true);
   }
   $("fmAwardA").onclick = function(){ fmAward("A"); };
   $("fmAwardB").onclick = function(){ fmAward("B"); };

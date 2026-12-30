@@ -120,6 +120,8 @@
 
 </style>
 <script src="./fullscreen.js" defer></script>
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js"></script>
 </head>
 <body>
   <div class="topbar">
@@ -216,6 +218,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     var o = c.createOscillator(), g = c.createGain(); o.type = type || "sine"; o.frequency.value = f;
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); }
+  Fest.bind(function(){ return AC; }, function(){ return S.muted; });
   function ding(){ tone(1318,0,0.5,"sine",0.35); tone(1760,0.08,0.6,"triangle",0.18); }
   function whoosh(){ tone(500,0,0.15,"triangle",0.2); }
 
@@ -264,7 +267,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
       var d = document.createElement("div"); d.className = "sc";
       d.innerHTML = '<span>' + esc(n) + '</span><b>' + (S.scores[n] || 0) + '</b>';
       var m = document.createElement("button"); m.textContent = "−"; m.onclick = function(){ S.scores[n] = Math.max(0, (S.scores[n] || 0) - 1); save(); renderPlay(); };
-      var p = document.createElement("button"); p.textContent = "+"; p.title = "Nakuhulaan / puntos"; p.onclick = function(){ S.scores[n] = (S.scores[n] || 0) + 1; save(); renderPlay(); };
+      var p = document.createElement("button"); p.textContent = "+"; p.title = "Nakuhulaan / puntos"; p.onclick = function(){ S.scores[n] = (S.scores[n] || 0) + 1; save(); renderPlay(); Fest.score($("scores").children[names().indexOf(n)], "+1", "", false); };
       d.appendChild(m); d.appendChild(p); sc.appendChild(d);
     });
   }
@@ -276,8 +279,8 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
   }
   $("playBtn").onclick = function(){ S.idx = 0; showPlay(); };
   $("setupBtn").onclick = function(){ if (S.screen === "setup") { showPlay(); } else { if (confirm("Babalik sa Host Setup? Makikita ng players ang mga pangalan.")) showSetup(); } };
-  function reveal(){ if (S.screen !== "play") return; S.revealed = !S.revealed; save(); if (S.revealed) ding(); renderPlay(); }
-  function move(d){ if (S.screen !== "play") return; var n = S.idx + d; if (n >= S.list.length) { toast("Tapos na ang lahat ng resolutions! 🎉"); return; } if (n < 0) return; S.idx = n; S.revealed = false; whoosh(); save(); renderPlay(); }
+  function reveal(){ if (S.screen !== "play") return; S.revealed = !S.revealed; save(); if (S.revealed) ding(); renderPlay(); if (S.revealed) Fest.reveal("reveal"); }
+  function move(d){ if (S.screen !== "play") return; var n = S.idx + d; if (n >= S.list.length) { toast("Tapos na ang lahat ng resolutions! 🎉"); return; } if (n < 0) return; S.idx = n; S.revealed = false; whoosh(); save(); renderPlay(); Fest.reveal(document.querySelector(".paper")); }
   $("revealBtn").onclick = reveal;
   $("pNext").onclick = function(){ move(1); };
   $("pPrev").onclick = function(){ move(-1); };

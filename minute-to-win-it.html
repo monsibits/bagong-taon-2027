@@ -139,6 +139,8 @@
 
 </style>
 <script src="./fullscreen.js" defer></script>
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js"></script>
 </head>
 <body>
   <div class="topbar">
@@ -237,6 +239,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     var o = c.createOscillator(), g = c.createGain(); o.type = "sawtooth"; o.frequency.value = f;
     g.gain.setValueAtTime(0.28, t); g.gain.setValueAtTime(0.28, t + 1.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.55); }); }
+  Fest.bind(function(){ return AC; }, function(){ return S.muted; });
   function fanfare(){ [523,659,784,1046].forEach(function(n,i){ tone(n, i*0.12, 0.3, "square", 0.14); }); tone(1318, 0.5, 0.8, "square", 0.14); }
 
   function render(){
@@ -289,7 +292,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     var s = Math.ceil(left - 0.0001);
     if (s !== lastTickSec) { lastTickSec = s; if (s <= 5 && s > 0) tone(1000, 0, 0.08, "square", 0.2); }
     drawTime();
-    if (left <= 0) { running = false; finished = true; buzzer(); $("status").textContent = "⏰ TIME'S UP!"; $("status").className = "status"; updateDone(); return; }
+    if (left <= 0) { running = false; finished = true; buzzer(); $("status").textContent = "⏰ TIME'S UP!"; Fest.timeup("ring"); $("status").className = "status"; updateDone(); return; }
     raf = requestAnimationFrame(loop);
   }
   function start(){
@@ -324,6 +327,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     S.done[S.i] = true; save(); fanfare();
     $("status").textContent = "✅ DONE! +1 " + teamName + " · " + left.toFixed(1) + "s natira"; $("status").className = "status win";
     render();
+    Fest.score(S.active === "B" ? "scoreB" : "scoreA", "+1", teamName, true);
   };
   function go(d){ if (running && !confirm("Palitan ang challenge habang tumatakbo ang timer?")) return; S.i = (S.i + d + CH.length) % CH.length; save(); resetTimer(); render(); }
   $("nextBtn").onclick = function(){ go(1); };
@@ -332,6 +336,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ 
     var t = b.getAttribute("data-t"), d = parseInt(b.getAttribute("data-d"), 10);
     if (t === "A") S.scoreA = Math.max(0, S.scoreA + d); else S.scoreB = Math.max(0, S.scoreB + d);
     save(); render();
+    if (d > 0) Fest.score(t === "A" ? "scoreA" : "scoreB", "+" + d, "", false);
   }; });
   $("nameA").addEventListener("blur", function(){ S.nameA = $("nameA").textContent.trim() || "Team Media Noche"; save(); });
   $("nameB").addEventListener("blur", function(){ S.nameB = $("nameB").textContent.trim() || "Team Bagong Taon"; save(); });

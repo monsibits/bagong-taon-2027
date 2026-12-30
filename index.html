@@ -91,6 +91,8 @@
 
 </style>
 <script src="./fullscreen.js" defer></script>
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js"></script>
 </head>
 <body>
   <canvas id="fw" aria-hidden="true"></canvas>
@@ -157,6 +159,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("resize", size); size();
   var cols = ["#f2c744","#ff7aa8","#7ad7ff","#ffffff","#b99cff","#8dffb0"];
   function burst(){
+    if (Fest.reduced() || document.hidden) return;
     var x = W * (0.1 + Math.random()*0.8), y = H * (0.08 + Math.random()*0.45), c = cols[Math.floor(Math.random()*cols.length)];
     var n = 36 + Math.floor(Math.random()*20);
     for (var i=0;i<n;i++){ var a = Math.random()*Math.PI*2, sp = (1.2 + Math.random()*3) * (W/1280 + 0.4);
@@ -164,6 +167,7 @@ if ("serviceWorker" in navigator) {
   }
   function loop(){
     g.clearRect(0,0,W,H);
+    if (Fest.reduced()) parts.length = 0;
     for (var i=parts.length-1;i>=0;i--){ var p = parts[i];
       p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.012;
       if (p.life <= 0) { parts.splice(i,1); continue; }

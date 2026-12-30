@@ -114,6 +114,8 @@ html,body{max-width:100%}
 
 </style>
 <script src="./fullscreen.js" defer></script>
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js"></script>
 </head>
 <body>
   <div class="topbar">
@@ -182,6 +184,7 @@ html,body{max-width:100%}
     o.connect(g); g.connect(c.destination);
     o.start(t); o.stop(t + dur + 0.05);
   }
+  Fest.bind(function(){ return __ctx; }, function(){ return muted; });
   var snd = {
     ding: function(){ tone(1318,0,0.5,"sine",0.35); tone(2637,0,0.35,"sine",0.15); tone(1760,0.08,0.6,"triangle",0.18); },
     whoosh: function(){ tone(900,0,0.18,"triangle",0.22,300); },
@@ -308,7 +311,7 @@ html,body{max-width:100%}
         if (shown <= 5 && shown > 0) snd.tick();
       }
       updateTime(st);
-      if (st.left <= 0) { stopTick(); st.running = false; snd.buzzer(); onEnd(); }
+      if (st.left <= 0) { stopTick(); st.running = false; snd.buzzer(); onEnd(); Fest.timeup(document.querySelector("#app .card")); }
     }, 100);
   }
 
@@ -374,11 +377,11 @@ html,body{max-width:100%}
       snd.whoosh(); startTick(s, function(){ render(); }); render();
     };
     $("chReset").onclick = function(){ stopTick(); s.left = s.dur; s.running = false; s.started = false; s.score = 0; s.skipped = 0; s.hidden = true; render(); };
-    $("chHide").onclick = function(){ s.hidden = !s.hidden; render(); };
+    $("chHide").onclick = function(){ s.hidden = !s.hidden; render(); if (!s.hidden) Fest.reveal(app.querySelector(".word")); };
     function nextCh(){ s.word = draw("ch|" + s.cat, CHARADES, s.cat, s.word); }
     $("chGot").onclick = function(){
       if (!s.running) { paskoToast(s.started && s.left <= 0 ? "⏰ Time's up! Pindutin ang Start para sa bagong round." : "▶ Pindutin muna ang Start."); return; }
-      s.score++; snd.ding(); nextCh(); s.hidden = true; render();
+      s.score++; snd.ding(); nextCh(); s.hidden = true; render(); Fest.score(app.querySelector(".stats"), "+1", "", false);
     };
     $("chSkip").onclick = function(){
       if (!s.running) { paskoToast(s.started && s.left <= 0 ? "⏰ Time's up! Pindutin ang Start para sa bagong round." : "▶ Pindutin muna ang Start."); return; }
@@ -416,7 +419,7 @@ html,body{max-width:100%}
       if (s.done !== null || s.left <= 0) { s.left = s.dur; s.done = null; s.word = draw("hy|" + s.cat, HENYO, s.cat, s.word); }
       snd.whoosh(); startTick(s, function(){ render(); }); render();
     };
-    $("hyHide").onclick = function(){ s.hidden = !s.hidden; render(); };
+    $("hyHide").onclick = function(){ s.hidden = !s.hidden; render(); if (!s.hidden) Fest.reveal(app.querySelector(".word")); };
     $("hyReset").onclick = function(){ stopTick(); s.left = s.dur; s.running = false; s.started = false; s.done = null; render(); };
     $("hyGot").onclick = function(){
       if (!s.started) { paskoToast("▶ Pindutin muna ang Start."); return; }
@@ -425,6 +428,7 @@ html,body{max-width:100%}
       stopTick(); s.running = false; s.done = used; s.hidden = false;
       if (s.left > 0) snd.fanfare();
       render();
+      if (s.left > 0) Fest.score(app.querySelector(".word"), "🎉 NAHULAAN!", s.word, true);
     };
     $("hyNext").onclick = function(){
       stopTick(); s.word = draw("hy|" + s.cat, HENYO, s.cat, s.word); s.left = s.dur; s.running = false; s.started = false; s.done = null; s.hidden = true;
@@ -440,7 +444,7 @@ html,body{max-width:100%}
       '<div class="word tw">' + esc(s.word) + '</div></div>' +
       '<div class="btnrow"><button class="btn gold big" id="twNext">🎲 Next Twist</button></div>' +
       '<div class="hint">Walang uulit hanggang maubos ang lahat ng twists (' + TWISTS.length + ').</div>';
-    $("twNext").onclick = function(){ s.word = draw("tw", TWISTS, null, s.word); s.n++; snd.whoosh(); render(); };
+    $("twNext").onclick = function(){ s.word = draw("tw", TWISTS, null, s.word); s.n++; snd.whoosh(); render(); Fest.reveal(app.querySelector(".word")); };
   }
 
   function renderSg(){
@@ -452,7 +456,7 @@ html,body{max-width:100%}
       '</div>' +
       '<div class="btnrow"><button class="btn gold big" id="sgNext">🎲 ' + (s.song ? "Next Song + Sound" : "Generate Song + Sound") + '</button></div>' +
       '<div class="hint">' + SONGS.length + ' kanta · ' + MODIFIERS.length + ' silly sounds · walang uulit hanggang maubos.</div>';
-    $("sgNext").onclick = function(){ s.song = draw("sg", SONGS, null, s.song); s.mod = draw("sgm", MODIFIERS, null, s.mod); snd.ding(); render(); };
+    $("sgNext").onclick = function(){ s.song = draw("sg", SONGS, null, s.song); s.mod = draw("sgm", MODIFIERS, null, s.mod); snd.ding(); render(); Fest.reveal(app.querySelector(".word")); };
   }
 
   /* ===== TOP BAR ===== */

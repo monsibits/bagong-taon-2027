@@ -16,7 +16,7 @@
 <style>
   :root{
     --bg:#040d1c; --bg2:#0a1f3d; --panel:#0d2344; --panel2:#12305a;
-    --cyan:#3fd8ff; --cyan2:#1aa7d6; --pink:#ff4f8b; --pink2:#ff7aa8;
+    --cyan:#3fd8ff; --cyan2:#1aa7d6; --pink:#f2c744; --pink2:#ffe08a;
     --gold:#ffd24a; --green:#3ddc84; --red:#ff3b4e; --white:#f4f8ff;
     --muted:#8fb0d8; --line:#1e4477;
     --mono:"Courier New",Courier,"Lucida Console",monospace;
@@ -110,7 +110,7 @@
   .brand em{font-style:normal;color:var(--pink)}
   .topinfo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
   .badge{border-radius:999px;padding:.25em .9em;font-weight:900;font-size:clamp(12px,1.25vw,20px);border:2px solid;white-space:nowrap}
-  .badge.newyear{color:#ffd9e4;border-color:var(--pink);background:rgba(255,79,139,.18)}
+  .badge.newyear{color:#fff1b8;border-color:var(--pink);background:rgba(242,199,68,.18)}
   .badge.gk{color:#d4f6ff;border-color:var(--cyan);background:rgba(63,216,255,.15)}
   .badge.family{color:#fff1c2;border-color:var(--gold);background:rgba(255,210,74,.15)}
   .badge.count{color:#fff;border-color:var(--line);background:rgba(255,255,255,.06);font-family:var(--mono)}
@@ -129,7 +129,7 @@
   .stage{display:flex;flex-direction:column;gap:1.2vh;min-height:0}
   .promptbox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
     background:linear-gradient(180deg,rgba(18,48,90,.9),rgba(8,24,48,.9));border:3px solid var(--cyan2);border-radius:24px;
-    padding:1.5vh 2vw;position:relative;box-shadow:0 0 40px rgba(63,216,255,.15) inset, 6px 6px 0 rgba(255,79,139,.55);min-height:0}
+    padding:1.5vh 2vw;position:relative;box-shadow:0 0 40px rgba(63,216,255,.15) inset, 6px 6px 0 rgba(242,199,68,.55);min-height:0}
   .promptbox .kicker{font-family:var(--mono);color:var(--cyan);letter-spacing:4px;font-weight:900;font-size:clamp(12px,1.4vw,24px)}
   #promptText{font-weight:900;line-height:1.12;font-size:clamp(30px,5.2vw,96px);margin:.25em 0 .1em;text-shadow:0 4px 0 rgba(0,0,0,.45);text-wrap:balance}
   .promptbox .rule{color:var(--muted);font-weight:700;font-size:clamp(12px,1.3vw,22px)}
@@ -137,8 +137,8 @@
   @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 
   .hotseat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5vw;
-    background:linear-gradient(90deg,rgba(255,79,139,.22),rgba(13,35,68,.9));border:3px solid var(--pink);border-radius:24px;
-    padding:1vh 1.6vw;box-shadow:0 0 36px rgba(255,79,139,.25)}
+    background:linear-gradient(90deg,rgba(242,199,68,.22),rgba(13,35,68,.9));border:3px solid var(--pink);border-radius:24px;
+    padding:1vh 1.6vw;box-shadow:0 0 36px rgba(242,199,68,.25)}
   .turnlbl{font-family:var(--mono);color:var(--pink2);letter-spacing:4px;font-weight:900;font-size:clamp(12px,1.3vw,22px)}
   #activeName{font-weight:900;font-size:clamp(36px,6vw,110px);line-height:1.05;overflow-wrap:anywhere;text-shadow:0 4px 0 rgba(0,0,0,.4)}
   #activeHearts{font-size:clamp(26px,3.4vw,60px);margin-top:.1em;letter-spacing:.08em}
@@ -153,7 +153,7 @@
   #timerNum small{font-family:var(--sans);font-size:.28em;color:var(--muted);letter-spacing:2px;margin-top:.2em}
   .timerwrap.low #timerNum{color:#ff6b78;animation:pulse .5s infinite alternate}
   @keyframes pulse{to{transform:scale(1.12)}}
-  .puffer{position:absolute;right:-.3em;top:-.45em;font-size:clamp(26px,4.5vh,52px);filter:drop-shadow(0 0 10px rgba(255,79,139,.7))}
+  .puffer{position:absolute;right:-.3em;top:-.45em;font-size:clamp(26px,4.5vh,52px);filter:drop-shadow(0 0 10px rgba(242,199,68,.7))}
   .timerwrap.low .puffer{animation:shake .25s infinite}
   @keyframes shake{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.15)}}
 
@@ -168,7 +168,7 @@
   .pc .adj{display:flex;gap:3px;opacity:.55}
   .pc:hover .adj{opacity:1}
   .pc .adj button{background:var(--panel2);border-radius:6px;font-weight:900;padding:1px 6px;font-size:clamp(11px,1.5vh,20px)}
-  .pc.active{border-color:var(--pink);background:linear-gradient(90deg,rgba(255,79,139,.35),rgba(10,31,61,.9));box-shadow:0 0 22px rgba(255,79,139,.45);transform:scale(1.02)}
+  .pc.active{border-color:var(--pink);background:linear-gradient(90deg,rgba(242,199,68,.35),rgba(10,31,61,.9));box-shadow:0 0 22px rgba(242,199,68,.45);transform:scale(1.02)}
   .pc.active .ord{color:var(--pink2)}
   .pc.out{opacity:.38;filter:grayscale(1)}
   .pc.out .nm{text-decoration:line-through}
@@ -207,7 +207,7 @@
   .keys{color:var(--muted);font-size:clamp(11px,1.1vw,17px);margin-top:.8em}
   #winnerScreen{background:
       radial-gradient(ellipse at 50% 30%, #1d4a85 0%, transparent 60%),
-      radial-gradient(ellipse at 50% 120%, #5a1530 0%, transparent 60%), var(--bg)}
+      radial-gradient(ellipse at 50% 120%, #5a4318 0%, transparent 60%), var(--bg)}
   #winnerScreen .inner{margin:auto;text-align:center;padding:2vh 4vw}
   .trophy{font-size:clamp(60px,16vh,190px);line-height:1;animation:bob 1.6s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
@@ -305,6 +305,14 @@
 @media (min-width:821px) and (max-width:1100px) and (max-height:900px){
  #plist{grid-template-columns:minmax(0,1fr)}
 }
+
+
+.btn.bad{background:linear-gradient(#a51e30,#7d1424);border-color:#ffb3bb;color:#fff}
+.controls .btn small{opacity:1;color:inherit}
+#loseBtn,#loseBtn small{color:#fff;opacity:1}
+
+
+.pc.active{background:linear-gradient(90deg,rgba(242,199,68,.18),rgba(13,20,65,.95))}
 
 </style>
 <script src="./fullscreen.js" defer></script>
@@ -1007,7 +1015,7 @@ function endGame(winnerIdx){
 }
 function confetti(){
   var c = $("confetti"); c.innerHTML = "";
-  var colors = ["#ff4f8b", "#3fd8ff", "#ffd24a", "#3ddc84", "#ffffff", "#ff7aa8"];
+  var colors = ["#f2c744", "#8edcff", "#fff7dc", "#fff", "#ffffff", "#b9a5ff"];
   for (var i = 0; i < 90; i++){
     var d = document.createElement("div");
     d.className = "cf";

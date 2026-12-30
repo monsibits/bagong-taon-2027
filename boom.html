@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<meta name="robots" content="noindex, nofollow">
+<title>Boom! Multiples · Bagong Taon 2027</title>
+<link rel="stylesheet" href="./group-games.css">
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js" defer></script>
+<script src="./fullscreen.js" defer></script>
+</head>
+<body data-game="boom">
+<div class="topbar">
+ <div class="brand">💥 Boom! Multiples</div>
+ <div class="tools">
+  <button class="tool" id="rulesBtn" type="button">📖 Rules</button>
+  <button class="tool" id="undoBtn" type="button" data-act="undo">↶ Undo</button>
+  <button class="tool" id="resetBtn" type="button" data-act="reset">↺ Reset</button>
+  <button class="tool menubtn" id="menuBtn" type="button">🏠 Menu</button>
+  <button class="tool" id="muteBtn" type="button">🔊 Sound On</button>
+  <button class="tool" id="fsBtn" type="button">⛶ Fullscreen</button>
+ </div>
+</div>
+<main>
+ <aside class="rules" aria-label="Paano maglaro">
+  <h2>📖 Paano maglaro</h2>
+  <ol><li>Salitan ang pagbilang nang pabilog: 1, 2, 3… hanggang 30.</li><li>Sa Normal mode, sabihin ang BOOM! sa multiples ng 7: 7, 14, 21, 28.</li><li>Easy para sa kids: multiples ng 5. Challenge: multiples ng 7 at anumang numerong may 7.</li><li>Pindutin ang Next kung tama. Kapag may mali, +1 ang Mistakes at magpatuloy. Panalo ang lahat pagdating sa 30!</li></ol>
+  <p class="note" id="ruleMode"></p>
+  <p class="note">🧒 Buksan ang Hints kung maraming maliliit na bata. Pwedeng palitan ang BOOM ng masayang palakpak.</p>
+  <div class="settings" id="settings"></div>
+ </aside>
+ <section id="stage" aria-live="polite"></section>
+</main>
+<script src="./group-games.js" defer></script>
+</body>
+</html>

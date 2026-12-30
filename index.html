@@ -89,6 +89,40 @@
  footer{margin-top:10px}
 }
 
+
+
+.menutabs{position:relative;z-index:1;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+.menutabs button{font-family:inherit;cursor:pointer;border:2px solid #f2c744;border-radius:999px;background:#101744;color:#fff3c4;padding:7px 22px;font-size:clamp(16px,1.6vw,22px);font-weight:900}
+.menutabs button.on{background:#f2c744;color:#1a1404}
+.grid.show-classic a.card.extra,.grid.show-new a.card:not(.extra){display:none!important}
+@media(min-width:1100px){
+ .grid.show-new{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .grid.show-new a.card.extra{grid-column:span 2}
+ .grid.show-new a.card.extra:nth-child(10){grid-column:1 / span 3}
+ .grid.show-new a.card.extra:nth-child(11){grid-column:4 / span 3}
+}
+@media(min-width:1000px) and (min-height:600px){
+ .menutabs{margin-bottom:10px}
+ .menutabs button{padding:5px 20px}
+}
+
+@media (min-width:1000px) and (max-width:1150px) and (min-height:600px){
+ body.page-index{padding-top:8px;padding-bottom:8px}
+ .lights{display:none}
+ header{margin-bottom:4px}
+ .sub{display:none}
+ .tools{margin-bottom:8px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid a.card{display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;text-align:left;column-gap:12px;padding:6px 14px}
+ .grid a.card .emoji{grid-column:1;grid-row:1 / span 3;font-size:42px;margin:0;text-align:center}
+ .grid a.card .name{grid-column:2;grid-row:1;font-size:24px}
+ .grid a.card .desc{grid-column:2;grid-row:2;font-size:16px;margin:2px 0}
+ .grid a.card .play{grid-column:2;grid-row:3;justify-self:start;margin-top:3px;padding:2px 14px;font-size:14px}
+ .grid.show-new a.card.extra:nth-child(11){grid-column:1 / -1}
+ footer{margin-top:6px}
+}
+
+@media (min-width:1000px) and (max-width:1150px) and (min-height:600px){.grid.show-new,.grid.show-classic{grid-template-rows:repeat(3,minmax(0,1fr))}}
 </style>
 <script src="./fullscreen.js" defer></script>
 <link rel="stylesheet" href="./festive.css">
@@ -106,7 +140,11 @@
     <button id="fsBtn" type="button">⛶ Fullscreen</button>
     <a href="./host.html">📋 Host Sheet</a>
   </div>
-  <main class="grid">
+  <nav class="menutabs" aria-label="Pumili ng grupo ng laro">
+ <button type="button" id="tabClassic" class="on" aria-pressed="true">🎆 Main Games (6)</button>
+ <button type="button" id="tabNew" aria-pressed="false">🆕 Bagong Group Games (5)</button>
+</nav>
+  <main class="grid show-classic">
     <a class="card hero" href="./countdown.html">
       <div class="emoji">🕛</div>
       <div class="name">Countdown to Midnight</div>
@@ -141,6 +179,36 @@
       <div class="emoji">🎭</div>
       <div class="name">Charades, Pinoy Henyo &amp; Twists</div>
       <div class="desc">New Year words + timer + Boat is Sinking &amp; Sound Singing</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card extra" href="./bawal-magkasabay.html">
+      <div class="emoji">🔢</div>
+      <div class="name">Bawal Magkasabay</div>
+      <div class="desc">Magbilang nang sabay-sabay na walang nagtutugmang boses</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card extra" href="./bring-me.html">
+      <div class="emoji">🙌</div>
+      <div class="name">Bring Me</div>
+      <div class="desc">Makinig nang mabuti at ituro o sabihin ang hinihingi</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card extra" href="./sino-ako.html">
+      <div class="emoji">🤔</div>
+      <div class="name">Sino Ako?</div>
+      <div class="desc">Yes o No questions para mahulaan ang nasa screen</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card extra" href="./boom.html">
+      <div class="emoji">💥</div>
+      <div class="name">Boom! Multiples</div>
+      <div class="desc">Magbilang nang salitan at sumigaw ng BOOM!</div>
+      <span class="play">▶ Play</span>
+    </a>
+    <a class="card extra" href="./simon-says.html">
+      <div class="emoji">📣</div>
+      <div class="name">Simon Says</div>
+      <div class="desc">Sundin lang kapag Sabi ni Simon!</div>
       <span class="play">▶ Play</span>
     </a>
   </main>
@@ -290,6 +358,23 @@ if ("serviceWorker" in navigator) {
     toast("Sa iPhone: tap Share → Add to Home Screen para full screen!");
   };
   document.addEventListener("keydown", function(e){ if (e.key === "f" || e.key === "F") document.getElementById("fsBtn").click(); });
+})();
+</script>
+<script>
+(function(){
+ var grid=document.querySelector(".grid"), c=document.getElementById("tabClassic"), n=document.getElementById("tabNew");
+ function set(v){
+   grid.classList.toggle("show-new",v==="new");grid.classList.toggle("show-classic",v!=="new");
+   c.classList.toggle("on",v!=="new");n.classList.toggle("on",v==="new");
+   c.setAttribute("aria-pressed",String(v!=="new"));n.setAttribute("aria-pressed",String(v==="new"));
+ }
+ var initial="classic";
+ try{initial=sessionStorage.getItem("nyMenuTab")==="new"?"new":"classic";}catch(e){}
+ if(location.hash==="#new")initial="new";
+ set(initial);
+ function choose(v){set(v);try{sessionStorage.setItem("nyMenuTab",v);}catch(e){}}
+ c.onclick=function(){choose("classic")};
+ n.onclick=function(){choose("new")};
 })();
 </script>
 </body>

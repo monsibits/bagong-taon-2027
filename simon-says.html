@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagong Taon">
+<meta name="robots" content="noindex, nofollow">
+<title>Simon Says · Bagong Taon 2027</title>
+<link rel="stylesheet" href="./group-games.css">
+<link rel="stylesheet" href="./festive.css">
+<script src="./festive.js" defer></script>
+<script src="./fullscreen.js" defer></script>
+</head>
+<body data-game="simon">
+<div class="topbar">
+ <div class="brand">📣 Simon Says</div>
+ <div class="tools">
+  <button class="tool" id="rulesBtn" type="button">📖 Rules</button>
+  <button class="tool" id="undoBtn" type="button" data-act="undo">↶ Undo</button>
+  <button class="tool" id="resetBtn" type="button" data-act="reset">↺ Reset</button>
+  <button class="tool menubtn" id="menuBtn" type="button">🏠 Menu</button>
+  <button class="tool" id="muteBtn" type="button">🔊 Sound On</button>
+  <button class="tool" id="fsBtn" type="button">⛶ Fullscreen</button>
+ </div>
+</div>
+<main>
+ <aside class="rules" aria-label="Paano maglaro">
+  <h2>📖 Paano maglaro</h2>
+  <ol><li>Basahin ng host ang susunod na utos. Sundin lang ito kung nagsisimula sa &quot;Sabi ni Simon…&quot;.</li><li>Kung walang &quot;Sabi ni Simon&quot;, huwag gagalaw! Pwedeng umupo o tumayo.</li><li>Walang elimination: bawat round, pumili ng team na tama ang ginawa at bigyan ng +1. Pwedeng parehong makakuha.</li><li>Tapusin ang 10 rounds at tingnan kung aling team ang may pinakamataas na score.</li></ol>
+  <p class="note" id="ruleMode"></p>
+  <p class="note">🧒 Ligtas at banayad ang lahat ng galaw. Pwedeng manatiling nakaupo ang lahat kung mas komportable.</p>
+  <div class="settings" id="settings"></div>
+ </aside>
+ <section id="stage" aria-live="polite"></section>
+</main>
+<script src="./group-games.js" defer></script>
+</body>
+</html>

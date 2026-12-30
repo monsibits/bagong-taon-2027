@@ -1,5 +1,5 @@
 /* Media Noche 2027 Party Games — offline cache (network-first for pages, cache-first for icons) */
-var CACHE = "bagong-taon-2027-v5";
+var CACHE = "bagong-taon-2027-v6";
 var ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,13 @@ var ASSETS = [
   "./fullscreen.js",
   "./festive.js",
   "./festive.css",
+  "./bawal-magkasabay.html",
+  "./bring-me.html",
+  "./sino-ako.html",
+  "./boom.html",
+  "./simon-says.html",
+  "./group-games.js",
+  "./group-games.css",
   "./countdown.html",
   "./minute-to-win-it.html",
   "./hula-resolution.html",
@@ -54,7 +61,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  var isPage = (url.pathname.endsWith("/feud-data.js") || url.pathname.endsWith("/fullscreen.js") || url.pathname.endsWith("/festive.js") || url.pathname.endsWith("/festive.css")) || req.mode === "navigate" || /\.html$/.test(url.pathname) || /\/$/.test(url.pathname);
+  var isPage = (url.pathname.endsWith("/feud-data.js") || url.pathname.endsWith("/fullscreen.js") || url.pathname.endsWith("/festive.js") || url.pathname.endsWith("/festive.css") || url.pathname.endsWith("/group-games.js") || url.pathname.endsWith("/group-games.css")) || req.mode === "navigate" || /\.html$/.test(url.pathname) || /\/$/.test(url.pathname);
 
   if (isPage) {
     e.respondWith(

@@ -1,4 +1,4 @@
-/* New Year 2027 Family Feud: 5 sets, shared by the game and host sheet */
+/* New Year 2027 Family Feud: 10 sets, shared by the game and host sheet */
 var FEUD_SETS = [
  {
   "name": "Media Noche Classics",
@@ -1447,5 +1447,1445 @@ var FEUD_SETS = [
     "q": "Isang bagay na gusto mong bilhin gamit ang bonus"
    }
   ]
- }
+ },
+{
+ "name": "Lola, Lolo at mga Apo",
+ "desc": "Laro ng bata, pasalubong, kwento at pagmamahal ng pamilya",
+ "rounds": [
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang madalas itanong ng mga Tita at Tito sa family reunion?",
+   "a": [
+    [
+     "Kailan ka ikakasal?",
+     32
+    ],
+    [
+     "Kumusta ka na?",
+     23
+    ],
+    [
+     "Ilang taon ka na?",
+     17
+    ],
+    [
+     "Ano na ang trabaho mo?",
+     12
+    ],
+    [
+     "Naalala mo pa ba ako?",
+     9
+    ],
+    [
+     "Ba't hindi nag-text bago bumisita?",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang ibinibigay ng Lola o Lolo sa kanilang mga apo?",
+   "a": [
+    [
+     "Pera / Aguinaldo",
+     32
+    ],
+    [
+     "Kendi o chocolate",
+     23
+    ],
+    [
+     "Pagkain",
+     17
+    ],
+    [
+     "Yakap at halik",
+     12
+    ],
+    [
+     "Laruan",
+     9
+    ],
+    [
+     "Damit o sapatos",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang gagawin ng bata kapag pinatulog na, pero ayaw pa matulog?",
+   "a": [
+    [
+     "Magpapalambing ng \"mamaya na\"",
+     32
+    ],
+    [
+     "Magkunwaring natutulog",
+     23
+    ],
+    [
+     "Magtago at maglaro ng gadgets",
+     17
+    ],
+    [
+     "Iiyak / Magtatampo",
+     12
+    ],
+    [
+     "Hihingi ng kwento",
+     9
+    ],
+    [
+     "Guguhit o maglalaro sa kama",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Magbigay ng tradisyonal na larong Pinoy na nilalaro ng mga bata sa labas.",
+   "a": [
+    [
+     "Patintero",
+     32
+    ],
+    [
+     "Tumbang preso",
+     23
+    ],
+    [
+     "Taguan",
+     17
+    ],
+    [
+     "Piko",
+     12
+    ],
+    [
+     "Chinese garter",
+     9
+    ],
+    [
+     "Luksong tinik",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 3,
+   "multLabel": "3× Triple Points",
+   "q": "Ano ang gagawin ng mga magulang kapag umiiyak ang bata sa gitna ng handaan?",
+   "a": [
+    [
+     "Bubuhatin ang bata",
+     32
+    ],
+    [
+     "Bibigyan ng pagkain o gatas",
+     23
+    ],
+    [
+     "Aawitan o aaliwin",
+     17
+    ],
+    [
+     "Papanoorin sa cellphone",
+     12
+    ],
+    [
+     "Bibigyan ng laruan",
+     9
+    ],
+    [
+     "Dadalhin sa ibang kwarto",
+     7
+    ]
+   ]
+  }
+ ],
+ "fm": [
+  {
+   "q": "Isang bagay na laging ginagamit para sa baby",
+   "a": [
+    [
+     "Diaper",
+     35
+    ],
+    [
+     "Bote ng gatas",
+     25
+    ],
+    [
+     "Wipes",
+     18
+    ],
+    [
+     "Baby powder",
+     13
+    ],
+    [
+     "Kumot o lampin",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang regalong paborito ng mga bata",
+   "a": [
+    [
+     "Laruan",
+     35
+    ],
+    [
+     "Pera",
+     25
+    ],
+    [
+     "Chocolate o kendi",
+     18
+    ],
+    [
+     "Bisikleta",
+     13
+    ],
+    [
+     "Libro",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang kwento o alamat na narinig mula kina Lola",
+   "a": [
+    [
+     "Nuno sa punso",
+     35
+    ],
+    [
+     "Aswang",
+     25
+    ],
+    [
+     "Tikbalang",
+     18
+    ],
+    [
+     "Kapre",
+     13
+    ],
+    [
+     "Maria Makiling",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang cartoon o palabas na paborito ng bata",
+   "a": [
+    [
+     "Mickey Mouse",
+     35
+    ],
+    [
+     "Tom and Jerry",
+     25
+    ],
+    [
+     "SpongeBob",
+     18
+    ],
+    [
+     "Doraemon",
+     13
+    ],
+    [
+     "Peppa Pig",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang lumang gamit na itinatago ni Lola",
+   "a": [
+    [
+     "Family album",
+     35
+    ],
+    [
+     "Lumang damit",
+     25
+    ],
+    [
+     "Rosaryo",
+     18
+    ],
+    [
+     "Pera o alahas",
+     13
+    ],
+    [
+     "Lumang lalagyan",
+     9
+    ]
+   ]
+  }
+ ]
+},
+{
+ "name": "Mall at Online Cart",
+ "desc": "Pamimili, parcels, food court at sale na di mapigilan",
+ "rounds": [
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang unang ginagawa ng Pinoy pagdating sa mall?",
+   "a": [
+    [
+     "Kumain sa food court",
+     32
+    ],
+    [
+     "Mag-window shopping",
+     23
+    ],
+    [
+     "Pumasok sa department store",
+     17
+    ],
+    [
+     "Pumunta sa grocery",
+     12
+    ],
+    [
+     "Mag-CR",
+     9
+    ],
+    [
+     "I-enjoy ang aircon",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Bakit napupuno ang online cart ng Pinoy kahit hindi naman balak bumili?",
+   "a": [
+    [
+     "Sale o discount",
+     32
+    ],
+    [
+     "Free shipping",
+     23
+    ],
+    [
+     "Mukhang cute",
+     17
+    ],
+    [
+     "Voucher na mag-e-expire",
+     12
+    ],
+    [
+     "Nakita sa TikTok",
+     9
+    ],
+    [
+     "Akala mo kailangan",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang sinasabi o ginagawa kapag dumating ang inorder na parcel?",
+   "a": [
+    [
+     "Agad na bubuksan",
+     32
+    ],
+    [
+     "Sigaw ng \"Dumating na!\"",
+     23
+    ],
+    [
+     "I-check kung tama ang order",
+     17
+    ],
+    [
+     "Kukunan ng picture",
+     12
+    ],
+    [
+     "Itatago muna",
+     9
+    ],
+    [
+     "Magpapasalamat sa rider",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang inoorder ng Pinoy sa food court kapag hindi makapili?",
+   "a": [
+    [
+     "Burger o chicken",
+     32
+    ],
+    [
+     "Rice meal",
+     23
+    ],
+    [
+     "Pizza",
+     17
+    ],
+    [
+     "Noodles",
+     12
+    ],
+    [
+     "Fries",
+     9
+    ],
+    [
+     "Milk tea o softdrink",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 3,
+   "multLabel": "3× Triple Points",
+   "q": "Ano ang gagawin mo kapag nakapila sa checkout at wala kang dalang sapat na pera?",
+   "a": [
+    [
+     "Gagamit ng GCash o card",
+     32
+    ],
+    [
+     "Aalisin ang ibang items",
+     23
+    ],
+    [
+     "Hihingi ng tulong sa kasama",
+     17
+    ],
+    [
+     "Iiwan ang buong cart",
+     12
+    ],
+    [
+     "Maghahanap ng barya",
+     9
+    ],
+    [
+     "Babalik bukas para bilhin",
+     7
+    ]
+   ]
+  }
+ ],
+ "fm": [
+  {
+   "q": "Isang tindahan o lugar sa loob ng mall",
+   "a": [
+    [
+     "Grocery / Supermarket",
+     35
+    ],
+    [
+     "Cinehan / Cinema",
+     25
+    ],
+    [
+     "Department store",
+     18
+    ],
+    [
+     "Bookstore",
+     13
+    ],
+    [
+     "Arcade",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang paraan ng pagbabayad",
+   "a": [
+    [
+     "Cash",
+     35
+    ],
+    [
+     "GCash",
+     25
+    ],
+    [
+     "Credit card",
+     18
+    ],
+    [
+     "Debit card",
+     13
+    ],
+    [
+     "Maya",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang app para sa online shopping",
+   "a": [
+    [
+     "Shopee",
+     35
+    ],
+    [
+     "Lazada",
+     25
+    ],
+    [
+     "TikTok Shop",
+     18
+    ],
+    [
+     "Facebook Marketplace",
+     13
+    ],
+    [
+     "Zalora",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang gulay na palaging binibili sa palengke",
+   "a": [
+    [
+     "Kamatis",
+     35
+    ],
+    [
+     "Sibuyas",
+     25
+    ],
+    [
+     "Repolyo",
+     18
+    ],
+    [
+     "Kangkong",
+     13
+    ],
+    [
+     "Kalabasa",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang bagay na ibinebenta sa sari-sari store",
+   "a": [
+    [
+     "Softdrinks",
+     35
+    ],
+    [
+     "Chichirya",
+     25
+    ],
+    [
+     "Instant noodles",
+     18
+    ],
+    [
+     "Kendi",
+     13
+    ],
+    [
+     "Shampoo o sabon",
+     9
+    ]
+   ]
+  }
+ ]
+},
+{
+ "name": "School Days at Sweldo",
+ "desc": "Classroom, maagang gising, trabaho at araw ng sahod",
+ "rounds": [
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang laging dala ng estudyante sa loob ng backpack?",
+   "a": [
+    [
+     "Notebook",
+     32
+    ],
+    [
+     "Ballpen o lapis",
+     23
+    ],
+    [
+     "Baon na pagkain",
+     17
+    ],
+    [
+     "Tumbler o tubig",
+     12
+    ],
+    [
+     "Textbook",
+     9
+    ],
+    [
+     "Payong o jacket",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang ginagawa mo kapag tumunog ang alarm nang maaga sa umaga?",
+   "a": [
+    [
+     "Snooze",
+     32
+    ],
+    [
+     "Babangon agad",
+     23
+    ],
+    [
+     "Ipapatay ang alarm",
+     17
+    ],
+    [
+     "Magbabaliktad at matutulog ulit",
+     12
+    ],
+    [
+     "Magbubuntong-hininga",
+     9
+    ],
+    [
+     "Magreklamo",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang common na excuse kapag late ka?",
+   "a": [
+    [
+     "Traffic",
+     32
+    ],
+    [
+     "Na-late ng gising",
+     23
+    ],
+    [
+     "Walang masakyan",
+     17
+    ],
+    [
+     "Umuulan",
+     12
+    ],
+    [
+     "Nawala ang susi o gamit",
+     9
+    ],
+    [
+     "Hindi tumunog ang alarm",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang madalas sabihin ng teacher sa loob ng classroom?",
+   "a": [
+    [
+     "Tumahimik kayo!",
+     32
+    ],
+    [
+     "Ilabas ang notebooks",
+     23
+    ],
+    [
+     "May quiz tayo",
+     17
+    ],
+    [
+     "Huwag kang makipag-usap",
+     12
+    ],
+    [
+     "Pasahan ang assignment",
+     9
+    ],
+    [
+     "Sino ang absent?",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 3,
+   "multLabel": "3× Triple Points",
+   "q": "Ano ang gagawin mo kapag payday?",
+   "a": [
+    [
+     "Magbayad ng bills",
+     32
+    ],
+    [
+     "Mag-ipon",
+     23
+    ],
+    [
+     "Mag-grocery",
+     17
+    ],
+    [
+     "Kumain sa labas",
+     12
+    ],
+    [
+     "Bigyan ng pera ang pamilya",
+     9
+    ],
+    [
+     "Mamili ng gusto",
+     7
+    ]
+   ]
+  }
+ ],
+ "fm": [
+  {
+   "q": "Isang subject sa elementary school",
+   "a": [
+    [
+     "Math",
+     35
+    ],
+    [
+     "English",
+     25
+    ],
+    [
+     "Filipino",
+     18
+    ],
+    [
+     "Science",
+     13
+    ],
+    [
+     "MAPEH",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang gamit sa opisina",
+   "a": [
+    [
+     "Computer o laptop",
+     35
+    ],
+    [
+     "Printer",
+     25
+    ],
+    [
+     "Stapler",
+     18
+    ],
+    [
+     "Ballpen",
+     13
+    ],
+    [
+     "Papel",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang pagkain na binabaon sa school o trabaho",
+   "a": [
+    [
+     "Pandesal",
+     35
+    ],
+    [
+     "Kanin at ulam",
+     25
+    ],
+    [
+     "Sandwich",
+     18
+    ],
+    [
+     "Fried chicken",
+     13
+    ],
+    [
+     "Prutas",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang pangarap na trabaho ng mga bata",
+   "a": [
+    [
+     "Doctor",
+     35
+    ],
+    [
+     "Teacher",
+     25
+    ],
+    [
+     "Police",
+     18
+    ],
+    [
+     "Engineer",
+     13
+    ],
+    [
+     "Artist o singer",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang lugar kung saan nagtatagpo ang mga estudyante sa recess",
+   "a": [
+    [
+     "Canteen",
+     35
+    ],
+    [
+     "Classroom",
+     25
+    ],
+    [
+     "Courtyard",
+     18
+    ],
+    [
+     "Library",
+     13
+    ],
+    [
+     "Covered court",
+     9
+    ]
+   ]
+  }
+ ]
+},
+{
+ "name": "Bisita at Handaang Pinoy",
+ "desc": "Pagdating, sayawan, palamuti at take-home",
+ "rounds": [
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang unang ginagawa ng bisita pagdating sa isang handaan?",
+   "a": [
+    [
+     "Batiin ang host",
+     32
+    ],
+    [
+     "Mano po sa nakatatanda",
+     23
+    ],
+    [
+     "Iabot ang dalang pagkain o regalo",
+     17
+    ],
+    [
+     "Hanapin ang kainan",
+     12
+    ],
+    [
+     "Maghanap ng upuan",
+     9
+    ],
+    [
+     "Maghugas ng kamay",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang gagawin mo bago umuwi galing sa party?",
+   "a": [
+    [
+     "Magpaalam",
+     32
+    ],
+    [
+     "Mag-take home ng pagkain",
+     23
+    ],
+    [
+     "Pasalamatan ang host",
+     17
+    ],
+    [
+     "Mag-group picture",
+     12
+    ],
+    [
+     "Tipunin ang mga anak",
+     9
+    ],
+    [
+     "Hanapin ang sariling gamit",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Magbigay ng palamuti na nakikita sa isang birthday party.",
+   "a": [
+    [
+     "Lobo",
+     32
+    ],
+    [
+     "Banner na Happy Birthday",
+     23
+    ],
+    [
+     "Streamers",
+     17
+    ],
+    [
+     "Parol o ilaw",
+     12
+    ],
+    [
+     "Tablecloth o backdrop",
+     9
+    ],
+    [
+     "Cake topper",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang ginagawa ng mga tao kapag tinawag silang sumayaw?",
+   "a": [
+    [
+     "Mahihinya muna",
+     32
+    ],
+    [
+     "Sasayaw nang todo",
+     23
+    ],
+    [
+     "Hihilahin ang kasama",
+     17
+    ],
+    [
+     "Ilalabas ang disco dance",
+     12
+    ],
+    [
+     "Sasabihing masakit ang paa",
+     9
+    ],
+    [
+     "Kakanta habang sumasayaw",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 3,
+   "multLabel": "3× Triple Points",
+   "q": "Ano ang nakikita o nangyayari pagkatapos ng isang party?",
+   "a": [
+    [
+     "Maraming maruruming plato",
+     32
+    ],
+    [
+     "Bundok ng basura",
+     23
+    ],
+    [
+     "Nawawalang tupperware",
+     17
+    ],
+    [
+     "May naiwang tsinelas",
+     12
+    ],
+    [
+     "Nakakalimutang regalo",
+     9
+    ],
+    [
+     "Malagkit na sahig",
+     7
+    ]
+   ]
+  }
+ ],
+ "fm": [
+  {
+   "q": "Isang sayaw na alam ng maraming Pinoy",
+   "a": [
+    [
+     "TikTok dance",
+     35
+    ],
+    [
+     "Disco",
+     25
+    ],
+    [
+     "Macarena",
+     18
+    ],
+    [
+     "Buddy dance",
+     13
+    ],
+    [
+     "Tango o waltz",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang chichirya o snack sa party",
+   "a": [
+    [
+     "Piattos",
+     35
+    ],
+    [
+     "Chippy",
+     25
+    ],
+    [
+     "Oishi",
+     18
+    ],
+    [
+     "Nuts",
+     13
+    ],
+    [
+     "Popcorn",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang lalagyan ng take-home na pagkain",
+   "a": [
+    [
+     "Tupperware",
+     35
+    ],
+    [
+     "Plastic bag",
+     25
+    ],
+    [
+     "Food container",
+     18
+    ],
+    [
+     "Aluminum foil",
+     13
+    ],
+    [
+     "Paper bag",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang regalong madalas maibigay sa exchange gift",
+   "a": [
+    [
+     "T-shirt",
+     35
+    ],
+    [
+     "Mug",
+     25
+    ],
+    [
+     "Chocolates",
+     18
+    ],
+    [
+     "Socks",
+     13
+    ],
+    [
+     "Perfume",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang kantang paborito sa videoke",
+   "a": [
+    [
+     "My Way",
+     35
+    ],
+    [
+     "My Heart Will Go On",
+     25
+    ],
+    [
+     "Ikaw",
+     18
+    ],
+    [
+     "Don't Stop Me Now",
+     13
+    ],
+    [
+     "Pangako",
+     9
+    ]
+   ]
+  }
+ ]
+},
+{
+ "name": "Init, Ulan at Linggo",
+ "desc": "Weather, sipon, umaga sa barangay at tamang pahinga",
+ "rounds": [
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang ginagawa ng Pinoy kapag sobrang init ng panahon?",
+   "a": [
+    [
+     "Buksan ang aircon o electric fan",
+     32
+    ],
+    [
+     "Uminom ng malamig",
+     23
+    ],
+    [
+     "Maligo",
+     17
+    ],
+    [
+     "Kumain ng ice cream o halo-halo",
+     12
+    ],
+    [
+     "Magpaypay",
+     9
+    ],
+    [
+     "Manatili sa loob ng bahay",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 1,
+   "multLabel": "1× Single Points",
+   "q": "Ano ang gagawin mo kapag inabutan ka ng ulan at wala kang payong?",
+   "a": [
+    [
+     "Hihinto sa may silong",
+     32
+    ],
+    [
+     "Tatakbo pauwi",
+     23
+    ],
+    [
+     "Tatakpan ang ulo ng bag",
+     17
+    ],
+    [
+     "Sasakay ng tricycle o jeep",
+     12
+    ],
+    [
+     "Maghihintay na tumila",
+     9
+    ],
+    [
+     "Gagamit ng plastic",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang ginagawa ng pamilya kapag may miyembrong sipon?",
+   "a": [
+    [
+     "Magbigay ng gamot",
+     32
+    ],
+    [
+     "Magluto ng sopas o lugaw",
+     23
+    ],
+    [
+     "Papagpahingahin ang may sakit",
+     17
+    ],
+    [
+     "Patakpan ng kumot",
+     12
+    ],
+    [
+     "Painumin ng calamansi juice",
+     9
+    ],
+    [
+     "Lagyan ng Vicks",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 2,
+   "multLabel": "2× Double Points",
+   "q": "Ano ang maririnig mo nang maaga sa umaga sa isang barangay?",
+   "a": [
+    [
+     "Tilaok ng manok",
+     32
+    ],
+    [
+     "Sigaw ng nagtitinda",
+     23
+    ],
+    [
+     "Tahol ng aso",
+     17
+    ],
+    [
+     "Busina ng tricycle",
+     12
+    ],
+    [
+     "Tunog ng radyo",
+     9
+    ],
+    [
+     "Kuliling ng bisikleta",
+     7
+    ]
+   ]
+  },
+  {
+   "mult": 3,
+   "multLabel": "3× Triple Points",
+   "q": "Ano ang ginagawa ng pamilyang Pinoy sa isang bakanteng Linggo?",
+   "a": [
+    [
+     "Magsimba",
+     32
+    ],
+    [
+     "Matulog nang mahaba",
+     23
+    ],
+    [
+     "Kumain sa labas",
+     17
+    ],
+    [
+     "Manood ng TV o movie",
+     12
+    ],
+    [
+     "Maglinis ng bahay",
+     9
+    ],
+    [
+     "Mamasyal",
+     7
+    ]
+   ]
+  }
+ ],
+ "fm": [
+  {
+   "q": "Isang bagay na ginagamit kapag umuulan",
+   "a": [
+    [
+     "Payong",
+     35
+    ],
+    [
+     "Raincoat",
+     25
+    ],
+    [
+     "Boots",
+     18
+    ],
+    [
+     "Plastic",
+     13
+    ],
+    [
+     "Hoodie o jacket",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang bulaklak o halaman sa bakuran",
+   "a": [
+    [
+     "Rosas",
+     35
+    ],
+    [
+     "Sampaguita",
+     25
+    ],
+    [
+     "Santan",
+     18
+    ],
+    [
+     "Gumamela",
+     13
+    ],
+    [
+     "Orchid",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang gawaing-bahay",
+   "a": [
+    [
+     "Maglaba",
+     35
+    ],
+    [
+     "Maghugas ng pinggan",
+     25
+    ],
+    [
+     "Magsaing",
+     18
+    ],
+    [
+     "Magluto",
+     13
+    ],
+    [
+     "Magplantsa",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang insekto na nakakainis sa bahay",
+   "a": [
+    [
+     "Lamok",
+     35
+    ],
+    [
+     "Ipis",
+     25
+    ],
+    [
+     "Langgam",
+     18
+    ],
+    [
+     "Langaw",
+     13
+    ],
+    [
+     "Anay",
+     9
+    ]
+   ]
+  },
+  {
+   "q": "Isang pampalipas-oras habang nakaupo sa bahay",
+   "a": [
+    [
+     "Manood ng Netflix o TV",
+     35
+    ],
+    [
+     "Mag-cellphone",
+     25
+    ],
+    [
+     "Makinig ng music",
+     18
+    ],
+    [
+     "Magbasa",
+     13
+    ],
+    [
+     "Matulog",
+     9
+    ]
+   ]
+  }
+ ]
+}
 ];
